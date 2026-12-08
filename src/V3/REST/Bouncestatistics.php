@@ -15,9 +15,9 @@ final class Bouncestatistics extends \MailjetSDK\MailjetAPISDK
      * > Note: If no query parameters are used, will return events with `FromTS` equal to the current day at 00:00 UTC.
      *
      */
-    public static function get(?\MailjetSDK\GetParams\V3\REST\Bouncestatistics $params = null): \MailjetSDK\Responses\V3\REST\Bouncestatistics\Get
+    public static function get(?\MailjetSDK\Params\Query\V3\REST\Bouncestatistics\Get $query = null): \MailjetSDK\Responses\V3\REST\Bouncestatistics\Get
     {
-        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Bouncestatistics::class)->get($params);
+        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Bouncestatistics::class)->get($query);
     }
 
     /** GET /v3/REST/bouncestatistics/{message_ID} [operationId: get_v3_bouncestatistics_id] */

@@ -56,10 +56,10 @@ final class Campaigndraft extends \MailjetSDK\Client
      *
      * Retrieve details on the configuration of all campaign drafts. Newsletter and CampaignDraft objects are differentiated by the `EditMode` values. We recommend using `CampaignDraft`, as `Newsletter` objects are ones created using the legacy Mailjet template builder.
      */
-    public function get(?\MailjetSDK\GetParams\V3\REST\Campaigndraft $params = null): \MailjetSDK\Responses\V3\REST\Campaigndraft\Get
+    public function get(?\MailjetSDK\Params\Query\V3\REST\Campaigndraft\Get $query = null): \MailjetSDK\Responses\V3\REST\Campaigndraft\Get
     {
         /** @var \MailjetSDK\Responses\V3\REST\Campaigndraft\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -122,10 +122,10 @@ final class Campaigndraft extends \MailjetSDK\Client
      *
      * Create a new campaign draft. `Newsletter` and `CampaignDraft` objects are differentiated by the EditMode values - we recommend using `CampaignDraft`, as `Newsletter` objects are ones created using the legacy Mailjet template builder.
      */
-    public function post(\MailjetSDK\DTOs\NewCampaigndraft $payload): \MailjetSDK\Responses\V3\REST\Campaigndraft\Post
+    public function post(\MailjetSDK\DTOs\NewCampaigndraft $body): \MailjetSDK\Responses\V3\REST\Campaigndraft\Post
     {
         /** @var \MailjetSDK\Responses\V3\REST\Campaigndraft\Post $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -182,7 +182,7 @@ final class Campaigndraft extends \MailjetSDK\Client
     public function getByDraftID(int $draft_ID): \MailjetSDK\Responses\V3\REST\Campaigndraft\ByDraftID\Get
     {
         /** @var \MailjetSDK\Responses\V3\REST\Campaigndraft\ByDraftID\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_DRAFT_ID), path: ['draft_ID' => $draft_ID]);
+        $result = $this->executeInputs(self::operation(self::GET_BY_DRAFT_ID), path: ['draft_ID' => $draft_ID]);
         return $result;
     }
 
@@ -242,10 +242,10 @@ final class Campaigndraft extends \MailjetSDK\Client
      *
      * Update the configuration settings of a specific campaign draft. `Newsletter` and `CampaignDraft` objects are differentiated by the EditMode values - we recommend using `CampaignDraft`, as `Newsletter` objects are ones created using the legacy Mailjet template builder. To obtain a valid `draft_ID`, first call `GET /v3/REST/campaigndraft` to list your campaign drafts.
      */
-    public function putByDraftID(int $draft_ID, \MailjetSDK\DTOs\Update\Campaigndraft $payload): \MailjetSDK\Responses\V3\REST\Campaigndraft\ByDraftID\Put
+    public function putByDraftID(int $draft_ID, \MailjetSDK\DTOs\Update\Campaigndraft $body): \MailjetSDK\Responses\V3\REST\Campaigndraft\ByDraftID\Put
     {
         /** @var \MailjetSDK\Responses\V3\REST\Campaigndraft\ByDraftID\Put $result */
-        $result = $this->executeBody(self::operation(self::PUT_BY_DRAFT_ID), $payload, path: ['draft_ID' => $draft_ID]);
+        $result = $this->executeInputs(self::operation(self::PUT_BY_DRAFT_ID), path: ['draft_ID' => $draft_ID], body: $body);
         return $result;
     }
 }

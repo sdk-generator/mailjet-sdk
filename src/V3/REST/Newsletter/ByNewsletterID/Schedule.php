@@ -40,9 +40,9 @@ final class Schedule extends \MailjetSDK\MailjetAPISDK
      *
      * @deprecated
      */
-    public static function post(int $newsletter_ID, \MailjetSDK\DTOs\NewNewsletterSchedule $payload): \MailjetSDK\Responses\V3\REST\Newsletter\ByNewsletterID\Schedule\Post
+    public static function post(int $newsletter_ID, \MailjetSDK\DTOs\NewNewsletterSchedule $body): \MailjetSDK\Responses\V3\REST\Newsletter\ByNewsletterID\Schedule\Post
     {
-        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Newsletter\ByNewsletterID\Schedule::class)->post($newsletter_ID, $payload);
+        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Newsletter\ByNewsletterID\Schedule::class)->post($newsletter_ID, $body);
     }
 
     /** PUT /v3/REST/newsletter/{newsletter_ID}/schedule [operationId: put_v3_newsletter_id_schedule] */
@@ -53,8 +53,8 @@ final class Schedule extends \MailjetSDK\MailjetAPISDK
      *
      * @deprecated
      */
-    public static function put(int $newsletter_ID, \MailjetSDK\DTOs\Update\NewsletterSchedule $payload): \MailjetSDK\Responses\V3\REST\Newsletter\ByNewsletterID\Schedule\Put
+    public static function put(int $newsletter_ID, \MailjetSDK\DTOs\Update\NewsletterSchedule $body): \MailjetSDK\Responses\V3\REST\Newsletter\ByNewsletterID\Schedule\Put
     {
-        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Newsletter\ByNewsletterID\Schedule::class)->put($newsletter_ID, $payload);
+        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Newsletter\ByNewsletterID\Schedule::class)->put($newsletter_ID, $body);
     }
 }

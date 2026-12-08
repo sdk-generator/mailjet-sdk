@@ -61,10 +61,10 @@ final class Openstatistics extends \MailjetSDK\Client
      *
      * @deprecated
      */
-    public function get(?\MailjetSDK\GetParams\V3\REST\Openstatistics $params = null): \MailjetSDK\Responses\V3\REST\Openstatistics\Get
+    public function get(?\MailjetSDK\Params\Query\V3\REST\Openstatistics\Get $query = null): \MailjetSDK\Responses\V3\REST\Openstatistics\Get
     {
         /** @var \MailjetSDK\Responses\V3\REST\Openstatistics\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 }

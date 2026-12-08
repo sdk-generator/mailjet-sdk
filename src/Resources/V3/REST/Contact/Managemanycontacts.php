@@ -68,10 +68,10 @@ final class Managemanycontacts extends \MailjetSDK\Client
      * Once you submit the `POST` request, it will return a `JobID`, which you can use to verify the success of the `POST` request, as well as see what kind of errors came up.
      *
      */
-    public function post(\MailjetSDK\DTOs\NewContactManagemanycontacts $payload): \MailjetSDK\Responses\V3\REST\Contact\Managemanycontacts\Post
+    public function post(\MailjetSDK\DTOs\NewContactManagemanycontacts $body): \MailjetSDK\Responses\V3\REST\Contact\Managemanycontacts\Post
     {
         /** @var \MailjetSDK\Responses\V3\REST\Contact\Managemanycontacts\Post $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -128,7 +128,7 @@ final class Managemanycontacts extends \MailjetSDK\Client
     public function getByJobID(int $job_ID): \MailjetSDK\Responses\V3\REST\Contact\Managemanycontacts\ByJobID\Get
     {
         /** @var \MailjetSDK\Responses\V3\REST\Contact\Managemanycontacts\ByJobID\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_JOB_ID), path: ['job_ID' => $job_ID]);
+        $result = $this->executeInputs(self::operation(self::GET_BY_JOB_ID), path: ['job_ID' => $job_ID]);
         return $result;
     }
 }

@@ -12,9 +12,9 @@ final class Messageinformation extends \MailjetSDK\MailjetAPISDK
      *
      * Retrieve sending / size / spam information about all messages.
      */
-    public static function get(?\MailjetSDK\GetParams\V3\REST\Messageinformation $params = null): \MailjetSDK\Responses\V3\REST\Messageinformation\Get
+    public static function get(?\MailjetSDK\Params\Query\V3\REST\Messageinformation\Get $query = null): \MailjetSDK\Responses\V3\REST\Messageinformation\Get
     {
-        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Messageinformation::class)->get($params);
+        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Messageinformation::class)->get($query);
     }
 
     /** GET /v3/REST/messageinformation/{message_ID} [operationId: get_v3_messageinformation_id] */

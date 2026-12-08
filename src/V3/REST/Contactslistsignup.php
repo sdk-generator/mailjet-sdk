@@ -12,9 +12,9 @@ final class Contactslistsignup extends \MailjetSDK\MailjetAPISDK
      *
      * Retrieve details about all contact list signup requests via a subscription widget. Provides details on signup and subscription confirmation IPs, timestamp, subscription source etc.
      */
-    public static function get(?\MailjetSDK\GetParams\V3\REST\Contactslistsignup $params = null): \MailjetSDK\Responses\V3\REST\Contactslistsignup\Get
+    public static function get(?\MailjetSDK\Params\Query\V3\REST\Contactslistsignup\Get $query = null): \MailjetSDK\Responses\V3\REST\Contactslistsignup\Get
     {
-        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Contactslistsignup::class)->get($params);
+        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Contactslistsignup::class)->get($query);
     }
 
     /** GET /v3/REST/contactslistsignup/{signuprequest_ID} [operationId: get_v3_contactslistsignup_id] */

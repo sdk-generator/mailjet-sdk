@@ -61,10 +61,13 @@ final class Graphstatistics extends \MailjetSDK\Client
      *
      * @deprecated
      */
-    public function get(\MailjetSDK\GetParams\V3\REST\Graphstatistics $params): \MailjetSDK\Responses\V3\REST\Graphstatistics\Get
+    public function get(?\MailjetSDK\Params\Query\V3\REST\Graphstatistics\Get $query = null): \MailjetSDK\Responses\V3\REST\Graphstatistics\Get
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \MailjetSDK\Responses\V3\REST\Graphstatistics\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 }

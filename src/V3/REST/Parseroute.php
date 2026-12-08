@@ -26,9 +26,9 @@ final class Parseroute extends \MailjetSDK\MailjetAPISDK
      * > Note: The URL provided cannot be a root URL.
      *
      */
-    public static function post(\MailjetSDK\DTOs\NewParseroute $payload): \MailjetSDK\Responses\V3\REST\Parseroute\Post
+    public static function post(\MailjetSDK\DTOs\NewParseroute $body): \MailjetSDK\Responses\V3\REST\Parseroute\Post
     {
-        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Parseroute::class)->post($payload);
+        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Parseroute::class)->post($body);
     }
 
     /** DELETE /v3/REST/parseroute/{parseroute_ID} [operationId: delete_v3_parseroute_id] */
@@ -59,8 +59,8 @@ final class Parseroute extends \MailjetSDK\MailjetAPISDK
      *
      * Update the settings of an existing parseroute instance - the webhook URL and/or email address. To obtain a valid `parseroute_ID`, first call `GET /v3/REST/parseroute` to list your parseroutes.
      */
-    public static function putByParserouteID(int $parseroute_ID, \MailjetSDK\DTOs\Update\Parseroute $payload): \MailjetSDK\Responses\V3\REST\Parseroute\ByParserouteID\Put
+    public static function putByParserouteID(int $parseroute_ID, \MailjetSDK\DTOs\Update\Parseroute $body): \MailjetSDK\Responses\V3\REST\Parseroute\ByParserouteID\Put
     {
-        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Parseroute::class)->putByParserouteID($parseroute_ID, $payload);
+        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Parseroute::class)->putByParserouteID($parseroute_ID, $body);
     }
 }

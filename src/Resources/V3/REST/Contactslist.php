@@ -56,10 +56,10 @@ final class Contactslist extends \MailjetSDK\Client
      *
      * Retrieve details for all contact lists - name, subscriber count, creation timestamp, deletion status.
      */
-    public function get(?\MailjetSDK\GetParams\V3\REST\Contactslist $params = null): \MailjetSDK\Responses\V3\REST\Contactslist\Get
+    public function get(?\MailjetSDK\Params\Query\V3\REST\Contactslist\Get $query = null): \MailjetSDK\Responses\V3\REST\Contactslist\Get
     {
         /** @var \MailjetSDK\Responses\V3\REST\Contactslist\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -122,10 +122,10 @@ final class Contactslist extends \MailjetSDK\Client
      *
      * Create a new contact list.
      */
-    public function post(\MailjetSDK\DTOs\NewContactslist $payload): \MailjetSDK\Responses\V3\REST\Contactslist\Post
+    public function post(\MailjetSDK\DTOs\NewContactslist $body): \MailjetSDK\Responses\V3\REST\Contactslist\Post
     {
         /** @var \MailjetSDK\Responses\V3\REST\Contactslist\Post $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -183,7 +183,7 @@ final class Contactslist extends \MailjetSDK\Client
      */
     public function deleteByListID(int $list_ID): void
     {
-        $this->executeArguments(self::operation(self::DELETE_BY_LIST_ID), path: ['list_ID' => $list_ID]);
+        $this->executeInputs(self::operation(self::DELETE_BY_LIST_ID), path: ['list_ID' => $list_ID]);
         return;
     }
 
@@ -240,7 +240,7 @@ final class Contactslist extends \MailjetSDK\Client
     public function getByListID(int $list_ID): \MailjetSDK\Responses\V3\REST\Contactslist\ByListID\Get
     {
         /** @var \MailjetSDK\Responses\V3\REST\Contactslist\ByListID\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_LIST_ID), path: ['list_ID' => $list_ID]);
+        $result = $this->executeInputs(self::operation(self::GET_BY_LIST_ID), path: ['list_ID' => $list_ID]);
         return $result;
     }
 
@@ -300,10 +300,10 @@ final class Contactslist extends \MailjetSDK\Client
      *
      * Update a specific contact list by changing its name and / or deletion status. Using PUT you can delete lists, as well as reinstate previously deleted ones. To obtain a valid `list_ID`, first call `GET /v3/REST/contactslist` to list your contact lists.
      */
-    public function putByListID(int $list_ID, \MailjetSDK\DTOs\Update\Contactslist $payload): \MailjetSDK\Responses\V3\REST\Contactslist\ByListID\Put
+    public function putByListID(int $list_ID, \MailjetSDK\DTOs\Update\Contactslist $body): \MailjetSDK\Responses\V3\REST\Contactslist\ByListID\Put
     {
         /** @var \MailjetSDK\Responses\V3\REST\Contactslist\ByListID\Put $result */
-        $result = $this->executeBody(self::operation(self::PUT_BY_LIST_ID), $payload, path: ['list_ID' => $list_ID]);
+        $result = $this->executeInputs(self::operation(self::PUT_BY_LIST_ID), path: ['list_ID' => $list_ID], body: $body);
         return $result;
     }
 }

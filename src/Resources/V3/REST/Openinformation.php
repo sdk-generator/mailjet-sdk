@@ -59,10 +59,10 @@ final class Openinformation extends \MailjetSDK\Client
      * > If no query parameters are used, will return events with `FromTS` equal to the current day at 00:00 UTC.
      *
      */
-    public function get(?\MailjetSDK\GetParams\V3\REST\Openinformation $params = null): \MailjetSDK\Responses\V3\REST\Openinformation\Get
+    public function get(?\MailjetSDK\Params\Query\V3\REST\Openinformation\Get $query = null): \MailjetSDK\Responses\V3\REST\Openinformation\Get
     {
         /** @var \MailjetSDK\Responses\V3\REST\Openinformation\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -119,7 +119,7 @@ final class Openinformation extends \MailjetSDK\Client
     public function getByMessageID(int $message_ID): \MailjetSDK\Responses\V3\REST\Openinformation\ByMessageID\Get
     {
         /** @var \MailjetSDK\Responses\V3\REST\Openinformation\ByMessageID\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_MESSAGE_ID), path: ['message_ID' => $message_ID]);
+        $result = $this->executeInputs(self::operation(self::GET_BY_MESSAGE_ID), path: ['message_ID' => $message_ID]);
         return $result;
     }
 }

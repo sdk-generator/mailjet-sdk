@@ -64,7 +64,7 @@ final class Apikeytotals extends \MailjetSDK\Client
     public function get(): \MailjetSDK\Responses\V3\REST\Apikeytotals\Get
     {
         /** @var \MailjetSDK\Responses\V3\REST\Apikeytotals\Get $result */
-        $result = $this->executeOperation(self::operation(self::GET));
+        $result = $this->executeInputs(self::operation(self::GET));
         return $result;
     }
 }

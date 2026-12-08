@@ -56,10 +56,10 @@ final class Contactstatistics extends \MailjetSDK\Client
      *
      * Retrieve a list of overall aggregated delivery and engagement statistics, grouped by contact.
      */
-    public function get(?\MailjetSDK\GetParams\V3\REST\Contactstatistics $params = null): \MailjetSDK\Responses\V3\REST\Contactstatistics\Get
+    public function get(?\MailjetSDK\Params\Query\V3\REST\Contactstatistics\Get $query = null): \MailjetSDK\Responses\V3\REST\Contactstatistics\Get
     {
         /** @var \MailjetSDK\Responses\V3\REST\Contactstatistics\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -116,7 +116,7 @@ final class Contactstatistics extends \MailjetSDK\Client
     public function getByContactID(int $contact_ID): \MailjetSDK\Responses\V3\REST\Contactstatistics\ByContactID\Get
     {
         /** @var \MailjetSDK\Responses\V3\REST\Contactstatistics\ByContactID\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_CONTACT_ID), path: ['contact_ID' => $contact_ID]);
+        $result = $this->executeInputs(self::operation(self::GET_BY_CONTACT_ID), path: ['contact_ID' => $contact_ID]);
         return $result;
     }
 }

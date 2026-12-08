@@ -58,10 +58,10 @@ final class Newsletter extends \MailjetSDK\Client
      *
      * @deprecated
      */
-    public function get(?\MailjetSDK\GetParams\V3\REST\Newsletter $params = null): \MailjetSDK\Responses\V3\REST\Newsletter\Get
+    public function get(?\MailjetSDK\Params\Query\V3\REST\Newsletter\Get $query = null): \MailjetSDK\Responses\V3\REST\Newsletter\Get
     {
         /** @var \MailjetSDK\Responses\V3\REST\Newsletter\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -126,10 +126,10 @@ final class Newsletter extends \MailjetSDK\Client
      *
      * @deprecated
      */
-    public function post(\MailjetSDK\DTOs\NewNewsletter $payload): \MailjetSDK\Responses\V3\REST\Newsletter\Post
+    public function post(\MailjetSDK\DTOs\NewNewsletter $body): \MailjetSDK\Responses\V3\REST\Newsletter\Post
     {
         /** @var \MailjetSDK\Responses\V3\REST\Newsletter\Post $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -188,7 +188,7 @@ final class Newsletter extends \MailjetSDK\Client
     public function getByNewsletterID(int $newsletter_ID): \MailjetSDK\Responses\V3\REST\Newsletter\ByNewsletterID\Get
     {
         /** @var \MailjetSDK\Responses\V3\REST\Newsletter\ByNewsletterID\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_NEWSLETTER_ID), path: ['newsletter_ID' => $newsletter_ID]);
+        $result = $this->executeInputs(self::operation(self::GET_BY_NEWSLETTER_ID), path: ['newsletter_ID' => $newsletter_ID]);
         return $result;
     }
 
@@ -250,10 +250,10 @@ final class Newsletter extends \MailjetSDK\Client
      *
      * @deprecated
      */
-    public function putByNewsletterID(int $newsletter_ID, \MailjetSDK\DTOs\Update\Newsletter $payload): \MailjetSDK\Responses\V3\REST\Newsletter\ByNewsletterID\Put
+    public function putByNewsletterID(int $newsletter_ID, \MailjetSDK\DTOs\Update\Newsletter $body): \MailjetSDK\Responses\V3\REST\Newsletter\ByNewsletterID\Put
     {
         /** @var \MailjetSDK\Responses\V3\REST\Newsletter\ByNewsletterID\Put $result */
-        $result = $this->executeBody(self::operation(self::PUT_BY_NEWSLETTER_ID), $payload, path: ['newsletter_ID' => $newsletter_ID]);
+        $result = $this->executeInputs(self::operation(self::PUT_BY_NEWSLETTER_ID), path: ['newsletter_ID' => $newsletter_ID], body: $body);
         return $result;
     }
 }

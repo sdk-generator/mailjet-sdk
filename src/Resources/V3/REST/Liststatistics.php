@@ -61,10 +61,10 @@ final class Liststatistics extends \MailjetSDK\Client
      *
      * @deprecated
      */
-    public function get(?\MailjetSDK\GetParams\V3\REST\Liststatistics $params = null): \MailjetSDK\Responses\V3\REST\Liststatistics\Get
+    public function get(?\MailjetSDK\Params\Query\V3\REST\Liststatistics\Get $query = null): \MailjetSDK\Responses\V3\REST\Liststatistics\Get
     {
         /** @var \MailjetSDK\Responses\V3\REST\Liststatistics\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -126,7 +126,7 @@ final class Liststatistics extends \MailjetSDK\Client
     public function getByListID(int $list_ID): \MailjetSDK\Responses\V3\REST\Liststatistics\ByListID\Get
     {
         /** @var \MailjetSDK\Responses\V3\REST\Liststatistics\ByListID\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_LIST_ID), path: ['list_ID' => $list_ID]);
+        $result = $this->executeInputs(self::operation(self::GET_BY_LIST_ID), path: ['list_ID' => $list_ID]);
         return $result;
     }
 }

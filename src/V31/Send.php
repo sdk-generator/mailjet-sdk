@@ -15,8 +15,8 @@ final class Send extends \MailjetSDK\MailjetAPISDK
      * Additionally, Send API v3.1 includes a Sandbox mode. When enabled, the API will perform all the required validations and return success or error messages, but the message will not be sent.
      *
      */
-    public static function post(\MailjetSDK\DTOs\NewSendAPIv31Send $payload): \MailjetSDK\Responses\V31\Send\Post
+    public static function post(\MailjetSDK\DTOs\NewSendAPIv31Send $body): \MailjetSDK\Responses\V31\Send\Post
     {
-        return self::client()->resource(\MailjetSDK\Resources\V31\Send::class)->post($payload);
+        return self::client()->resource(\MailjetSDK\Resources\V31\Send::class)->post($body);
     }
 }

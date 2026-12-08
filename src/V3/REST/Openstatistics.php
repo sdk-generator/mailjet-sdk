@@ -17,8 +17,8 @@ final class Openstatistics extends \MailjetSDK\MailjetAPISDK
      *
      * @deprecated
      */
-    public static function get(?\MailjetSDK\GetParams\V3\REST\Openstatistics $params = null): \MailjetSDK\Responses\V3\REST\Openstatistics\Get
+    public static function get(?\MailjetSDK\Params\Query\V3\REST\Openstatistics\Get $query = null): \MailjetSDK\Responses\V3\REST\Openstatistics\Get
     {
-        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Openstatistics::class)->get($params);
+        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Openstatistics::class)->get($query);
     }
 }

@@ -61,7 +61,7 @@ final class Status extends \MailjetSDK\Client
     public function get(int $newsletter_ID): \MailjetSDK\Responses\V3\REST\Newsletter\ByNewsletterID\Status\Get
     {
         /** @var \MailjetSDK\Responses\V3\REST\Newsletter\ByNewsletterID\Status\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['newsletter_ID' => $newsletter_ID]);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['newsletter_ID' => $newsletter_ID]);
         return $result;
     }
 }

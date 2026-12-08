@@ -12,9 +12,9 @@ final class Dns extends \MailjetSDK\MailjetAPISDK
      *
      * Retrieve the SPF and DKIM settings for all sender domains on this API Key. The information will help you configure your SPF and DKIM settings on the respective domain, before running a DNS check with `/dns/{dns_id}/check` to validate it and complete the SPF and DKIM authentication.
      */
-    public static function get(?\MailjetSDK\GetParams\V3\REST\Dns $params = null): \MailjetSDK\Responses\V3\REST\Dns\Get
+    public static function get(?\MailjetSDK\Params\Query\V3\REST\Dns\Get $query = null): \MailjetSDK\Responses\V3\REST\Dns\Get
     {
-        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Dns::class)->get($params);
+        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Dns::class)->get($query);
     }
 
     /** GET /v3/REST/dns/{dns_ID} [operationId: get_v3_dns_id] */

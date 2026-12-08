@@ -17,9 +17,9 @@ final class Senderstatistics extends \MailjetSDK\MailjetAPISDK
      *
      * @deprecated
      */
-    public static function get(?\MailjetSDK\GetParams\V3\REST\Senderstatistics $params = null): \MailjetSDK\Responses\V3\REST\Senderstatistics\Get
+    public static function get(?\MailjetSDK\Params\Query\V3\REST\Senderstatistics\Get $query = null): \MailjetSDK\Responses\V3\REST\Senderstatistics\Get
     {
-        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Senderstatistics::class)->get($params);
+        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Senderstatistics::class)->get($query);
     }
 
     /** GET /v3/REST/senderstatistics/{sender_ID} [operationId: get_v3_senderstatistics_id] */

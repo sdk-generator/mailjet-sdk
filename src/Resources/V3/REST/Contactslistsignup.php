@@ -56,10 +56,10 @@ final class Contactslistsignup extends \MailjetSDK\Client
      *
      * Retrieve details about all contact list signup requests via a subscription widget. Provides details on signup and subscription confirmation IPs, timestamp, subscription source etc.
      */
-    public function get(?\MailjetSDK\GetParams\V3\REST\Contactslistsignup $params = null): \MailjetSDK\Responses\V3\REST\Contactslistsignup\Get
+    public function get(?\MailjetSDK\Params\Query\V3\REST\Contactslistsignup\Get $query = null): \MailjetSDK\Responses\V3\REST\Contactslistsignup\Get
     {
         /** @var \MailjetSDK\Responses\V3\REST\Contactslistsignup\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -116,7 +116,7 @@ final class Contactslistsignup extends \MailjetSDK\Client
     public function getBySignuprequestID(int $signuprequest_ID): \MailjetSDK\Responses\V3\REST\Contactslistsignup\BySignuprequestID\Get
     {
         /** @var \MailjetSDK\Responses\V3\REST\Contactslistsignup\BySignuprequestID\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_SIGNUPREQUEST_ID), path: ['signuprequest_ID' => $signuprequest_ID]);
+        $result = $this->executeInputs(self::operation(self::GET_BY_SIGNUPREQUEST_ID), path: ['signuprequest_ID' => $signuprequest_ID]);
         return $result;
     }
 }

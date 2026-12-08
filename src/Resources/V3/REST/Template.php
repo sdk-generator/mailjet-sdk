@@ -56,10 +56,10 @@ final class Template extends \MailjetSDK\Client
      *
      * Retrieve a list of all templates and their configuration settings.
      */
-    public function get(?\MailjetSDK\GetParams\V3\REST\Template $params = null): \MailjetSDK\Responses\V3\REST\Template\Get
+    public function get(?\MailjetSDK\Params\Query\V3\REST\Template\Get $query = null): \MailjetSDK\Responses\V3\REST\Template\Get
     {
         /** @var \MailjetSDK\Responses\V3\REST\Template\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -122,10 +122,10 @@ final class Template extends \MailjetSDK\Client
      *
      * Create a new email template object and select its basic configuration settings.
      */
-    public function post(\MailjetSDK\DTOs\NewTemplate $payload): \MailjetSDK\Responses\V3\REST\Template\Post
+    public function post(\MailjetSDK\DTOs\NewTemplate $body): \MailjetSDK\Responses\V3\REST\Template\Post
     {
         /** @var \MailjetSDK\Responses\V3\REST\Template\Post $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -183,7 +183,7 @@ final class Template extends \MailjetSDK\Client
      */
     public function deleteByTemplateID(int $template_ID): void
     {
-        $this->executeArguments(self::operation(self::DELETE_BY_TEMPLATE_ID), path: ['template_ID' => $template_ID]);
+        $this->executeInputs(self::operation(self::DELETE_BY_TEMPLATE_ID), path: ['template_ID' => $template_ID]);
         return;
     }
 
@@ -240,7 +240,7 @@ final class Template extends \MailjetSDK\Client
     public function getByTemplateID(int $template_ID): \MailjetSDK\Responses\V3\REST\Template\ByTemplateID\Get
     {
         /** @var \MailjetSDK\Responses\V3\REST\Template\ByTemplateID\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_TEMPLATE_ID), path: ['template_ID' => $template_ID]);
+        $result = $this->executeInputs(self::operation(self::GET_BY_TEMPLATE_ID), path: ['template_ID' => $template_ID]);
         return $result;
     }
 
@@ -300,10 +300,10 @@ final class Template extends \MailjetSDK\Client
      *
      * Update the configuration settings of an email template. To obtain a valid `template_ID`, first call `GET /v3/REST/template` to list your templates.
      */
-    public function putByTemplateID(int $template_ID, \MailjetSDK\DTOs\Update\Template $payload): \MailjetSDK\Responses\V3\REST\Template\ByTemplateID\Put
+    public function putByTemplateID(int $template_ID, \MailjetSDK\DTOs\Update\Template $body): \MailjetSDK\Responses\V3\REST\Template\ByTemplateID\Put
     {
         /** @var \MailjetSDK\Responses\V3\REST\Template\ByTemplateID\Put $result */
-        $result = $this->executeBody(self::operation(self::PUT_BY_TEMPLATE_ID), $payload, path: ['template_ID' => $template_ID]);
+        $result = $this->executeInputs(self::operation(self::PUT_BY_TEMPLATE_ID), path: ['template_ID' => $template_ID], body: $body);
         return $result;
     }
 }

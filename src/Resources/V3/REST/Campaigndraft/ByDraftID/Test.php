@@ -65,10 +65,10 @@ final class Test extends \MailjetSDK\Client
      *
      * Test a created campaign draft by sending it to a selection of recipients. The status of the campaign draft will not be affected by the test. To obtain a valid `draft_ID`, first call `GET /v3/REST/campaigndraft` to list your campaign drafts.
      */
-    public function post(int $draft_ID, ?\MailjetSDK\DTOs\NewCampaigndraftTest $payload = null): \MailjetSDK\Responses\V3\REST\Campaigndraft\ByDraftID\Test\Post
+    public function post(int $draft_ID, \MailjetSDK\DTOs\NewCampaigndraftTest|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \MailjetSDK\Responses\V3\REST\Campaigndraft\ByDraftID\Test\Post
     {
         /** @var \MailjetSDK\Responses\V3\REST\Campaigndraft\ByDraftID\Test\Post $result */
-        $result = func_num_args() > 1 ? $this->executeBody(self::operation(self::POST), $payload, path: ['draft_ID' => $draft_ID]) : $this->executeArguments(self::operation(self::POST), path: ['draft_ID' => $draft_ID]);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['draft_ID' => $draft_ID], body: $body);
         return $result;
     }
 }

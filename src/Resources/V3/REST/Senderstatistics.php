@@ -61,10 +61,10 @@ final class Senderstatistics extends \MailjetSDK\Client
      *
      * @deprecated
      */
-    public function get(?\MailjetSDK\GetParams\V3\REST\Senderstatistics $params = null): \MailjetSDK\Responses\V3\REST\Senderstatistics\Get
+    public function get(?\MailjetSDK\Params\Query\V3\REST\Senderstatistics\Get $query = null): \MailjetSDK\Responses\V3\REST\Senderstatistics\Get
     {
         /** @var \MailjetSDK\Responses\V3\REST\Senderstatistics\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -126,7 +126,7 @@ final class Senderstatistics extends \MailjetSDK\Client
     public function getBySenderID(int $sender_ID): \MailjetSDK\Responses\V3\REST\Senderstatistics\BySenderID\Get
     {
         /** @var \MailjetSDK\Responses\V3\REST\Senderstatistics\BySenderID\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_SENDER_ID), path: ['sender_ID' => $sender_ID]);
+        $result = $this->executeInputs(self::operation(self::GET_BY_SENDER_ID), path: ['sender_ID' => $sender_ID]);
         return $result;
     }
 }

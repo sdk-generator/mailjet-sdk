@@ -59,10 +59,10 @@ final class Sender extends \MailjetSDK\Client
      * > Note: The maximum number of senders and metasenders per user is 100. This includes both validated (`Active`) and non-validated (`Inactive`) ones, but does not include `Deleted` senders / metasenders.
      *
      */
-    public function get(?\MailjetSDK\GetParams\V3\REST\Sender $params = null): \MailjetSDK\Responses\V3\REST\Sender\Get
+    public function get(?\MailjetSDK\Params\Query\V3\REST\Sender\Get $query = null): \MailjetSDK\Responses\V3\REST\Sender\Get
     {
         /** @var \MailjetSDK\Responses\V3\REST\Sender\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -128,10 +128,10 @@ final class Sender extends \MailjetSDK\Client
      * > Note: The maximum number of senders and metasenders per user is 100. This includes both validated (`Active`) and non-validated (`Inactive`) ones, but does not include `Deleted` senders / metasenders.
      *
      */
-    public function post(\MailjetSDK\DTOs\NewSender $payload): \MailjetSDK\Responses\V3\REST\Sender\Post
+    public function post(\MailjetSDK\DTOs\NewSender $body): \MailjetSDK\Responses\V3\REST\Sender\Post
     {
         /** @var \MailjetSDK\Responses\V3\REST\Sender\Post $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -189,7 +189,7 @@ final class Sender extends \MailjetSDK\Client
      */
     public function deleteBySenderID(int $sender_ID): void
     {
-        $this->executeArguments(self::operation(self::DELETE_BY_SENDER_ID), path: ['sender_ID' => $sender_ID]);
+        $this->executeInputs(self::operation(self::DELETE_BY_SENDER_ID), path: ['sender_ID' => $sender_ID]);
         return;
     }
 
@@ -246,7 +246,7 @@ final class Sender extends \MailjetSDK\Client
     public function getBySenderID(int $sender_ID): \MailjetSDK\Responses\V3\REST\Sender\BySenderID\Get
     {
         /** @var \MailjetSDK\Responses\V3\REST\Sender\BySenderID\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_SENDER_ID), path: ['sender_ID' => $sender_ID]);
+        $result = $this->executeInputs(self::operation(self::GET_BY_SENDER_ID), path: ['sender_ID' => $sender_ID]);
         return $result;
     }
 
@@ -306,10 +306,10 @@ final class Sender extends \MailjetSDK\Client
      *
      * Update an existing sender email address or domain. To obtain a valid `sender_ID`, first call `GET /v3/REST/sender` to list your senders.
      */
-    public function putBySenderID(int $sender_ID, \MailjetSDK\DTOs\Update\Sender $payload): \MailjetSDK\Responses\V3\REST\Sender\BySenderID\Put
+    public function putBySenderID(int $sender_ID, \MailjetSDK\DTOs\Update\Sender $body): \MailjetSDK\Responses\V3\REST\Sender\BySenderID\Put
     {
         /** @var \MailjetSDK\Responses\V3\REST\Sender\BySenderID\Put $result */
-        $result = $this->executeBody(self::operation(self::PUT_BY_SENDER_ID), $payload, path: ['sender_ID' => $sender_ID]);
+        $result = $this->executeInputs(self::operation(self::PUT_BY_SENDER_ID), path: ['sender_ID' => $sender_ID], body: $body);
         return $result;
     }
 }

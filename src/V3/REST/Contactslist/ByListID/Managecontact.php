@@ -12,8 +12,8 @@ final class Managecontact extends \MailjetSDK\MailjetAPISDK
      *
      * Manage the presence and subscription status of a contact to a specific contact list. The API will internally create the new contact if it does not exist, as well as add or update the name and properties. To obtain a valid `list_ID`, first call `GET /v3/REST/contactslist` to list your contact lists.
      */
-    public static function post(int $list_ID, \MailjetSDK\DTOs\NewContactslistManageContact $payload): \MailjetSDK\Responses\V3\REST\Contactslist\ByListID\Managecontact\Post
+    public static function post(int $list_ID, \MailjetSDK\DTOs\NewContactslistManageContact $body): \MailjetSDK\Responses\V3\REST\Contactslist\ByListID\Managecontact\Post
     {
-        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Contactslist\ByListID\Managecontact::class)->post($list_ID, $payload);
+        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Contactslist\ByListID\Managecontact::class)->post($list_ID, $body);
     }
 }

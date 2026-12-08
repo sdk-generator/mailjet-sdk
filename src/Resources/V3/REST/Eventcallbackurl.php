@@ -59,10 +59,10 @@ final class Eventcallbackurl extends \MailjetSDK\Client
      * > Note: The URL provided cannot be a root URL.
      *
      */
-    public function get(?\MailjetSDK\GetParams\V3\REST\Eventcallbackurl $params = null): \MailjetSDK\Responses\V3\REST\Eventcallbackurl\Get
+    public function get(?\MailjetSDK\Params\Query\V3\REST\Eventcallbackurl\Get $query = null): \MailjetSDK\Responses\V3\REST\Eventcallbackurl\Get
     {
         /** @var \MailjetSDK\Responses\V3\REST\Eventcallbackurl\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -128,10 +128,10 @@ final class Eventcallbackurl extends \MailjetSDK\Client
      * > Note: The URL provided cannot be a root URL.
      *
      */
-    public function post(\MailjetSDK\DTOs\NewEventcallbackurl $payload): \MailjetSDK\Responses\V3\REST\Eventcallbackurl\Post
+    public function post(\MailjetSDK\DTOs\NewEventcallbackurl $body): \MailjetSDK\Responses\V3\REST\Eventcallbackurl\Post
     {
         /** @var \MailjetSDK\Responses\V3\REST\Eventcallbackurl\Post $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -189,7 +189,7 @@ final class Eventcallbackurl extends \MailjetSDK\Client
      */
     public function deleteByUrlID(int $url_ID): void
     {
-        $this->executeArguments(self::operation(self::DELETE_BY_URL_ID), path: ['url_ID' => $url_ID]);
+        $this->executeInputs(self::operation(self::DELETE_BY_URL_ID), path: ['url_ID' => $url_ID]);
         return;
     }
 
@@ -249,7 +249,7 @@ final class Eventcallbackurl extends \MailjetSDK\Client
     public function getByUrlID(int $url_ID): \MailjetSDK\Responses\V3\REST\Eventcallbackurl\ByUrlID\Get
     {
         /** @var \MailjetSDK\Responses\V3\REST\Eventcallbackurl\ByUrlID\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_URL_ID), path: ['url_ID' => $url_ID]);
+        $result = $this->executeInputs(self::operation(self::GET_BY_URL_ID), path: ['url_ID' => $url_ID]);
         return $result;
     }
 
@@ -309,10 +309,10 @@ final class Eventcallbackurl extends \MailjetSDK\Client
      *
      * Update the configuration settings of an existing callback URL - which type of events it tracks, the URL used, whether it is active or not etc. To obtain a valid `url_ID`, first call `GET /v3/REST/eventcallbackurl` to list your callback URLs.
      */
-    public function putByUrlID(int $url_ID, \MailjetSDK\DTOs\Update\Eventcallbackurl $payload): \MailjetSDK\Responses\V3\REST\Eventcallbackurl\ByUrlID\Put
+    public function putByUrlID(int $url_ID, \MailjetSDK\DTOs\Update\Eventcallbackurl $body): \MailjetSDK\Responses\V3\REST\Eventcallbackurl\ByUrlID\Put
     {
         /** @var \MailjetSDK\Responses\V3\REST\Eventcallbackurl\ByUrlID\Put $result */
-        $result = $this->executeBody(self::operation(self::PUT_BY_URL_ID), $payload, path: ['url_ID' => $url_ID]);
+        $result = $this->executeInputs(self::operation(self::PUT_BY_URL_ID), path: ['url_ID' => $url_ID], body: $body);
         return $result;
     }
 }

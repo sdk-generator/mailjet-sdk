@@ -60,7 +60,7 @@ final class Schedule extends \MailjetSDK\Client
      */
     public function delete(int $draft_ID): void
     {
-        $this->executeArguments(self::operation(self::DELETE), path: ['draft_ID' => $draft_ID]);
+        $this->executeInputs(self::operation(self::DELETE), path: ['draft_ID' => $draft_ID]);
         return;
     }
 
@@ -117,7 +117,7 @@ final class Schedule extends \MailjetSDK\Client
     public function get(int $draft_ID): \MailjetSDK\Responses\V3\REST\Campaigndraft\ByDraftID\Schedule\Get
     {
         /** @var \MailjetSDK\Responses\V3\REST\Campaigndraft\ByDraftID\Schedule\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['draft_ID' => $draft_ID]);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['draft_ID' => $draft_ID]);
         return $result;
     }
 
@@ -180,10 +180,10 @@ final class Schedule extends \MailjetSDK\Client
      *
      * Schedule the sending of a campaign draft.
      */
-    public function post(int $draft_ID, \MailjetSDK\DTOs\NewCampaigndraftSchedule $payload): \MailjetSDK\Responses\V3\REST\Campaigndraft\ByDraftID\Schedule\Post
+    public function post(int $draft_ID, \MailjetSDK\DTOs\NewCampaigndraftSchedule $body): \MailjetSDK\Responses\V3\REST\Campaigndraft\ByDraftID\Schedule\Post
     {
         /** @var \MailjetSDK\Responses\V3\REST\Campaigndraft\ByDraftID\Schedule\Post $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload, path: ['draft_ID' => $draft_ID]);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['draft_ID' => $draft_ID], body: $body);
         return $result;
     }
 
@@ -243,10 +243,10 @@ final class Schedule extends \MailjetSDK\Client
      *
      * Update the sending schedule of a campaign draft.
      */
-    public function put(int $draft_ID, \MailjetSDK\DTOs\Update\CampaigndraftSchedule $payload): \MailjetSDK\Responses\V3\REST\Campaigndraft\ByDraftID\Schedule\Put
+    public function put(int $draft_ID, \MailjetSDK\DTOs\Update\CampaigndraftSchedule $body): \MailjetSDK\Responses\V3\REST\Campaigndraft\ByDraftID\Schedule\Put
     {
         /** @var \MailjetSDK\Responses\V3\REST\Campaigndraft\ByDraftID\Schedule\Put $result */
-        $result = $this->executeBody(self::operation(self::PUT), $payload, path: ['draft_ID' => $draft_ID]);
+        $result = $this->executeInputs(self::operation(self::PUT), path: ['draft_ID' => $draft_ID], body: $body);
         return $result;
     }
 }

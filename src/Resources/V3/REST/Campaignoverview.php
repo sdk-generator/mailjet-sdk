@@ -56,10 +56,10 @@ final class Campaignoverview extends \MailjetSDK\Client
      *
      * Retrieve delivery and engagement statistics for all drafts, AB Testing objects or sent campaigns. In addition, for each object you will see its type, edit tool used and creation time, as well as general info like the title and subject line for the campaign.
      */
-    public function get(?\MailjetSDK\GetParams\V3\REST\Campaignoverview $params = null): \MailjetSDK\Responses\V3\REST\Campaignoverview\Get
+    public function get(?\MailjetSDK\Params\Query\V3\REST\Campaignoverview\Get $query = null): \MailjetSDK\Responses\V3\REST\Campaignoverview\Get
     {
         /** @var \MailjetSDK\Responses\V3\REST\Campaignoverview\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -116,7 +116,7 @@ final class Campaignoverview extends \MailjetSDK\Client
     public function getByID(string $ID): \MailjetSDK\Responses\V3\REST\Campaignoverview\ByID\Get
     {
         /** @var \MailjetSDK\Responses\V3\REST\Campaignoverview\ByID\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: ['ID' => $ID]);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: ['ID' => $ID]);
         return $result;
     }
 }

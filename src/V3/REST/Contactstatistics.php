@@ -12,9 +12,9 @@ final class Contactstatistics extends \MailjetSDK\MailjetAPISDK
      *
      * Retrieve a list of overall aggregated delivery and engagement statistics, grouped by contact.
      */
-    public static function get(?\MailjetSDK\GetParams\V3\REST\Contactstatistics $params = null): \MailjetSDK\Responses\V3\REST\Contactstatistics\Get
+    public static function get(?\MailjetSDK\Params\Query\V3\REST\Contactstatistics\Get $query = null): \MailjetSDK\Responses\V3\REST\Contactstatistics\Get
     {
-        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Contactstatistics::class)->get($params);
+        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Contactstatistics::class)->get($query);
     }
 
     /** GET /v3/REST/contactstatistics/{contact_ID} [operationId: get_v3_contactstatistics_id] */

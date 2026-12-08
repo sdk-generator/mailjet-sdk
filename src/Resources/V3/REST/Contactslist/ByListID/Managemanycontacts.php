@@ -65,10 +65,10 @@ final class Managemanycontacts extends \MailjetSDK\Client
      *
      * Manage multiple contacts by adding, removing or unsubscribing them from a specific contact list. Once you submit the `POST` request, it will return a `JobID`, which you can use to verify the success of the `POST` request, as well as see what kind of errors came up. To obtain a valid `list_ID`, first call `GET /v3/REST/contactslist` to list your contact lists.
      */
-    public function post(int $list_ID, \MailjetSDK\DTOs\NewContactslistManageManyContacts $payload): \MailjetSDK\Responses\V3\REST\Contactslist\ByListID\Managemanycontacts\Post
+    public function post(int $list_ID, \MailjetSDK\DTOs\NewContactslistManageManyContacts $body): \MailjetSDK\Responses\V3\REST\Contactslist\ByListID\Managemanycontacts\Post
     {
         /** @var \MailjetSDK\Responses\V3\REST\Contactslist\ByListID\Managemanycontacts\Post $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload, path: ['list_ID' => $list_ID]);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['list_ID' => $list_ID], body: $body);
         return $result;
     }
 
@@ -125,7 +125,7 @@ final class Managemanycontacts extends \MailjetSDK\Client
     public function getByJobID(\MailjetSDK\PathParams\V3\REST\Contactslist\ByListID\Managemanycontacts\ByJobID $identifier): \MailjetSDK\Responses\V3\REST\Contactslist\ByListID\Managemanycontacts\ByJobID\Get
     {
         /** @var \MailjetSDK\Responses\V3\REST\Contactslist\ByListID\Managemanycontacts\ByJobID\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_JOB_ID), path: $identifier);
+        $result = $this->executeInputs(self::operation(self::GET_BY_JOB_ID), path: $identifier);
         return $result;
     }
 }

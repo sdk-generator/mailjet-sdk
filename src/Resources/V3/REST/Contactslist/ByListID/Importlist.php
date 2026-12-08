@@ -65,10 +65,10 @@ final class Importlist extends \MailjetSDK\Client
      *
      * Add, unsubscribe or remove the contacts present in a list to / from another list. The list ID specified in the body of the payload is the source, while ID in the path specifies the destination list. To obtain a valid `list_ID`, first call `GET /v3/REST/contactslist` to list your contact lists.
      */
-    public function post(int $list_ID, \MailjetSDK\DTOs\NewContactslistImportList $payload): \MailjetSDK\Responses\V3\REST\Contactslist\ByListID\Importlist\Post
+    public function post(int $list_ID, \MailjetSDK\DTOs\NewContactslistImportList $body): \MailjetSDK\Responses\V3\REST\Contactslist\ByListID\Importlist\Post
     {
         /** @var \MailjetSDK\Responses\V3\REST\Contactslist\ByListID\Importlist\Post $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload, path: ['list_ID' => $list_ID]);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['list_ID' => $list_ID], body: $body);
         return $result;
     }
 
@@ -125,7 +125,7 @@ final class Importlist extends \MailjetSDK\Client
     public function getByJobID(\MailjetSDK\PathParams\V3\REST\Contactslist\ByListID\Importlist\ByJobID $identifier): \MailjetSDK\Responses\V3\REST\Contactslist\ByListID\Importlist\ByJobID\Get
     {
         /** @var \MailjetSDK\Responses\V3\REST\Contactslist\ByListID\Importlist\ByJobID\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_JOB_ID), path: $identifier);
+        $result = $this->executeInputs(self::operation(self::GET_BY_JOB_ID), path: $identifier);
         return $result;
     }
 }

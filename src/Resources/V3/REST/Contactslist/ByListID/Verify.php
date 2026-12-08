@@ -65,10 +65,10 @@ final class Verify extends \MailjetSDK\Client
      *
      * Creates a job to verify a contact list. The job will process the contact list for verification  and `GET /contactslist/{list_ID}/verify/{job_ID}` can be used to retrieve results of the job. Typically, processing will complete in less than 5 minutes. We recommend calling `GET /contactslist/{list_ID/verify/{job_ID}` every 30 seconds to poll for results. To obtain a valid `list_ID`, first call `GET /v3/REST/contactslist` to list your contact lists.
      */
-    public function post(int $list_ID, \MailjetSDK\DTOs\NewContactslistVerify $payload): \MailjetSDK\Responses\V3\REST\Contactslist\ByListID\Verify\Post
+    public function post(int $list_ID, \MailjetSDK\DTOs\NewContactslistVerify $body): \MailjetSDK\Responses\V3\REST\Contactslist\ByListID\Verify\Post
     {
         /** @var \MailjetSDK\Responses\V3\REST\Contactslist\ByListID\Verify\Post $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload, path: ['list_ID' => $list_ID]);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['list_ID' => $list_ID], body: $body);
         return $result;
     }
 
@@ -125,7 +125,7 @@ final class Verify extends \MailjetSDK\Client
     public function getByJobID(\MailjetSDK\PathParams\V3\REST\Contactslist\ByListID\Verify\ByJobID $identifier): \MailjetSDK\Responses\V3\REST\Contactslist\ByListID\Verify\ByJobID\Get
     {
         /** @var \MailjetSDK\Responses\V3\REST\Contactslist\ByListID\Verify\ByJobID\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_JOB_ID), path: $identifier);
+        $result = $this->executeInputs(self::operation(self::GET_BY_JOB_ID), path: $identifier);
         return $result;
     }
 }

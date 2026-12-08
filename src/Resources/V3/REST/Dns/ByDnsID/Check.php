@@ -62,7 +62,7 @@ final class Check extends \MailjetSDK\Client
     public function post(int $dns_ID): \MailjetSDK\Responses\V3\REST\Dns\ByDnsID\Check\Post
     {
         /** @var \MailjetSDK\Responses\V3\REST\Dns\ByDnsID\Check\Post $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['dns_ID' => $dns_ID]);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['dns_ID' => $dns_ID]);
         return $result;
     }
 }

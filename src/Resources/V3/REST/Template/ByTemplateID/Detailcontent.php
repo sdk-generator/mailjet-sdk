@@ -59,7 +59,7 @@ final class Detailcontent extends \MailjetSDK\Client
     public function get(int $template_ID): \MailjetSDK\Responses\V3\REST\Template\ByTemplateID\Detailcontent\Get
     {
         /** @var \MailjetSDK\Responses\V3\REST\Template\ByTemplateID\Detailcontent\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['template_ID' => $template_ID]);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['template_ID' => $template_ID]);
         return $result;
     }
 
@@ -122,10 +122,10 @@ final class Detailcontent extends \MailjetSDK\Client
      *
      * Create the contents of an email template. You can select a Text part, HTML part, MJML content, as well as additional headers. To obtain a valid `template_ID`, first call `GET /v3/REST/template` to list your templates.
      */
-    public function post(int $template_ID, \MailjetSDK\DTOs\NewTemplateDetailcontent $payload): \MailjetSDK\Responses\V3\REST\Template\ByTemplateID\Detailcontent\Post
+    public function post(int $template_ID, \MailjetSDK\DTOs\NewTemplateDetailcontent $body): \MailjetSDK\Responses\V3\REST\Template\ByTemplateID\Detailcontent\Post
     {
         /** @var \MailjetSDK\Responses\V3\REST\Template\ByTemplateID\Detailcontent\Post $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload, path: ['template_ID' => $template_ID]);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['template_ID' => $template_ID], body: $body);
         return $result;
     }
 
@@ -188,10 +188,10 @@ final class Detailcontent extends \MailjetSDK\Client
      *
      * Update the contents of an email template - the Text part, HTML part, MJML content and/or the additional headers. To obtain a valid `template_ID`, first call `GET /v3/REST/template` to list your templates.
      */
-    public function put(int $template_ID, \MailjetSDK\DTOs\NewTemplateDetailcontent $payload): \MailjetSDK\Responses\V3\REST\Template\ByTemplateID\Detailcontent\Put
+    public function put(int $template_ID, \MailjetSDK\DTOs\NewTemplateDetailcontent $body): \MailjetSDK\Responses\V3\REST\Template\ByTemplateID\Detailcontent\Put
     {
         /** @var \MailjetSDK\Responses\V3\REST\Template\ByTemplateID\Detailcontent\Put $result */
-        $result = $this->executeBody(self::operation(self::PUT), $payload, path: ['template_ID' => $template_ID]);
+        $result = $this->executeInputs(self::operation(self::PUT), path: ['template_ID' => $template_ID], body: $body);
         return $result;
     }
 }

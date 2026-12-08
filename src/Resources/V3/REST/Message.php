@@ -56,10 +56,10 @@ final class Message extends \MailjetSDK\Client
      *
      * Get a list of messages with specific information on the type of content, tracking, sending and delivery.
      */
-    public function get(?\MailjetSDK\GetParams\V3\REST\Message $params = null): \MailjetSDK\Responses\V3\REST\Message\Get
+    public function get(?\MailjetSDK\Params\Query\V3\REST\Message\Get $query = null): \MailjetSDK\Responses\V3\REST\Message\Get
     {
         /** @var \MailjetSDK\Responses\V3\REST\Message\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -116,7 +116,7 @@ final class Message extends \MailjetSDK\Client
     public function getByMessageID(int $message_ID): \MailjetSDK\Responses\V3\REST\Message\ByMessageID\Get
     {
         /** @var \MailjetSDK\Responses\V3\REST\Message\ByMessageID\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_MESSAGE_ID), path: ['message_ID' => $message_ID]);
+        $result = $this->executeInputs(self::operation(self::GET_BY_MESSAGE_ID), path: ['message_ID' => $message_ID]);
         return $result;
     }
 }

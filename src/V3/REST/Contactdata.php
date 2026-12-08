@@ -12,9 +12,9 @@ final class Contactdata extends \MailjetSDK\MailjetAPISDK
      *
      * Retrieve a list of contacts with all properties and respective values associated with those contacts.
      */
-    public static function get(?\MailjetSDK\GetParams\V3\REST\Contactdata $params = null): \MailjetSDK\Responses\V3\REST\Contactdata\Get
+    public static function get(?\MailjetSDK\Params\Query\V3\REST\Contactdata\Get $query = null): \MailjetSDK\Responses\V3\REST\Contactdata\Get
     {
-        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Contactdata::class)->get($params);
+        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Contactdata::class)->get($query);
     }
 
     /** DELETE /v3/REST/contactdata/{contact_ID} [operationId: delete_v3_contactdata_id] */
@@ -45,8 +45,8 @@ final class Contactdata extends \MailjetSDK\MailjetAPISDK
      *
      * Update the extra static data for a contact by using your already created `/contactmetadata` objects (contact properties) and assigning / updating values to them for the specific `ContactID`. To obtain a valid `contact_ID`, first call `GET /v3/REST/contact` to list your contacts.
      */
-    public static function putByContactID(int $contact_ID, \MailjetSDK\DTOs\Update\Contactdata $payload): \MailjetSDK\Responses\V3\REST\Contactdata\ByContactID\Put
+    public static function putByContactID(int $contact_ID, \MailjetSDK\DTOs\Update\Contactdata $body): \MailjetSDK\Responses\V3\REST\Contactdata\ByContactID\Put
     {
-        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Contactdata::class)->putByContactID($contact_ID, $payload);
+        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Contactdata::class)->putByContactID($contact_ID, $body);
     }
 }

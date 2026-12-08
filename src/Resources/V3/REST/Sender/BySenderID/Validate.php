@@ -62,7 +62,7 @@ final class Validate extends \MailjetSDK\Client
     public function post(int $sender_ID): \MailjetSDK\Responses\V3\REST\Sender\BySenderID\Validate\Post
     {
         /** @var \MailjetSDK\Responses\V3\REST\Sender\BySenderID\Validate\Post $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['sender_ID' => $sender_ID]);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['sender_ID' => $sender_ID]);
         return $result;
     }
 }

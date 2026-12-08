@@ -13,8 +13,8 @@ final class Statcounters extends \MailjetSDK\MailjetAPISDK
      * Get aggregated statistics for a specific campaign, list, API Key or sender email address. Both message-based and event-based stats can be retrieved.
      *
      */
-    public static function get(\MailjetSDK\GetParams\V3\REST\Statcounters $params): \MailjetSDK\Responses\V3\REST\Statcounters\Get
+    public static function get(?\MailjetSDK\Params\Query\V3\REST\Statcounters\Get $query = null): \MailjetSDK\Responses\V3\REST\Statcounters\Get
     {
-        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Statcounters::class)->get($params);
+        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Statcounters::class)->get($query);
     }
 }
