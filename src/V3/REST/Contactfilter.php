@@ -12,9 +12,9 @@ final class Contactfilter extends \MailjetSDK\MailjetAPISDK
      *
      * Retrieve a list of all segments and details on their configuration. Segments can be applied on contact lists when you send your campaigns. Segmentation is done based on additional data saved for contacts via `/contactmetadata` and/or based on contact activity (or lack thereof).
      */
-    public static function get(?\MailjetSDK\GetParams\V3\REST\Contactfilter $params = null): \MailjetSDK\Responses\V3\REST\Contactfilter\Get
+    public static function get(?\MailjetSDK\Params\Query\V3\REST\Contactfilter\Get $query = null): \MailjetSDK\Responses\V3\REST\Contactfilter\Get
     {
-        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Contactfilter::class)->get($params);
+        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Contactfilter::class)->get($query);
     }
 
     /** POST /v3/REST/contactfilter [operationId: post_v3_contactfilter] */
@@ -23,9 +23,9 @@ final class Contactfilter extends \MailjetSDK\MailjetAPISDK
      *
      * Create a new segmentation formula to be applied on contact lists when you send your campaigns. Segmentation can be done based on additional data saved for contacts via `/contactmetadata` and/or based on contact activity (or lack thereof). The properties used in `Expression` must already exist on your account - create them first with `POST /v3/REST/contactmetadata`, otherwise the request fails with `Unknown identifier`.
      */
-    public static function post(\MailjetSDK\DTOs\NewContactfilter $payload): \MailjetSDK\Responses\V3\REST\Contactfilter\Post
+    public static function post(\MailjetSDK\DTOs\NewContactfilter $body): \MailjetSDK\Responses\V3\REST\Contactfilter\Post
     {
-        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Contactfilter::class)->post($payload);
+        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Contactfilter::class)->post($body);
     }
 
     /** DELETE /v3/REST/contactfilter/{contactfilter_ID} [operationId: delete_v3_contactfilter_id] */
@@ -62,8 +62,8 @@ final class Contactfilter extends \MailjetSDK\MailjetAPISDK
      * Only segments with `deleted` status can be updated via the API. Deleted segments can be updated to `unused`.
      *  To obtain a valid `contactfilter_ID`, first call `GET /v3/REST/contactfilter` to list your segments.
      */
-    public static function putByContactfilterID(int $contactfilter_ID, \MailjetSDK\DTOs\Update\Contactfilter $payload): \MailjetSDK\Responses\V3\REST\Contactfilter\ByContactfilterID\Put
+    public static function putByContactfilterID(int $contactfilter_ID, \MailjetSDK\DTOs\Update\Contactfilter $body): \MailjetSDK\Responses\V3\REST\Contactfilter\ByContactfilterID\Put
     {
-        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Contactfilter::class)->putByContactfilterID($contactfilter_ID, $payload);
+        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Contactfilter::class)->putByContactfilterID($contactfilter_ID, $body);
     }
 }

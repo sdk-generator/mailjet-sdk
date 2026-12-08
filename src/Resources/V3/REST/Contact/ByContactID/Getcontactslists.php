@@ -59,7 +59,7 @@ final class Getcontactslists extends \MailjetSDK\Client
     public function get(int $contact_ID): \MailjetSDK\Responses\V3\REST\Contact\ByContactID\Getcontactslists\Get
     {
         /** @var \MailjetSDK\Responses\V3\REST\Contact\ByContactID\Getcontactslists\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['contact_ID' => $contact_ID]);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['contact_ID' => $contact_ID]);
         return $result;
     }
 }

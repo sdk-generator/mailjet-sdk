@@ -56,10 +56,10 @@ final class Apikey extends \MailjetSDK\Client
      *
      * Retrieve a list of all API Keys and their configuration settings. API Keys are used as credentials to access the API and SMTP server.
      */
-    public function get(?\MailjetSDK\GetParams\V3\REST\Apikey $params = null): \MailjetSDK\Responses\V3\REST\Apikey\Get
+    public function get(?\MailjetSDK\Params\Query\V3\REST\Apikey\Get $query = null): \MailjetSDK\Responses\V3\REST\Apikey\Get
     {
         /** @var \MailjetSDK\Responses\V3\REST\Apikey\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -122,10 +122,10 @@ final class Apikey extends \MailjetSDK\Client
      *
      * Create a sub-account with a new Public and Secret API Key. API Keys are used as credentials to access the API and SMTP server.
      */
-    public function post(\MailjetSDK\DTOs\NewApikey $payload): \MailjetSDK\Responses\V3\REST\Apikey\Post
+    public function post(\MailjetSDK\DTOs\NewApikey $body): \MailjetSDK\Responses\V3\REST\Apikey\Post
     {
         /** @var \MailjetSDK\Responses\V3\REST\Apikey\Post $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -182,7 +182,7 @@ final class Apikey extends \MailjetSDK\Client
     public function getByApikeyID(int $apikey_ID): \MailjetSDK\Responses\V3\REST\Apikey\ByApikeyID\Get
     {
         /** @var \MailjetSDK\Responses\V3\REST\Apikey\ByApikeyID\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_APIKEY_ID), path: ['apikey_ID' => $apikey_ID]);
+        $result = $this->executeInputs(self::operation(self::GET_BY_APIKEY_ID), path: ['apikey_ID' => $apikey_ID]);
         return $result;
     }
 
@@ -242,10 +242,10 @@ final class Apikey extends \MailjetSDK\Client
      *
      * Update the settings of an existing API Key. You can use this to deactivate an API Key as well. API Keys are used as credentials to access the API and SMTP server. To obtain a valid `apikey_ID`, first call `GET /v3/REST/apikey` to list your API keys.
      */
-    public function putByApikeyID(int $apikey_ID, \MailjetSDK\DTOs\Update\Apikey $payload): \MailjetSDK\Responses\V3\REST\Apikey\ByApikeyID\Put
+    public function putByApikeyID(int $apikey_ID, \MailjetSDK\DTOs\Update\Apikey $body): \MailjetSDK\Responses\V3\REST\Apikey\ByApikeyID\Put
     {
         /** @var \MailjetSDK\Responses\V3\REST\Apikey\ByApikeyID\Put $result */
-        $result = $this->executeBody(self::operation(self::PUT_BY_APIKEY_ID), $payload, path: ['apikey_ID' => $apikey_ID]);
+        $result = $this->executeInputs(self::operation(self::PUT_BY_APIKEY_ID), path: ['apikey_ID' => $apikey_ID], body: $body);
         return $result;
     }
 }

@@ -61,10 +61,13 @@ final class Campaigngraphstatistics extends \MailjetSDK\Client
      *
      * @deprecated
      */
-    public function get(\MailjetSDK\GetParams\V3\REST\Campaigngraphstatistics $params): \MailjetSDK\Responses\V3\REST\Campaigngraphstatistics\Get
+    public function get(?\MailjetSDK\Params\Query\V3\REST\Campaigngraphstatistics\Get $query = null): \MailjetSDK\Responses\V3\REST\Campaigngraphstatistics\Get
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \MailjetSDK\Responses\V3\REST\Campaigngraphstatistics\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -123,10 +126,10 @@ final class Campaigngraphstatistics extends \MailjetSDK\Client
      *
      * @deprecated
      */
-    public function getByCampaignID(int $campaign_ID, ?\MailjetSDK\GetParams\V3\REST\Campaigngraphstatistics\ByCampaignID $params = null): \MailjetSDK\Responses\V3\REST\Campaigngraphstatistics\ByCampaignID\Get
+    public function getByCampaignID(int $campaign_ID, ?\MailjetSDK\Params\Query\V3\REST\Campaigngraphstatistics\ByCampaignID\Get $query = null): \MailjetSDK\Responses\V3\REST\Campaigngraphstatistics\ByCampaignID\Get
     {
         /** @var \MailjetSDK\Responses\V3\REST\Campaigngraphstatistics\ByCampaignID\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_CAMPAIGN_ID), path: ['campaign_ID' => $campaign_ID], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_CAMPAIGN_ID), path: ['campaign_ID' => $campaign_ID], query: $query);
         return $result;
     }
 }

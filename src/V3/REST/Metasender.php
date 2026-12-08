@@ -15,9 +15,9 @@ final class Metasender extends \MailjetSDK\MailjetAPISDK
      * > Note: The maximum number of senders and metasenders per user is 100. This includes both validated (`Active`) and non-validated (`Inactive`) ones, but does not include Deleted senders / metasenders.
      *
      */
-    public static function get(?\MailjetSDK\GetParams\V3\REST\Metasender $params = null): \MailjetSDK\Responses\V3\REST\Metasender\Get
+    public static function get(?\MailjetSDK\Params\Query\V3\REST\Metasender\Get $query = null): \MailjetSDK\Responses\V3\REST\Metasender\Get
     {
-        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Metasender::class)->get($params);
+        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Metasender::class)->get($query);
     }
 
     /** POST /v3/REST/metasender [operationId: post_v3_metasender] */
@@ -29,9 +29,9 @@ final class Metasender extends \MailjetSDK\MailjetAPISDK
      * > Note: The maximum number of senders and metasenders per user is 100. This includes both validated (`Active`) and non-validated (`Inactive`) ones, but does not include Deleted senders / metasenders.
      *
      */
-    public static function post(\MailjetSDK\DTOs\NewMetasender $payload): \MailjetSDK\Responses\V3\REST\Metasender\Post
+    public static function post(\MailjetSDK\DTOs\NewMetasender $body): \MailjetSDK\Responses\V3\REST\Metasender\Post
     {
-        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Metasender::class)->post($payload);
+        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Metasender::class)->post($body);
     }
 
     /** GET /v3/REST/metasender/{metasender_ID} [operationId: get_v3_metasender_id] */
@@ -51,8 +51,8 @@ final class Metasender extends \MailjetSDK\MailjetAPISDK
      *
      * Update and existing metasender email address or domain. Only the email address and description can be updated. To obtain a valid `metasender_ID`, first call `GET /v3/REST/metasender` to list your metasenders.
      */
-    public static function putByMetasenderID(int $metasender_ID, \MailjetSDK\DTOs\Update\Metasender $payload): \MailjetSDK\Responses\V3\REST\Metasender\ByMetasenderID\Put
+    public static function putByMetasenderID(int $metasender_ID, \MailjetSDK\DTOs\Update\Metasender $body): \MailjetSDK\Responses\V3\REST\Metasender\ByMetasenderID\Put
     {
-        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Metasender::class)->putByMetasenderID($metasender_ID, $payload);
+        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Metasender::class)->putByMetasenderID($metasender_ID, $body);
     }
 }

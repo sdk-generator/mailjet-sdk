@@ -67,10 +67,10 @@ final class Test extends \MailjetSDK\Client
      *
      * @deprecated
      */
-    public function post(int $newsletter_ID, ?\MailjetSDK\DTOs\NewNewsletterTest $payload = null): \MailjetSDK\Responses\V3\REST\Newsletter\ByNewsletterID\Test\Post
+    public function post(int $newsletter_ID, \MailjetSDK\DTOs\NewNewsletterTest|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \MailjetSDK\Responses\V3\REST\Newsletter\ByNewsletterID\Test\Post
     {
         /** @var \MailjetSDK\Responses\V3\REST\Newsletter\ByNewsletterID\Test\Post $result */
-        $result = func_num_args() > 1 ? $this->executeBody(self::operation(self::POST), $payload, path: ['newsletter_ID' => $newsletter_ID]) : $this->executeArguments(self::operation(self::POST), path: ['newsletter_ID' => $newsletter_ID]);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['newsletter_ID' => $newsletter_ID], body: $body);
         return $result;
     }
 }

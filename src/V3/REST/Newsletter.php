@@ -14,9 +14,9 @@ final class Newsletter extends \MailjetSDK\MailjetAPISDK
      *
      * @deprecated
      */
-    public static function get(?\MailjetSDK\GetParams\V3\REST\Newsletter $params = null): \MailjetSDK\Responses\V3\REST\Newsletter\Get
+    public static function get(?\MailjetSDK\Params\Query\V3\REST\Newsletter\Get $query = null): \MailjetSDK\Responses\V3\REST\Newsletter\Get
     {
-        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Newsletter::class)->get($params);
+        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Newsletter::class)->get($query);
     }
 
     /** POST /v3/REST/newsletter [operationId: post_v3_newsletter] */
@@ -27,9 +27,9 @@ final class Newsletter extends \MailjetSDK\MailjetAPISDK
      *
      * @deprecated
      */
-    public static function post(\MailjetSDK\DTOs\NewNewsletter $payload): \MailjetSDK\Responses\V3\REST\Newsletter\Post
+    public static function post(\MailjetSDK\DTOs\NewNewsletter $body): \MailjetSDK\Responses\V3\REST\Newsletter\Post
     {
-        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Newsletter::class)->post($payload);
+        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Newsletter::class)->post($body);
     }
 
     /** GET /v3/REST/newsletter/{newsletter_ID} [operationId: get_v3_newsletter_id] */
@@ -53,8 +53,8 @@ final class Newsletter extends \MailjetSDK\MailjetAPISDK
      *
      * @deprecated
      */
-    public static function putByNewsletterID(int $newsletter_ID, \MailjetSDK\DTOs\Update\Newsletter $payload): \MailjetSDK\Responses\V3\REST\Newsletter\ByNewsletterID\Put
+    public static function putByNewsletterID(int $newsletter_ID, \MailjetSDK\DTOs\Update\Newsletter $body): \MailjetSDK\Responses\V3\REST\Newsletter\ByNewsletterID\Put
     {
-        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Newsletter::class)->putByNewsletterID($newsletter_ID, $payload);
+        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Newsletter::class)->putByNewsletterID($newsletter_ID, $body);
     }
 }

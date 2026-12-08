@@ -59,7 +59,7 @@ final class Status extends \MailjetSDK\Client
     public function get(int $draft_ID): \MailjetSDK\Responses\V3\REST\Campaigndraft\ByDraftID\Status\Get
     {
         /** @var \MailjetSDK\Responses\V3\REST\Campaigndraft\ByDraftID\Status\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['draft_ID' => $draft_ID]);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['draft_ID' => $draft_ID]);
         return $result;
     }
 }

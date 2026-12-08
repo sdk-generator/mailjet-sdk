@@ -59,7 +59,7 @@ final class Messagehistory extends \MailjetSDK\Client
     public function getByMessageID(int $message_ID): \MailjetSDK\Responses\V3\REST\Messagehistory\ByMessageID\Get
     {
         /** @var \MailjetSDK\Responses\V3\REST\Messagehistory\ByMessageID\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_MESSAGE_ID), path: ['message_ID' => $message_ID]);
+        $result = $this->executeInputs(self::operation(self::GET_BY_MESSAGE_ID), path: ['message_ID' => $message_ID]);
         return $result;
     }
 }

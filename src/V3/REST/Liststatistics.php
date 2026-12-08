@@ -17,9 +17,9 @@ final class Liststatistics extends \MailjetSDK\MailjetAPISDK
      *
      * @deprecated
      */
-    public static function get(?\MailjetSDK\GetParams\V3\REST\Liststatistics $params = null): \MailjetSDK\Responses\V3\REST\Liststatistics\Get
+    public static function get(?\MailjetSDK\Params\Query\V3\REST\Liststatistics\Get $query = null): \MailjetSDK\Responses\V3\REST\Liststatistics\Get
     {
-        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Liststatistics::class)->get($params);
+        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Liststatistics::class)->get($query);
     }
 
     /** GET /v3/REST/liststatistics/{list_ID} [operationId: get_v3_liststatistics_id] */

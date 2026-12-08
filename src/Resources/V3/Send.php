@@ -65,10 +65,10 @@ final class Send extends \MailjetSDK\Client
      *
      * Send a message via Send API v3. Send API v3 is built mainly for speed, allowing you to send up to 100 messages in a single API call, as opposed to v3.1, where the limit is 50 messages per call. However, it lacks some of the more complex functionalities of Send API v3.1 like detailed feedback information in case of sending errors.
      */
-    public function post(\MailjetSDK\DTOs\NewMessageSendAPIv3Send $payload): \MailjetSDK\Responses\V3\Send\Post
+    public function post(\MailjetSDK\DTOs\NewMessageSendAPIv3Send $body): \MailjetSDK\Responses\V3\Send\Post
     {
         /** @var \MailjetSDK\Responses\V3\Send\Post $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 }

@@ -15,9 +15,9 @@ final class Managemanycontacts extends \MailjetSDK\MailjetAPISDK
      * Once you submit the `POST` request, it will return a `JobID`, which you can use to verify the success of the `POST` request, as well as see what kind of errors came up.
      *
      */
-    public static function post(\MailjetSDK\DTOs\NewContactManagemanycontacts $payload): \MailjetSDK\Responses\V3\REST\Contact\Managemanycontacts\Post
+    public static function post(\MailjetSDK\DTOs\NewContactManagemanycontacts $body): \MailjetSDK\Responses\V3\REST\Contact\Managemanycontacts\Post
     {
-        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Contact\Managemanycontacts::class)->post($payload);
+        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Contact\Managemanycontacts::class)->post($body);
     }
 
     /** GET /v3/REST/contact/managemanycontacts/{job_ID} [operationId: get_v3_contact_managemanycontacts_id] */

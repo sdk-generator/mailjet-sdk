@@ -17,9 +17,9 @@ final class Campaigngraphstatistics extends \MailjetSDK\MailjetAPISDK
      *
      * @deprecated
      */
-    public static function get(\MailjetSDK\GetParams\V3\REST\Campaigngraphstatistics $params): \MailjetSDK\Responses\V3\REST\Campaigngraphstatistics\Get
+    public static function get(?\MailjetSDK\Params\Query\V3\REST\Campaigngraphstatistics\Get $query = null): \MailjetSDK\Responses\V3\REST\Campaigngraphstatistics\Get
     {
-        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Campaigngraphstatistics::class)->get($params);
+        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Campaigngraphstatistics::class)->get($query);
     }
 
     /** GET /v3/REST/campaigngraphstatistics/{campaign_ID} [operationId: get_v3_campaigngraphstatistics_id] */
@@ -33,8 +33,8 @@ final class Campaigngraphstatistics extends \MailjetSDK\MailjetAPISDK
      *
      * @deprecated
      */
-    public static function getByCampaignID(int $campaign_ID, ?\MailjetSDK\GetParams\V3\REST\Campaigngraphstatistics\ByCampaignID $params = null): \MailjetSDK\Responses\V3\REST\Campaigngraphstatistics\ByCampaignID\Get
+    public static function getByCampaignID(int $campaign_ID, ?\MailjetSDK\Params\Query\V3\REST\Campaigngraphstatistics\ByCampaignID\Get $query = null): \MailjetSDK\Responses\V3\REST\Campaigngraphstatistics\ByCampaignID\Get
     {
-        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Campaigngraphstatistics::class)->getByCampaignID($campaign_ID, $params);
+        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Campaigngraphstatistics::class)->getByCampaignID($campaign_ID, $query);
     }
 }

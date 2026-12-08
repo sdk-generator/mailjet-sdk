@@ -12,11 +12,8 @@ final class Test extends \MailjetSDK\MailjetAPISDK
      *
      * Test a created campaign draft by sending it to a selection of recipients. The status of the campaign draft will not be affected by the test. To obtain a valid `draft_ID`, first call `GET /v3/REST/campaigndraft` to list your campaign drafts.
      */
-    public static function post(int $draft_ID, ?\MailjetSDK\DTOs\NewCampaigndraftTest $payload = null): \MailjetSDK\Responses\V3\REST\Campaigndraft\ByDraftID\Test\Post
+    public static function post(int $draft_ID, \MailjetSDK\DTOs\NewCampaigndraftTest|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \MailjetSDK\Responses\V3\REST\Campaigndraft\ByDraftID\Test\Post
     {
-        if (func_num_args() <= 1) {
-            return self::client()->resource(\MailjetSDK\Resources\V3\REST\Campaigndraft\ByDraftID\Test::class)->post($draft_ID);
-        }
-        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Campaigndraft\ByDraftID\Test::class)->post($draft_ID, $payload);
+        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Campaigndraft\ByDraftID\Test::class)->post($draft_ID, $body);
     }
 }

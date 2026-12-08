@@ -59,7 +59,7 @@ final class Parseroute extends \MailjetSDK\Client
     public function get(): \MailjetSDK\Responses\V3\REST\Parseroute\Get
     {
         /** @var \MailjetSDK\Responses\V3\REST\Parseroute\Get $result */
-        $result = $this->executeOperation(self::operation(self::GET));
+        $result = $this->executeInputs(self::operation(self::GET));
         return $result;
     }
 
@@ -125,10 +125,10 @@ final class Parseroute extends \MailjetSDK\Client
      * > Note: The URL provided cannot be a root URL.
      *
      */
-    public function post(\MailjetSDK\DTOs\NewParseroute $payload): \MailjetSDK\Responses\V3\REST\Parseroute\Post
+    public function post(\MailjetSDK\DTOs\NewParseroute $body): \MailjetSDK\Responses\V3\REST\Parseroute\Post
     {
         /** @var \MailjetSDK\Responses\V3\REST\Parseroute\Post $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -186,7 +186,7 @@ final class Parseroute extends \MailjetSDK\Client
      */
     public function deleteByParserouteID(int $parseroute_ID): void
     {
-        $this->executeArguments(self::operation(self::DELETE_BY_PARSEROUTE_ID), path: ['parseroute_ID' => $parseroute_ID]);
+        $this->executeInputs(self::operation(self::DELETE_BY_PARSEROUTE_ID), path: ['parseroute_ID' => $parseroute_ID]);
         return;
     }
 
@@ -243,7 +243,7 @@ final class Parseroute extends \MailjetSDK\Client
     public function getByParserouteID(int $parseroute_ID): \MailjetSDK\Responses\V3\REST\Parseroute\ByParserouteID\Get
     {
         /** @var \MailjetSDK\Responses\V3\REST\Parseroute\ByParserouteID\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_PARSEROUTE_ID), path: ['parseroute_ID' => $parseroute_ID]);
+        $result = $this->executeInputs(self::operation(self::GET_BY_PARSEROUTE_ID), path: ['parseroute_ID' => $parseroute_ID]);
         return $result;
     }
 
@@ -303,10 +303,10 @@ final class Parseroute extends \MailjetSDK\Client
      *
      * Update the settings of an existing parseroute instance - the webhook URL and/or email address. To obtain a valid `parseroute_ID`, first call `GET /v3/REST/parseroute` to list your parseroutes.
      */
-    public function putByParserouteID(int $parseroute_ID, \MailjetSDK\DTOs\Update\Parseroute $payload): \MailjetSDK\Responses\V3\REST\Parseroute\ByParserouteID\Put
+    public function putByParserouteID(int $parseroute_ID, \MailjetSDK\DTOs\Update\Parseroute $body): \MailjetSDK\Responses\V3\REST\Parseroute\ByParserouteID\Put
     {
         /** @var \MailjetSDK\Responses\V3\REST\Parseroute\ByParserouteID\Put $result */
-        $result = $this->executeBody(self::operation(self::PUT_BY_PARSEROUTE_ID), $payload, path: ['parseroute_ID' => $parseroute_ID]);
+        $result = $this->executeInputs(self::operation(self::PUT_BY_PARSEROUTE_ID), path: ['parseroute_ID' => $parseroute_ID], body: $body);
         return $result;
     }
 }

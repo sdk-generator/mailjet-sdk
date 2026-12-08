@@ -26,8 +26,8 @@ final class Detailcontent extends \MailjetSDK\MailjetAPISDK
      * Each `POST` request overwrites any content previously added - e.g. if you have submitted HTML content on the initial `POST`, and on the next you only submit Text content, the previously saved value of `Html-part` will be deleted.
      *  To obtain a valid `draft_ID`, first call `GET /v3/REST/campaigndraft` to list your campaign drafts.
      */
-    public static function post(int $draft_ID, \MailjetSDK\DTOs\NewCampaigndraftDetailcontent $payload): \MailjetSDK\Responses\V3\REST\Campaigndraft\ByDraftID\Detailcontent\Post
+    public static function post(int $draft_ID, \MailjetSDK\DTOs\NewCampaigndraftDetailcontent $body): \MailjetSDK\Responses\V3\REST\Campaigndraft\ByDraftID\Detailcontent\Post
     {
-        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Campaigndraft\ByDraftID\Detailcontent::class)->post($draft_ID, $payload);
+        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Campaigndraft\ByDraftID\Detailcontent::class)->post($draft_ID, $body);
     }
 }

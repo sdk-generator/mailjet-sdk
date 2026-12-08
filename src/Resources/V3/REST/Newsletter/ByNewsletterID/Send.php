@@ -64,7 +64,7 @@ final class Send extends \MailjetSDK\Client
     public function post(int $newsletter_ID): \MailjetSDK\Responses\V3\REST\Newsletter\ByNewsletterID\Send\Post
     {
         /** @var \MailjetSDK\Responses\V3\REST\Newsletter\ByNewsletterID\Send\Post $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['newsletter_ID' => $newsletter_ID]);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['newsletter_ID' => $newsletter_ID]);
         return $result;
     }
 }

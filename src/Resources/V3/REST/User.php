@@ -56,10 +56,10 @@ final class User extends \MailjetSDK\Client
      *
      * Get general information on your user settings and activity.
      */
-    public function get(?\MailjetSDK\GetParams\V3\REST\User $params = null): \MailjetSDK\Responses\V3\REST\User\Get
+    public function get(?\MailjetSDK\Params\Query\V3\REST\User\Get $query = null): \MailjetSDK\Responses\V3\REST\User\Get
     {
         /** @var \MailjetSDK\Responses\V3\REST\User\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -119,10 +119,10 @@ final class User extends \MailjetSDK\Client
      *
      * Update the settings of your User ID - username, registered email, language and time zone settings.
      */
-    public function put(\MailjetSDK\DTOs\Update\User $payload): \MailjetSDK\Responses\V3\REST\User\Put
+    public function put(\MailjetSDK\DTOs\Update\User $body): \MailjetSDK\Responses\V3\REST\User\Put
     {
         /** @var \MailjetSDK\Responses\V3\REST\User\Put $result */
-        $result = $this->executeBody(self::operation(self::PUT), $payload);
+        $result = $this->executeInputs(self::operation(self::PUT), body: $body);
         return $result;
     }
 }

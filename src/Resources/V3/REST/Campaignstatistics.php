@@ -61,10 +61,10 @@ final class Campaignstatistics extends \MailjetSDK\Client
      *
      * @deprecated
      */
-    public function get(?\MailjetSDK\GetParams\V3\REST\Campaignstatistics $params = null): \MailjetSDK\Responses\V3\REST\Campaignstatistics\Get
+    public function get(?\MailjetSDK\Params\Query\V3\REST\Campaignstatistics\Get $query = null): \MailjetSDK\Responses\V3\REST\Campaignstatistics\Get
     {
         /** @var \MailjetSDK\Responses\V3\REST\Campaignstatistics\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -126,7 +126,7 @@ final class Campaignstatistics extends \MailjetSDK\Client
     public function getByCampaignID(int $campaign_ID): \MailjetSDK\Responses\V3\REST\Campaignstatistics\ByCampaignID\Get
     {
         /** @var \MailjetSDK\Responses\V3\REST\Campaignstatistics\ByCampaignID\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_CAMPAIGN_ID), path: ['campaign_ID' => $campaign_ID]);
+        $result = $this->executeInputs(self::operation(self::GET_BY_CAMPAIGN_ID), path: ['campaign_ID' => $campaign_ID]);
         return $result;
     }
 }

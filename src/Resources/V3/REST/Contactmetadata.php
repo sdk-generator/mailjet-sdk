@@ -56,10 +56,10 @@ final class Contactmetadata extends \MailjetSDK\Client
      *
      * Retrieve a list of contact properties and their general settings - name and data type.
      */
-    public function get(?\MailjetSDK\GetParams\V3\REST\Contactmetadata $params = null): \MailjetSDK\Responses\V3\REST\Contactmetadata\Get
+    public function get(?\MailjetSDK\Params\Query\V3\REST\Contactmetadata\Get $query = null): \MailjetSDK\Responses\V3\REST\Contactmetadata\Get
     {
         /** @var \MailjetSDK\Responses\V3\REST\Contactmetadata\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -122,10 +122,10 @@ final class Contactmetadata extends \MailjetSDK\Client
      *
      * Create a new contact property. Select its name and data type, then use it to assign property values for contacts of your choice (with `/contactdata`).
      */
-    public function post(\MailjetSDK\DTOs\NewContactmetadata $payload): \MailjetSDK\Responses\V3\REST\Contactmetadata\Post
+    public function post(\MailjetSDK\DTOs\NewContactmetadata $body): \MailjetSDK\Responses\V3\REST\Contactmetadata\Post
     {
         /** @var \MailjetSDK\Responses\V3\REST\Contactmetadata\Post $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -183,7 +183,7 @@ final class Contactmetadata extends \MailjetSDK\Client
      */
     public function deleteByContactmetadataID(int $contactmetadata_ID): void
     {
-        $this->executeArguments(self::operation(self::DELETE_BY_CONTACTMETADATA_ID), path: ['contactmetadata_ID' => $contactmetadata_ID]);
+        $this->executeInputs(self::operation(self::DELETE_BY_CONTACTMETADATA_ID), path: ['contactmetadata_ID' => $contactmetadata_ID]);
         return;
     }
 
@@ -240,7 +240,7 @@ final class Contactmetadata extends \MailjetSDK\Client
     public function getByContactmetadataID(int $contactmetadata_ID): \MailjetSDK\Responses\V3\REST\Contactmetadata\ByContactmetadataID\Get
     {
         /** @var \MailjetSDK\Responses\V3\REST\Contactmetadata\ByContactmetadataID\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_CONTACTMETADATA_ID), path: ['contactmetadata_ID' => $contactmetadata_ID]);
+        $result = $this->executeInputs(self::operation(self::GET_BY_CONTACTMETADATA_ID), path: ['contactmetadata_ID' => $contactmetadata_ID]);
         return $result;
     }
 
@@ -300,10 +300,10 @@ final class Contactmetadata extends \MailjetSDK\Client
      *
      * Update the settings of an existing contact property - name and data type. Changing the data type will not affect existing property values, but new values must be entered using the new data type. To obtain a valid `contactmetadata_ID`, first call `GET /v3/REST/contactmetadata` to list your contact properties.
      */
-    public function putByContactmetadataID(int $contactmetadata_ID, \MailjetSDK\DTOs\Update\Contactmetadata $payload): \MailjetSDK\Responses\V3\REST\Contactmetadata\ByContactmetadataID\Put
+    public function putByContactmetadataID(int $contactmetadata_ID, \MailjetSDK\DTOs\Update\Contactmetadata $body): \MailjetSDK\Responses\V3\REST\Contactmetadata\ByContactmetadataID\Put
     {
         /** @var \MailjetSDK\Responses\V3\REST\Contactmetadata\ByContactmetadataID\Put $result */
-        $result = $this->executeBody(self::operation(self::PUT_BY_CONTACTMETADATA_ID), $payload, path: ['contactmetadata_ID' => $contactmetadata_ID]);
+        $result = $this->executeInputs(self::operation(self::PUT_BY_CONTACTMETADATA_ID), path: ['contactmetadata_ID' => $contactmetadata_ID], body: $body);
         return $result;
     }
 }

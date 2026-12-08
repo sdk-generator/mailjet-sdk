@@ -12,9 +12,9 @@ final class Listrecipient extends \MailjetSDK\MailjetAPISDK
      *
      * Retrieve details on all list recipients, including the contact and list associated with them, as well as subscription status.
      */
-    public static function get(?\MailjetSDK\GetParams\V3\REST\Listrecipient $params = null): \MailjetSDK\Responses\V3\REST\Listrecipient\Get
+    public static function get(?\MailjetSDK\Params\Query\V3\REST\Listrecipient\Get $query = null): \MailjetSDK\Responses\V3\REST\Listrecipient\Get
     {
-        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Listrecipient::class)->get($params);
+        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Listrecipient::class)->get($query);
     }
 
     /** POST /v3/REST/listrecipient [operationId: post_v3_listrecipient] */
@@ -23,9 +23,9 @@ final class Listrecipient extends \MailjetSDK\MailjetAPISDK
      *
      * Create a new list recipient. A list recipient object manages the relationship between a `contact` and a `contactslist` - every instance of a contact being added to a list creates a new list recipient. Both the contact and the list need to be created beforehand. Use `GET /v3/REST/contact` and `GET /v3/REST/contactslist` to obtain valid `ContactID` and `ListID` values - the IDs in the example below are placeholders and will not exist in your account.
      */
-    public static function post(\MailjetSDK\DTOs\NewListrecipient $payload): \MailjetSDK\Responses\V3\REST\Listrecipient\Post
+    public static function post(\MailjetSDK\DTOs\NewListrecipient $body): \MailjetSDK\Responses\V3\REST\Listrecipient\Post
     {
-        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Listrecipient::class)->post($payload);
+        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Listrecipient::class)->post($body);
     }
 
     /** DELETE /v3/REST/listrecipient/{listrecipient_ID} [operationId: delete_v3_listrecipient_id] */
@@ -56,8 +56,8 @@ final class Listrecipient extends \MailjetSDK\MailjetAPISDK
      *
      * Update the subscription status of a list recipient. To obtain a valid `listrecipient_ID`, first call `GET /v3/REST/listrecipient` to list your list recipients.
      */
-    public static function putByListrecipientID(int $listrecipient_ID, \MailjetSDK\DTOs\Update\Listrecipient $payload): \MailjetSDK\Responses\V3\REST\Listrecipient\ByListrecipientID\Put
+    public static function putByListrecipientID(int $listrecipient_ID, \MailjetSDK\DTOs\Update\Listrecipient $body): \MailjetSDK\Responses\V3\REST\Listrecipient\ByListrecipientID\Put
     {
-        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Listrecipient::class)->putByListrecipientID($listrecipient_ID, $payload);
+        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Listrecipient::class)->putByListrecipientID($listrecipient_ID, $body);
     }
 }

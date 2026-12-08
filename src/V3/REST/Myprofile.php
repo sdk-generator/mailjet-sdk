@@ -12,9 +12,9 @@ final class Myprofile extends \MailjetSDK\MailjetAPISDK
      *
      * Manage your user profile data such as address, payment information etc.
      */
-    public static function get(?\MailjetSDK\GetParams\V3\REST\Myprofile $params = null): \MailjetSDK\Responses\V3\REST\Myprofile\Get
+    public static function get(?\MailjetSDK\Params\Query\V3\REST\Myprofile\Get $query = null): \MailjetSDK\Responses\V3\REST\Myprofile\Get
     {
-        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Myprofile::class)->get($params);
+        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Myprofile::class)->get($query);
     }
 
     /** PUT /v3/REST/myprofile [operationId: put_v3_myprofile] */
@@ -23,8 +23,8 @@ final class Myprofile extends \MailjetSDK\MailjetAPISDK
      *
      * Update your profile information - personal and organization settings.
      */
-    public static function put(\MailjetSDK\DTOs\Update\Myprofile $payload): \MailjetSDK\Responses\V3\REST\Myprofile\Put
+    public static function put(\MailjetSDK\DTOs\Update\Myprofile $body): \MailjetSDK\Responses\V3\REST\Myprofile\Put
     {
-        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Myprofile::class)->put($payload);
+        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Myprofile::class)->put($body);
     }
 }

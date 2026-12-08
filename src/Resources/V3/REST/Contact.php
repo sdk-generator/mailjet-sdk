@@ -56,10 +56,10 @@ final class Contact extends \MailjetSDK\Client
      *
      * Retrieve a list of all contacts. Includes information about contact status and creation / activity timestamps.
      */
-    public function get(?\MailjetSDK\GetParams\V3\REST\Contact $params = null): \MailjetSDK\Responses\V3\REST\Contact\Get
+    public function get(?\MailjetSDK\Params\Query\V3\REST\Contact\Get $query = null): \MailjetSDK\Responses\V3\REST\Contact\Get
     {
         /** @var \MailjetSDK\Responses\V3\REST\Contact\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -122,10 +122,10 @@ final class Contact extends \MailjetSDK\Client
      *
      * Add a new unique contact to your global contact list and select its exclusion status.
      */
-    public function post(\MailjetSDK\DTOs\NewContact $payload): \MailjetSDK\Responses\V3\REST\Contact\Post
+    public function post(\MailjetSDK\DTOs\NewContact $body): \MailjetSDK\Responses\V3\REST\Contact\Post
     {
         /** @var \MailjetSDK\Responses\V3\REST\Contact\Post $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -182,7 +182,7 @@ final class Contact extends \MailjetSDK\Client
     public function getByContactID(int $contact_ID): \MailjetSDK\Responses\V3\REST\Contact\ByContactID\Get
     {
         /** @var \MailjetSDK\Responses\V3\REST\Contact\ByContactID\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_CONTACT_ID), path: ['contact_ID' => $contact_ID]);
+        $result = $this->executeInputs(self::operation(self::GET_BY_CONTACT_ID), path: ['contact_ID' => $contact_ID]);
         return $result;
     }
 
@@ -242,10 +242,10 @@ final class Contact extends \MailjetSDK\Client
      *
      * Update the user-given name and exclusion status of a specific contact. To obtain a valid `contact_ID`, first call `GET /v3/REST/contact` to list your contacts.
      */
-    public function putByContactID(int $contact_ID, \MailjetSDK\DTOs\Update\Contact $payload): \MailjetSDK\Responses\V3\REST\Contact\ByContactID\Put
+    public function putByContactID(int $contact_ID, \MailjetSDK\DTOs\Update\Contact $body): \MailjetSDK\Responses\V3\REST\Contact\ByContactID\Put
     {
         /** @var \MailjetSDK\Responses\V3\REST\Contact\ByContactID\Put $result */
-        $result = $this->executeBody(self::operation(self::PUT_BY_CONTACT_ID), $payload, path: ['contact_ID' => $contact_ID]);
+        $result = $this->executeInputs(self::operation(self::PUT_BY_CONTACT_ID), path: ['contact_ID' => $contact_ID], body: $body);
         return $result;
     }
 }

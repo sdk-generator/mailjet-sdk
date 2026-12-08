@@ -15,8 +15,8 @@ final class Useragentstatistics extends \MailjetSDK\MailjetAPISDK
      * > Note: If no query parameters are used, will return stats with `FromTS` equal to the current day at 00:00 UTC.
      *
      */
-    public static function get(?\MailjetSDK\GetParams\V3\REST\Useragentstatistics $params = null): \MailjetSDK\Responses\V3\REST\Useragentstatistics\Get
+    public static function get(?\MailjetSDK\Params\Query\V3\REST\Useragentstatistics\Get $query = null): \MailjetSDK\Responses\V3\REST\Useragentstatistics\Get
     {
-        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Useragentstatistics::class)->get($params);
+        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Useragentstatistics::class)->get($query);
     }
 }

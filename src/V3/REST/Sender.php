@@ -15,9 +15,9 @@ final class Sender extends \MailjetSDK\MailjetAPISDK
      * > Note: The maximum number of senders and metasenders per user is 100. This includes both validated (`Active`) and non-validated (`Inactive`) ones, but does not include `Deleted` senders / metasenders.
      *
      */
-    public static function get(?\MailjetSDK\GetParams\V3\REST\Sender $params = null): \MailjetSDK\Responses\V3\REST\Sender\Get
+    public static function get(?\MailjetSDK\Params\Query\V3\REST\Sender\Get $query = null): \MailjetSDK\Responses\V3\REST\Sender\Get
     {
-        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Sender::class)->get($params);
+        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Sender::class)->get($query);
     }
 
     /** POST /v3/REST/sender [operationId: post_v3_sender] */
@@ -29,9 +29,9 @@ final class Sender extends \MailjetSDK\MailjetAPISDK
      * > Note: The maximum number of senders and metasenders per user is 100. This includes both validated (`Active`) and non-validated (`Inactive`) ones, but does not include `Deleted` senders / metasenders.
      *
      */
-    public static function post(\MailjetSDK\DTOs\NewSender $payload): \MailjetSDK\Responses\V3\REST\Sender\Post
+    public static function post(\MailjetSDK\DTOs\NewSender $body): \MailjetSDK\Responses\V3\REST\Sender\Post
     {
-        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Sender::class)->post($payload);
+        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Sender::class)->post($body);
     }
 
     /** DELETE /v3/REST/sender/{sender_ID} [operationId: delete_v3_sender_id] */
@@ -62,8 +62,8 @@ final class Sender extends \MailjetSDK\MailjetAPISDK
      *
      * Update an existing sender email address or domain. To obtain a valid `sender_ID`, first call `GET /v3/REST/sender` to list your senders.
      */
-    public static function putBySenderID(int $sender_ID, \MailjetSDK\DTOs\Update\Sender $payload): \MailjetSDK\Responses\V3\REST\Sender\BySenderID\Put
+    public static function putBySenderID(int $sender_ID, \MailjetSDK\DTOs\Update\Sender $body): \MailjetSDK\Responses\V3\REST\Sender\BySenderID\Put
     {
-        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Sender::class)->putBySenderID($sender_ID, $payload);
+        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Sender::class)->putBySenderID($sender_ID, $body);
     }
 }

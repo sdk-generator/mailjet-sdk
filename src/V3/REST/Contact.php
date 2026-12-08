@@ -12,9 +12,9 @@ final class Contact extends \MailjetSDK\MailjetAPISDK
      *
      * Retrieve a list of all contacts. Includes information about contact status and creation / activity timestamps.
      */
-    public static function get(?\MailjetSDK\GetParams\V3\REST\Contact $params = null): \MailjetSDK\Responses\V3\REST\Contact\Get
+    public static function get(?\MailjetSDK\Params\Query\V3\REST\Contact\Get $query = null): \MailjetSDK\Responses\V3\REST\Contact\Get
     {
-        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Contact::class)->get($params);
+        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Contact::class)->get($query);
     }
 
     /** POST /v3/REST/contact [operationId: post_v3_contact] */
@@ -23,9 +23,9 @@ final class Contact extends \MailjetSDK\MailjetAPISDK
      *
      * Add a new unique contact to your global contact list and select its exclusion status.
      */
-    public static function post(\MailjetSDK\DTOs\NewContact $payload): \MailjetSDK\Responses\V3\REST\Contact\Post
+    public static function post(\MailjetSDK\DTOs\NewContact $body): \MailjetSDK\Responses\V3\REST\Contact\Post
     {
-        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Contact::class)->post($payload);
+        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Contact::class)->post($body);
     }
 
     /** GET /v3/REST/contact/{contact_ID} [operationId: get_v3_contact_id] */
@@ -45,8 +45,8 @@ final class Contact extends \MailjetSDK\MailjetAPISDK
      *
      * Update the user-given name and exclusion status of a specific contact. To obtain a valid `contact_ID`, first call `GET /v3/REST/contact` to list your contacts.
      */
-    public static function putByContactID(int $contact_ID, \MailjetSDK\DTOs\Update\Contact $payload): \MailjetSDK\Responses\V3\REST\Contact\ByContactID\Put
+    public static function putByContactID(int $contact_ID, \MailjetSDK\DTOs\Update\Contact $body): \MailjetSDK\Responses\V3\REST\Contact\ByContactID\Put
     {
-        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Contact::class)->putByContactID($contact_ID, $payload);
+        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Contact::class)->putByContactID($contact_ID, $body);
     }
 }

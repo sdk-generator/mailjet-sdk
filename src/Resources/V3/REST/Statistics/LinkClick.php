@@ -57,10 +57,13 @@ final class LinkClick extends \MailjetSDK\Client
      * Retrieve aggregated click statistics for a campaign, grouped by URL links. Links will be identified by their URL and position index within the campaign template.
      *
      */
-    public function get(\MailjetSDK\GetParams\V3\REST\Statistics\LinkClick $params): \MailjetSDK\Responses\V3\REST\Statistics\LinkClick\Get
+    public function get(?\MailjetSDK\Params\Query\V3\REST\Statistics\LinkClick\Get $query = null): \MailjetSDK\Responses\V3\REST\Statistics\LinkClick\Get
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \MailjetSDK\Responses\V3\REST\Statistics\LinkClick\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 }

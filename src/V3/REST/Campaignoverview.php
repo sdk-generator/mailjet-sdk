@@ -12,9 +12,9 @@ final class Campaignoverview extends \MailjetSDK\MailjetAPISDK
      *
      * Retrieve delivery and engagement statistics for all drafts, AB Testing objects or sent campaigns. In addition, for each object you will see its type, edit tool used and creation time, as well as general info like the title and subject line for the campaign.
      */
-    public static function get(?\MailjetSDK\GetParams\V3\REST\Campaignoverview $params = null): \MailjetSDK\Responses\V3\REST\Campaignoverview\Get
+    public static function get(?\MailjetSDK\Params\Query\V3\REST\Campaignoverview\Get $query = null): \MailjetSDK\Responses\V3\REST\Campaignoverview\Get
     {
-        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Campaignoverview::class)->get($params);
+        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Campaignoverview::class)->get($query);
     }
 
     /** GET /v3/REST/campaignoverview/{ID} [operationId: get_v3_campaignoverview_id] */

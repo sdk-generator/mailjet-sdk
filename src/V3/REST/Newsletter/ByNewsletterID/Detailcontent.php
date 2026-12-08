@@ -43,9 +43,9 @@ final class Detailcontent extends \MailjetSDK\MailjetAPISDK
      *
      * @deprecated
      */
-    public static function post(int $newsletter_ID, \MailjetSDK\DTOs\NewNewsletterDetailcontent $payload): \MailjetSDK\Responses\V3\REST\Newsletter\ByNewsletterID\Detailcontent\Post
+    public static function post(int $newsletter_ID, \MailjetSDK\DTOs\NewNewsletterDetailcontent $body): \MailjetSDK\Responses\V3\REST\Newsletter\ByNewsletterID\Detailcontent\Post
     {
-        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Newsletter\ByNewsletterID\Detailcontent::class)->post($newsletter_ID, $payload);
+        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Newsletter\ByNewsletterID\Detailcontent::class)->post($newsletter_ID, $body);
     }
 
     /** PUT /v3/REST/newsletter/{newsletter_ID}/detailcontent [operationId: put_v3_newsletter_id_detailcontent] */
@@ -56,8 +56,8 @@ final class Detailcontent extends \MailjetSDK\MailjetAPISDK
      *
      * @deprecated
      */
-    public static function put(int $newsletter_ID, \MailjetSDK\DTOs\Update\NewsletterDetailcontent $payload): \MailjetSDK\Responses\V3\REST\Newsletter\ByNewsletterID\Detailcontent\Put
+    public static function put(int $newsletter_ID, \MailjetSDK\DTOs\Update\NewsletterDetailcontent $body): \MailjetSDK\Responses\V3\REST\Newsletter\ByNewsletterID\Detailcontent\Put
     {
-        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Newsletter\ByNewsletterID\Detailcontent::class)->put($newsletter_ID, $payload);
+        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Newsletter\ByNewsletterID\Detailcontent::class)->put($newsletter_ID, $body);
     }
 }

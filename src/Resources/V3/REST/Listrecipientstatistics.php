@@ -56,10 +56,10 @@ final class Listrecipientstatistics extends \MailjetSDK\Client
      *
      * Retrieve a list of overall aggregated delivery and engagement statistics for all list recipients. A list recipient object manages the relationship between a `contact` and a `contactslist` - every instance of a contact being added to a list creates a new list recipient.
      */
-    public function get(?\MailjetSDK\GetParams\V3\REST\Listrecipientstatistics $params = null): \MailjetSDK\Responses\V3\REST\Listrecipientstatistics\Get
+    public function get(?\MailjetSDK\Params\Query\V3\REST\Listrecipientstatistics\Get $query = null): \MailjetSDK\Responses\V3\REST\Listrecipientstatistics\Get
     {
         /** @var \MailjetSDK\Responses\V3\REST\Listrecipientstatistics\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -116,7 +116,7 @@ final class Listrecipientstatistics extends \MailjetSDK\Client
     public function getByListrecipientID(int $listrecipient_ID): \MailjetSDK\Responses\V3\REST\Listrecipientstatistics\ByListrecipientID\Get
     {
         /** @var \MailjetSDK\Responses\V3\REST\Listrecipientstatistics\ByListrecipientID\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_LISTRECIPIENT_ID), path: ['listrecipient_ID' => $listrecipient_ID]);
+        $result = $this->executeInputs(self::operation(self::GET_BY_LISTRECIPIENT_ID), path: ['listrecipient_ID' => $listrecipient_ID]);
         return $result;
     }
 }

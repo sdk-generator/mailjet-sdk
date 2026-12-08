@@ -17,9 +17,9 @@ final class Messagestatistics extends \MailjetSDK\MailjetAPISDK
      *
      * @deprecated
      */
-    public static function get(?\MailjetSDK\GetParams\V3\REST\Messagestatistics $params = null): \MailjetSDK\Responses\V3\REST\Messagestatistics\Get
+    public static function get(?\MailjetSDK\Params\Query\V3\REST\Messagestatistics\Get $query = null): \MailjetSDK\Responses\V3\REST\Messagestatistics\Get
     {
-        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Messagestatistics::class)->get($params);
+        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Messagestatistics::class)->get($query);
     }
 
     /** GET /v3/REST/messagestatistics/{message_ID} [operationId: get_v3_messagestatistics_id] */

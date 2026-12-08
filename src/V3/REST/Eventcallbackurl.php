@@ -15,9 +15,9 @@ final class Eventcallbackurl extends \MailjetSDK\MailjetAPISDK
      * > Note: The URL provided cannot be a root URL.
      *
      */
-    public static function get(?\MailjetSDK\GetParams\V3\REST\Eventcallbackurl $params = null): \MailjetSDK\Responses\V3\REST\Eventcallbackurl\Get
+    public static function get(?\MailjetSDK\Params\Query\V3\REST\Eventcallbackurl\Get $query = null): \MailjetSDK\Responses\V3\REST\Eventcallbackurl\Get
     {
-        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Eventcallbackurl::class)->get($params);
+        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Eventcallbackurl::class)->get($query);
     }
 
     /** POST /v3/REST/eventcallbackurl [operationId: post_v3_eventcallbackurl] */
@@ -29,9 +29,9 @@ final class Eventcallbackurl extends \MailjetSDK\MailjetAPISDK
      * > Note: The URL provided cannot be a root URL.
      *
      */
-    public static function post(\MailjetSDK\DTOs\NewEventcallbackurl $payload): \MailjetSDK\Responses\V3\REST\Eventcallbackurl\Post
+    public static function post(\MailjetSDK\DTOs\NewEventcallbackurl $body): \MailjetSDK\Responses\V3\REST\Eventcallbackurl\Post
     {
-        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Eventcallbackurl::class)->post($payload);
+        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Eventcallbackurl::class)->post($body);
     }
 
     /** DELETE /v3/REST/eventcallbackurl/{url_ID} [operationId: delete_v3_eventcallbackurl_id] */
@@ -65,8 +65,8 @@ final class Eventcallbackurl extends \MailjetSDK\MailjetAPISDK
      *
      * Update the configuration settings of an existing callback URL - which type of events it tracks, the URL used, whether it is active or not etc. To obtain a valid `url_ID`, first call `GET /v3/REST/eventcallbackurl` to list your callback URLs.
      */
-    public static function putByUrlID(int $url_ID, \MailjetSDK\DTOs\Update\Eventcallbackurl $payload): \MailjetSDK\Responses\V3\REST\Eventcallbackurl\ByUrlID\Put
+    public static function putByUrlID(int $url_ID, \MailjetSDK\DTOs\Update\Eventcallbackurl $body): \MailjetSDK\Responses\V3\REST\Eventcallbackurl\ByUrlID\Put
     {
-        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Eventcallbackurl::class)->putByUrlID($url_ID, $payload);
+        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Eventcallbackurl::class)->putByUrlID($url_ID, $body);
     }
 }

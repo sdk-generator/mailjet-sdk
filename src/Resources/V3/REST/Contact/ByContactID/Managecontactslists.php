@@ -65,10 +65,10 @@ final class Managecontactslists extends \MailjetSDK\Client
      *
      * Manage the presence and subscription status of a contact for multiple contact lists. Select the contact lists, as well as the desired action to be performed on each one - add, remove or unsub. The contact should already be present in the global contact list. To obtain a valid `contact_ID`, first call `GET /v3/REST/contact` to list your contacts.
      */
-    public function post(int $contact_ID, \MailjetSDK\DTOs\NewContactManagecontactslists $payload): \MailjetSDK\Responses\V3\REST\Contact\ByContactID\Managecontactslists\Post
+    public function post(int $contact_ID, \MailjetSDK\DTOs\NewContactManagecontactslists $body): \MailjetSDK\Responses\V3\REST\Contact\ByContactID\Managecontactslists\Post
     {
         /** @var \MailjetSDK\Responses\V3\REST\Contact\ByContactID\Managecontactslists\Post $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload, path: ['contact_ID' => $contact_ID]);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['contact_ID' => $contact_ID], body: $body);
         return $result;
     }
 }

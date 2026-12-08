@@ -59,10 +59,10 @@ final class Metasender extends \MailjetSDK\Client
      * > Note: The maximum number of senders and metasenders per user is 100. This includes both validated (`Active`) and non-validated (`Inactive`) ones, but does not include Deleted senders / metasenders.
      *
      */
-    public function get(?\MailjetSDK\GetParams\V3\REST\Metasender $params = null): \MailjetSDK\Responses\V3\REST\Metasender\Get
+    public function get(?\MailjetSDK\Params\Query\V3\REST\Metasender\Get $query = null): \MailjetSDK\Responses\V3\REST\Metasender\Get
     {
         /** @var \MailjetSDK\Responses\V3\REST\Metasender\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -128,10 +128,10 @@ final class Metasender extends \MailjetSDK\Client
      * > Note: The maximum number of senders and metasenders per user is 100. This includes both validated (`Active`) and non-validated (`Inactive`) ones, but does not include Deleted senders / metasenders.
      *
      */
-    public function post(\MailjetSDK\DTOs\NewMetasender $payload): \MailjetSDK\Responses\V3\REST\Metasender\Post
+    public function post(\MailjetSDK\DTOs\NewMetasender $body): \MailjetSDK\Responses\V3\REST\Metasender\Post
     {
         /** @var \MailjetSDK\Responses\V3\REST\Metasender\Post $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -188,7 +188,7 @@ final class Metasender extends \MailjetSDK\Client
     public function getByMetasenderID(int $metasender_ID): \MailjetSDK\Responses\V3\REST\Metasender\ByMetasenderID\Get
     {
         /** @var \MailjetSDK\Responses\V3\REST\Metasender\ByMetasenderID\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_METASENDER_ID), path: ['metasender_ID' => $metasender_ID]);
+        $result = $this->executeInputs(self::operation(self::GET_BY_METASENDER_ID), path: ['metasender_ID' => $metasender_ID]);
         return $result;
     }
 
@@ -248,10 +248,10 @@ final class Metasender extends \MailjetSDK\Client
      *
      * Update and existing metasender email address or domain. Only the email address and description can be updated. To obtain a valid `metasender_ID`, first call `GET /v3/REST/metasender` to list your metasenders.
      */
-    public function putByMetasenderID(int $metasender_ID, \MailjetSDK\DTOs\Update\Metasender $payload): \MailjetSDK\Responses\V3\REST\Metasender\ByMetasenderID\Put
+    public function putByMetasenderID(int $metasender_ID, \MailjetSDK\DTOs\Update\Metasender $body): \MailjetSDK\Responses\V3\REST\Metasender\ByMetasenderID\Put
     {
         /** @var \MailjetSDK\Responses\V3\REST\Metasender\ByMetasenderID\Put $result */
-        $result = $this->executeBody(self::operation(self::PUT_BY_METASENDER_ID), $payload, path: ['metasender_ID' => $metasender_ID]);
+        $result = $this->executeInputs(self::operation(self::PUT_BY_METASENDER_ID), path: ['metasender_ID' => $metasender_ID], body: $body);
         return $result;
     }
 }

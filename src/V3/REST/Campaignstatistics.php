@@ -17,9 +17,9 @@ final class Campaignstatistics extends \MailjetSDK\MailjetAPISDK
      *
      * @deprecated
      */
-    public static function get(?\MailjetSDK\GetParams\V3\REST\Campaignstatistics $params = null): \MailjetSDK\Responses\V3\REST\Campaignstatistics\Get
+    public static function get(?\MailjetSDK\Params\Query\V3\REST\Campaignstatistics\Get $query = null): \MailjetSDK\Responses\V3\REST\Campaignstatistics\Get
     {
-        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Campaignstatistics::class)->get($params);
+        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Campaignstatistics::class)->get($query);
     }
 
     /** GET /v3/REST/campaignstatistics/{campaign_ID} [operationId: get_v3_campaignstatistics_id] */

@@ -56,10 +56,10 @@ final class Myprofile extends \MailjetSDK\Client
      *
      * Manage your user profile data such as address, payment information etc.
      */
-    public function get(?\MailjetSDK\GetParams\V3\REST\Myprofile $params = null): \MailjetSDK\Responses\V3\REST\Myprofile\Get
+    public function get(?\MailjetSDK\Params\Query\V3\REST\Myprofile\Get $query = null): \MailjetSDK\Responses\V3\REST\Myprofile\Get
     {
         /** @var \MailjetSDK\Responses\V3\REST\Myprofile\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -119,10 +119,10 @@ final class Myprofile extends \MailjetSDK\Client
      *
      * Update your profile information - personal and organization settings.
      */
-    public function put(\MailjetSDK\DTOs\Update\Myprofile $payload): \MailjetSDK\Responses\V3\REST\Myprofile\Put
+    public function put(\MailjetSDK\DTOs\Update\Myprofile $body): \MailjetSDK\Responses\V3\REST\Myprofile\Put
     {
         /** @var \MailjetSDK\Responses\V3\REST\Myprofile\Put $result */
-        $result = $this->executeBody(self::operation(self::PUT), $payload);
+        $result = $this->executeInputs(self::operation(self::PUT), body: $body);
         return $result;
     }
 }

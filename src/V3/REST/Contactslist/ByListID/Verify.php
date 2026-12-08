@@ -12,9 +12,9 @@ final class Verify extends \MailjetSDK\MailjetAPISDK
      *
      * Creates a job to verify a contact list. The job will process the contact list for verification  and `GET /contactslist/{list_ID}/verify/{job_ID}` can be used to retrieve results of the job. Typically, processing will complete in less than 5 minutes. We recommend calling `GET /contactslist/{list_ID/verify/{job_ID}` every 30 seconds to poll for results. To obtain a valid `list_ID`, first call `GET /v3/REST/contactslist` to list your contact lists.
      */
-    public static function post(int $list_ID, \MailjetSDK\DTOs\NewContactslistVerify $payload): \MailjetSDK\Responses\V3\REST\Contactslist\ByListID\Verify\Post
+    public static function post(int $list_ID, \MailjetSDK\DTOs\NewContactslistVerify $body): \MailjetSDK\Responses\V3\REST\Contactslist\ByListID\Verify\Post
     {
-        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Contactslist\ByListID\Verify::class)->post($list_ID, $payload);
+        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Contactslist\ByListID\Verify::class)->post($list_ID, $body);
     }
 
     /** GET /v3/REST/contactslist/{list_ID}/verify/{job_ID} [operationId: get_v3_contactslist_id_verify_id] */

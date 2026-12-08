@@ -34,9 +34,9 @@ final class Schedule extends \MailjetSDK\MailjetAPISDK
      *
      * Schedule the sending of a campaign draft.
      */
-    public static function post(int $draft_ID, \MailjetSDK\DTOs\NewCampaigndraftSchedule $payload): \MailjetSDK\Responses\V3\REST\Campaigndraft\ByDraftID\Schedule\Post
+    public static function post(int $draft_ID, \MailjetSDK\DTOs\NewCampaigndraftSchedule $body): \MailjetSDK\Responses\V3\REST\Campaigndraft\ByDraftID\Schedule\Post
     {
-        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Campaigndraft\ByDraftID\Schedule::class)->post($draft_ID, $payload);
+        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Campaigndraft\ByDraftID\Schedule::class)->post($draft_ID, $body);
     }
 
     /** PUT /v3/REST/campaigndraft/{draft_ID}/schedule [operationId: put_v3_campaigndraft_id_schedule] */
@@ -45,8 +45,8 @@ final class Schedule extends \MailjetSDK\MailjetAPISDK
      *
      * Update the sending schedule of a campaign draft.
      */
-    public static function put(int $draft_ID, \MailjetSDK\DTOs\Update\CampaigndraftSchedule $payload): \MailjetSDK\Responses\V3\REST\Campaigndraft\ByDraftID\Schedule\Put
+    public static function put(int $draft_ID, \MailjetSDK\DTOs\Update\CampaigndraftSchedule $body): \MailjetSDK\Responses\V3\REST\Campaigndraft\ByDraftID\Schedule\Put
     {
-        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Campaigndraft\ByDraftID\Schedule::class)->put($draft_ID, $payload);
+        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Campaigndraft\ByDraftID\Schedule::class)->put($draft_ID, $body);
     }
 }

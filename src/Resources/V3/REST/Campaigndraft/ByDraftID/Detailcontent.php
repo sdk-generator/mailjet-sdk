@@ -59,7 +59,7 @@ final class Detailcontent extends \MailjetSDK\Client
     public function get(int $draft_ID): \MailjetSDK\Responses\V3\REST\Campaigndraft\ByDraftID\Detailcontent\Get
     {
         /** @var \MailjetSDK\Responses\V3\REST\Campaigndraft\ByDraftID\Detailcontent\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['draft_ID' => $draft_ID]);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['draft_ID' => $draft_ID]);
         return $result;
     }
 
@@ -125,10 +125,10 @@ final class Detailcontent extends \MailjetSDK\Client
      * Each `POST` request overwrites any content previously added - e.g. if you have submitted HTML content on the initial `POST`, and on the next you only submit Text content, the previously saved value of `Html-part` will be deleted.
      *  To obtain a valid `draft_ID`, first call `GET /v3/REST/campaigndraft` to list your campaign drafts.
      */
-    public function post(int $draft_ID, \MailjetSDK\DTOs\NewCampaigndraftDetailcontent $payload): \MailjetSDK\Responses\V3\REST\Campaigndraft\ByDraftID\Detailcontent\Post
+    public function post(int $draft_ID, \MailjetSDK\DTOs\NewCampaigndraftDetailcontent $body): \MailjetSDK\Responses\V3\REST\Campaigndraft\ByDraftID\Detailcontent\Post
     {
         /** @var \MailjetSDK\Responses\V3\REST\Campaigndraft\ByDraftID\Detailcontent\Post $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload, path: ['draft_ID' => $draft_ID]);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['draft_ID' => $draft_ID], body: $body);
         return $result;
     }
 }

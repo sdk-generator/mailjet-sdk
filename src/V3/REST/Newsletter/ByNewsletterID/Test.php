@@ -14,11 +14,8 @@ final class Test extends \MailjetSDK\MailjetAPISDK
      *
      * @deprecated
      */
-    public static function post(int $newsletter_ID, ?\MailjetSDK\DTOs\NewNewsletterTest $payload = null): \MailjetSDK\Responses\V3\REST\Newsletter\ByNewsletterID\Test\Post
+    public static function post(int $newsletter_ID, \MailjetSDK\DTOs\NewNewsletterTest|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \MailjetSDK\Responses\V3\REST\Newsletter\ByNewsletterID\Test\Post
     {
-        if (func_num_args() <= 1) {
-            return self::client()->resource(\MailjetSDK\Resources\V3\REST\Newsletter\ByNewsletterID\Test::class)->post($newsletter_ID);
-        }
-        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Newsletter\ByNewsletterID\Test::class)->post($newsletter_ID, $payload);
+        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Newsletter\ByNewsletterID\Test::class)->post($newsletter_ID, $body);
     }
 }

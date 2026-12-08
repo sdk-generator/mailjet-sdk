@@ -17,8 +17,8 @@ final class Domainstatistics extends \MailjetSDK\MailjetAPISDK
      *
      * @deprecated
      */
-    public static function get(?\MailjetSDK\GetParams\V3\REST\Domainstatistics $params = null): \MailjetSDK\Responses\V3\REST\Domainstatistics\Get
+    public static function get(?\MailjetSDK\Params\Query\V3\REST\Domainstatistics\Get $query = null): \MailjetSDK\Responses\V3\REST\Domainstatistics\Get
     {
-        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Domainstatistics::class)->get($params);
+        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Domainstatistics::class)->get($query);
     }
 }

@@ -12,9 +12,9 @@ final class Message extends \MailjetSDK\MailjetAPISDK
      *
      * Get a list of messages with specific information on the type of content, tracking, sending and delivery.
      */
-    public static function get(?\MailjetSDK\GetParams\V3\REST\Message $params = null): \MailjetSDK\Responses\V3\REST\Message\Get
+    public static function get(?\MailjetSDK\Params\Query\V3\REST\Message\Get $query = null): \MailjetSDK\Responses\V3\REST\Message\Get
     {
-        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Message::class)->get($params);
+        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Message::class)->get($query);
     }
 
     /** GET /v3/REST/message/{message_ID} [operationId: get_v3_message_id] */

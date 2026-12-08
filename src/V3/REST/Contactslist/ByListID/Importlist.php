@@ -12,9 +12,9 @@ final class Importlist extends \MailjetSDK\MailjetAPISDK
      *
      * Add, unsubscribe or remove the contacts present in a list to / from another list. The list ID specified in the body of the payload is the source, while ID in the path specifies the destination list. To obtain a valid `list_ID`, first call `GET /v3/REST/contactslist` to list your contact lists.
      */
-    public static function post(int $list_ID, \MailjetSDK\DTOs\NewContactslistImportList $payload): \MailjetSDK\Responses\V3\REST\Contactslist\ByListID\Importlist\Post
+    public static function post(int $list_ID, \MailjetSDK\DTOs\NewContactslistImportList $body): \MailjetSDK\Responses\V3\REST\Contactslist\ByListID\Importlist\Post
     {
-        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Contactslist\ByListID\Importlist::class)->post($list_ID, $payload);
+        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Contactslist\ByListID\Importlist::class)->post($list_ID, $body);
     }
 
     /** GET /v3/REST/contactslist/{list_ID}/importlist/{job_ID} [operationId: get_v3_contactslist_id_importlist_id] */

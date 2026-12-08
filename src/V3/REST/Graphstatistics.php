@@ -17,8 +17,8 @@ final class Graphstatistics extends \MailjetSDK\MailjetAPISDK
      *
      * @deprecated
      */
-    public static function get(\MailjetSDK\GetParams\V3\REST\Graphstatistics $params): \MailjetSDK\Responses\V3\REST\Graphstatistics\Get
+    public static function get(?\MailjetSDK\Params\Query\V3\REST\Graphstatistics\Get $query = null): \MailjetSDK\Responses\V3\REST\Graphstatistics\Get
     {
-        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Graphstatistics::class)->get($params);
+        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Graphstatistics::class)->get($query);
     }
 }

@@ -23,9 +23,9 @@ final class Detailcontent extends \MailjetSDK\MailjetAPISDK
      *
      * Create the contents of an email template. You can select a Text part, HTML part, MJML content, as well as additional headers. To obtain a valid `template_ID`, first call `GET /v3/REST/template` to list your templates.
      */
-    public static function post(int $template_ID, \MailjetSDK\DTOs\NewTemplateDetailcontent $payload): \MailjetSDK\Responses\V3\REST\Template\ByTemplateID\Detailcontent\Post
+    public static function post(int $template_ID, \MailjetSDK\DTOs\NewTemplateDetailcontent $body): \MailjetSDK\Responses\V3\REST\Template\ByTemplateID\Detailcontent\Post
     {
-        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Template\ByTemplateID\Detailcontent::class)->post($template_ID, $payload);
+        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Template\ByTemplateID\Detailcontent::class)->post($template_ID, $body);
     }
 
     /** PUT /v3/REST/template/{template_ID}/detailcontent [operationId: put_v3_template_id_detailcontent] */
@@ -34,8 +34,8 @@ final class Detailcontent extends \MailjetSDK\MailjetAPISDK
      *
      * Update the contents of an email template - the Text part, HTML part, MJML content and/or the additional headers. To obtain a valid `template_ID`, first call `GET /v3/REST/template` to list your templates.
      */
-    public static function put(int $template_ID, \MailjetSDK\DTOs\NewTemplateDetailcontent $payload): \MailjetSDK\Responses\V3\REST\Template\ByTemplateID\Detailcontent\Put
+    public static function put(int $template_ID, \MailjetSDK\DTOs\NewTemplateDetailcontent $body): \MailjetSDK\Responses\V3\REST\Template\ByTemplateID\Detailcontent\Put
     {
-        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Template\ByTemplateID\Detailcontent::class)->put($template_ID, $payload);
+        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Template\ByTemplateID\Detailcontent::class)->put($template_ID, $body);
     }
 }

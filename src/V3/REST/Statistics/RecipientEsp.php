@@ -13,8 +13,8 @@ final class RecipientEsp extends \MailjetSDK\MailjetAPISDK
      * Get aggregated delivery and engagement statistics, grouped by recipient Email Service Provider (ESP).
      *
      */
-    public static function get(\MailjetSDK\GetParams\V3\REST\Statistics\RecipientEsp $params): \MailjetSDK\Responses\V3\REST\Statistics\RecipientEsp\Get
+    public static function get(?\MailjetSDK\Params\Query\V3\REST\Statistics\RecipientEsp\Get $query = null): \MailjetSDK\Responses\V3\REST\Statistics\RecipientEsp\Get
     {
-        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Statistics\RecipientEsp::class)->get($params);
+        return self::client()->resource(\MailjetSDK\Resources\V3\REST\Statistics\RecipientEsp::class)->get($query);
     }
 }

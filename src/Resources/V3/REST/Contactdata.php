@@ -56,10 +56,10 @@ final class Contactdata extends \MailjetSDK\Client
      *
      * Retrieve a list of contacts with all properties and respective values associated with those contacts.
      */
-    public function get(?\MailjetSDK\GetParams\V3\REST\Contactdata $params = null): \MailjetSDK\Responses\V3\REST\Contactdata\Get
+    public function get(?\MailjetSDK\Params\Query\V3\REST\Contactdata\Get $query = null): \MailjetSDK\Responses\V3\REST\Contactdata\Get
     {
         /** @var \MailjetSDK\Responses\V3\REST\Contactdata\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -117,7 +117,7 @@ final class Contactdata extends \MailjetSDK\Client
      */
     public function deleteByContactID(int $contact_ID): void
     {
-        $this->executeArguments(self::operation(self::DELETE_BY_CONTACT_ID), path: ['contact_ID' => $contact_ID]);
+        $this->executeInputs(self::operation(self::DELETE_BY_CONTACT_ID), path: ['contact_ID' => $contact_ID]);
         return;
     }
 
@@ -174,7 +174,7 @@ final class Contactdata extends \MailjetSDK\Client
     public function getByContactID(int $contact_ID): \MailjetSDK\Responses\V3\REST\Contactdata\ByContactID\Get
     {
         /** @var \MailjetSDK\Responses\V3\REST\Contactdata\ByContactID\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_CONTACT_ID), path: ['contact_ID' => $contact_ID]);
+        $result = $this->executeInputs(self::operation(self::GET_BY_CONTACT_ID), path: ['contact_ID' => $contact_ID]);
         return $result;
     }
 
@@ -234,10 +234,10 @@ final class Contactdata extends \MailjetSDK\Client
      *
      * Update the extra static data for a contact by using your already created `/contactmetadata` objects (contact properties) and assigning / updating values to them for the specific `ContactID`. To obtain a valid `contact_ID`, first call `GET /v3/REST/contact` to list your contacts.
      */
-    public function putByContactID(int $contact_ID, \MailjetSDK\DTOs\Update\Contactdata $payload): \MailjetSDK\Responses\V3\REST\Contactdata\ByContactID\Put
+    public function putByContactID(int $contact_ID, \MailjetSDK\DTOs\Update\Contactdata $body): \MailjetSDK\Responses\V3\REST\Contactdata\ByContactID\Put
     {
         /** @var \MailjetSDK\Responses\V3\REST\Contactdata\ByContactID\Put $result */
-        $result = $this->executeBody(self::operation(self::PUT_BY_CONTACT_ID), $payload, path: ['contact_ID' => $contact_ID]);
+        $result = $this->executeInputs(self::operation(self::PUT_BY_CONTACT_ID), path: ['contact_ID' => $contact_ID], body: $body);
         return $result;
     }
 }
