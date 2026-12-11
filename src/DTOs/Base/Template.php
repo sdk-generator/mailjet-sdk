@@ -88,7 +88,7 @@ class Template extends \SDKGenerator\Runtime\DTO
      * If no value is set, the template will not be visible in the Mailjet app, as there is no tab under which to display it.
      *
      */
-    public \MailjetSDK\Collections\Base\Template\PurposesCollection $Purposes;
+    public \MailjetSDK\Collections\PurposesEnumArray $Purposes;
 
     protected function assignMember(string $name, mixed $value): void
     {

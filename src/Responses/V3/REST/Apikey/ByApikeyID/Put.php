@@ -14,7 +14,7 @@ final class Put extends \SDKGenerator\Runtime\DTO
     /**
      * A JSON array containing a list of objects returned by this endpoint.
      */
-    public \MailjetSDK\Collections\V3\REST\Apikey\Get\ApikeyDataCollection $Data;
+    public \MailjetSDK\Collections\Output\ApikeyArray $Data;
     /**
      * Indicates the number of objects in the `Data` array.
      * Format: int64

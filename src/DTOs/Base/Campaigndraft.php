@@ -17,7 +17,7 @@ class Campaigndraft extends \SDKGenerator\Runtime\DTO
     /**
      * An ID reference to the respective AXTesting object.
      */
-    public \MailjetSDK\DTOs\Base\Campaigndraft\AXTestingDTO $AXTesting;
+    public \stdClass $AXTesting;
     /**
      * Data ID of the current content.
      */

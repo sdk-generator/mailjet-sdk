@@ -6,22 +6,7 @@ namespace MailjetSDK\Params\Query\V3\REST\Contactslistsignup;
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'Contact' => 'Contact',
-            'ContactsList' => 'ContactsList',
-            'Domain' => 'Domain',
-            'Email' => 'Email',
-            'LocalPart' => 'LocalPart',
-            'MaxConfirmAt' => 'MaxConfirmAt',
-            'MaxSignupAt' => 'MaxSignupAt',
-            'MinConfirmAt' => 'MinConfirmAt',
-            'MinSignupAt' => 'MinSignupAt',
-            'SignupIp' => 'SignupIp',
-            'Source' => 'Source',
-            'SourceID' => 'SourceID',
-        ],
-    ];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     public ?int $Contact;
     public ?int $ContactsList;

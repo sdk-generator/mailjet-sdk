@@ -6,14 +6,7 @@ namespace MailjetSDK\Params\Query\V3\REST\Liststatistics;
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'Address' => 'Address',
-            'CalcExcludedSubscriber' => 'CalcExcludedSubscriber',
-            'ContactsListID' => 'ContactsListID',
-            'ExcludeID' => 'ExcludeID',
-        ],
-    ];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     public ?string $Address;
     public ?bool $CalcExcludedSubscriber;

@@ -14,7 +14,7 @@ final class Post extends \SDKGenerator\Runtime\DTO
     /**
      * A JSON array containing a list of objects returned by this endpoint.
      */
-    public \MailjetSDK\Collections\V3\REST\Campaigndraft\Get\CampaigndraftDataCollection $Data;
+    public \MailjetSDK\Collections\Output\CampaigndraftArray $Data;
     /**
      * Indicates the number of objects in the `Data` array.
      * Format: int64

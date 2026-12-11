@@ -6,13 +6,6 @@ namespace MailjetSDK\DTOs\GetV3;
 
 final class ContactmetadataQueryParams extends \SDKGenerator\Runtime\DTO
 {
-    protected const array PROPERTY_MAP = [
-        'Namespace' => 'Namespace_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'Namespace_' => 'Namespace',
-    ];
-
     /**
      * Retrieves only properties with the respective data type:
      *
@@ -38,7 +31,7 @@ final class ContactmetadataQueryParams extends \SDKGenerator\Runtime\DTO
      * - `historic` - Each change to the value of the property creates a record in a new `contacthistorydata` object, saving the property value and a timestamp of when it was submitted.
      *
      */
-    public string $Namespace_;
+    public string $Namespace;
     /**
      * Retrieve a list of objects starting from a certain offset. Combine this query parameter with `Limit` to retrieve a specific section of the list of objects.
      *
@@ -68,7 +61,7 @@ final class ContactmetadataQueryParams extends \SDKGenerator\Runtime\DTO
         match ($name) {
             'DataType' => is_string($value) ? $this->DataType = $value : parent::assignMember($name, $value),
             'Limit' => is_int($value) ? $this->Limit = $value : parent::assignMember($name, $value),
-            'Namespace' => is_string($value) ? $this->Namespace_ = $value : parent::assignMember($name, $value),
+            'Namespace' => is_string($value) ? $this->Namespace = $value : parent::assignMember($name, $value),
             'Offset' => is_int($value) ? $this->Offset = $value : parent::assignMember($name, $value),
             'Sort' => is_string($value) ? $this->Sort = $value : parent::assignMember($name, $value),
             'countOnly' => is_bool($value) ? $this->countOnly = $value : parent::assignMember($name, $value),

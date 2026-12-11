@@ -6,15 +6,7 @@ namespace MailjetSDK\Params\Query\V3\REST\Contactdata;
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'Campaign' => 'Campaign',
-            'ContactEmail' => 'ContactEmail',
-            'ContactsList' => 'ContactsList',
-            'Fields' => 'Fields',
-            'LastActivityAt' => 'LastActivityAt',
-        ],
-    ];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     public ?int $Campaign;
     public ?string $ContactEmail;

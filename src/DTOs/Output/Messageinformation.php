@@ -49,7 +49,7 @@ final class Messageinformation extends \SDKGenerator\Runtime\DTO
     /**
      * Matched SpamAssassin rules.
      */
-    public \MailjetSDK\DTOs\Output\Messageinformation\AssassinRulesDTO $SpamAssassinRules;
+    public \stdClass $SpamAssassinRules;
     /**
      * SpamAssassin score for this message.
      */

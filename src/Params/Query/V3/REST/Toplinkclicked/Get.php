@@ -6,26 +6,7 @@ namespace MailjetSDK\Params\Query\V3\REST\Toplinkclicked;
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'ActualClicks' => 'ActualClicks',
-            'CampaignID' => 'CampaignID',
-            'Contact' => 'Contact',
-            'ContactsList' => 'ContactsList',
-            'CustomCampaign' => 'CustomCampaign',
-            'From' => 'From',
-            'FromDomain' => 'FromDomain',
-            'FromID' => 'FromID',
-            'FromTS' => 'FromTS',
-            'FromType' => 'FromType',
-            'IsDeleted' => 'IsDeleted',
-            'IsNewsletterTool' => 'IsNewsletterTool',
-            'IsStarred' => 'IsStarred',
-            'Message' => 'Message',
-            'Period' => 'Period',
-            'ToTS' => 'ToTS',
-        ],
-    ];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     public ?bool $ActualClicks;
     public ?int $CampaignID;

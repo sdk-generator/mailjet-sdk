@@ -9,28 +9,8 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
     public const array REQUIRED_FIELDS = [
         'Scale',
     ];
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'CampaignID' => 'CampaignID',
-            'ContactID' => 'ContactID',
-            'ContactsList' => 'ContactsList',
-            'CustomCampaign' => 'CustomCampaign',
-            'From' => 'From',
-            'FromDomain' => 'FromDomain',
-            'FromID' => 'FromID',
-            'FromTS' => 'FromTS',
-            'FromType' => 'FromType',
-            'IsDeleted' => 'IsDeleted',
-            'IsNewsletterTool' => 'IsNewsletterTool',
-            'IsStarred' => 'IsStarred',
-            'MessageStatus' => 'MessageStatus',
-            'Period' => 'Period',
-            'Scale' => 'Scale',
-            'TimeShift' => 'TimeShift',
-            'ToTS' => 'ToTS',
-            'WorkflowID' => 'WorkflowID',
-        ],
-    ];
+
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     public ?int $CampaignID;
     public ?int $ContactID;

@@ -6,19 +6,7 @@ namespace MailjetSDK\Params\Query\V3\REST\Campaignoverview;
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'All' => 'All',
-            'Archived' => 'Archived',
-            'Drafts' => 'Drafts',
-            'ID' => 'ID',
-            'IDType' => 'IDType',
-            'Programmed' => 'Programmed',
-            'Sent' => 'Sent',
-            'Starred' => 'Starred',
-            'Subject' => 'Subject',
-        ],
-    ];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     public ?bool $All;
     public ?bool $Archived;

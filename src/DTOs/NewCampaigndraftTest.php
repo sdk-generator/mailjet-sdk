@@ -13,5 +13,5 @@ final class NewCampaigndraftTest extends \SDKGenerator\Runtime\DTO
     /**
      * A JSON array of recipient objects containing `Email` and `Name`. Including the recipient `Name` is optional.
      */
-    public \MailjetSDK\Collections\NewCampaigndraftTest\RecipientsCollection $Recipients;
+    public \MailjetSDK\Collections\NewCampaigndraftTest\RecipientsArray $Recipients;
 }

@@ -14,7 +14,7 @@ final class Get extends \SDKGenerator\Runtime\DTO
     /**
      * A JSON array containing a list of objects returned by this endpoint.
      */
-    public \MailjetSDK\Collections\V3\REST\Metasender\Get\MetasenderDataCollection $Data;
+    public \MailjetSDK\Collections\Output\MetasenderArray $Data;
     /**
      * Indicates the number of objects in the `Data` array.
      * Format: int64

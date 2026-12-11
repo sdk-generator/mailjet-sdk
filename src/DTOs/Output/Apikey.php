@@ -44,7 +44,7 @@ final class Apikey extends \MailjetSDK\DTOs\Base\Apikey
      * Default value: `Normal`
      *
      */
-    public \MailjetSDK\DTOs\Output\Apikey\RunlevelDTO $Runlevel;
+    public \stdClass $Runlevel;
     /**
      * The unique alphanumeric Secret Key (password) linked to this API Key.
      */

@@ -17,13 +17,13 @@ The Mailjet Email API v3 REST resources (API keys, contacts, contact lists, camp
 - Basic authentication handled from the API key and secret you configure.
 - PHPStan-clean at the maximum level, so a wrong field name is caught before it runs.
 - **Generated from the contract, never edited by hand.** `src/` is produced from `contract/mailjet.yaml` by [sdk-generator](https://github.com/sdk-generator/sdk-generator) on top of the shared [sdk-runtime](https://github.com/sdk-generator/sdk-runtime): when the contract changes you regenerate, you do not patch.
-- **Typed end to end.** 151 operations and 459 typed request, answer and model classes. A request is a model whose fields are checked where you assign them (PHP 8.4 property hooks); an answer is a model; a list is a typed collection. PHPStan at the maximum level reports no error on the whole SDK.
+- **Typed end to end.** 151 operations with typed inputs and responses. A request is a model whose fields are checked where you assign them (PHP 8.4 property hooks); an answer is a model; a list is a typed collection. PHPStan at the maximum level reports no error on the whole SDK.
 - **One way to fail.** An HTTP answer the contract does not declare as success is an `ApiException` that keeps the raw response and, when the API documents it, the decoded error as a model. Network failures keep their own type.
 - **Production controls included.** PSR-18 HTTP client (Guzzle by default), timeouts (30 s / 10 s by default), retries with `Retry-After`, redirect policy, middleware and per-environment servers, all in one `Configuration` object.
 
 ## Install
 
-PHP 8.4 or later.
+PHP 8.4 or later. The package uses sdk-runtime 3.x.
 
 ```bash
 composer require sdk-generator/mailjet-sdk
@@ -36,11 +36,15 @@ composer require sdk-generator/mailjet-sdk
 use MailjetSDK\Configuration;
 use MailjetSDK\MailjetAPISDK;
 use MailjetSDK\V3\REST\Apikey;
+use SDKGenerator\Runtime\Security\BasicAuthCredentials;
 use SDKGenerator\Runtime\Security\SecurityCredentials;
 
 $configuration = new Configuration();
 $configuration->securityCredentials = new SecurityCredentials([
-    'basicAuth' => ['username' => getenv('MAILJET_API_KEY') ?: '', 'password' => getenv('MAILJET_SECRET_KEY') ?: ''],
+    'basicAuth' => new BasicAuthCredentials(
+        username: getenv('MAILJET_API_KEY') ?: '',
+        password: getenv('MAILJET_SECRET_KEY') ?: '',
+    ),
 ]);
 MailjetAPISDK::configure($configuration);
 

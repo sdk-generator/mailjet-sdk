@@ -13,7 +13,7 @@ class ContactslistManageContact extends \SDKGenerator\Runtime\DTO
     /**
      * A JSON object containing contact properties and their values. Each property is listed with its name as the parameter name,  and the property value as the parameter value. The properties must have been created beforehand.
      */
-    public \MailjetSDK\DTOs\Base\ContactslistManageContact\PropertiesDTO $Properties;
+    public \stdClass $Properties;
 
     protected function assignMember(string $name, mixed $value): void
     {

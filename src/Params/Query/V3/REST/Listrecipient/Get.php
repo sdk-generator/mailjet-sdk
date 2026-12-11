@@ -6,21 +6,7 @@ namespace MailjetSDK\Params\Query\V3\REST\Listrecipient;
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'Active' => 'Active',
-            'Blocked' => 'Blocked',
-            'Contact' => 'Contact',
-            'ContactEmail' => 'ContactEmail',
-            'ContactsList' => 'ContactsList',
-            'IgnoreDeleted' => 'IgnoreDeleted',
-            'IsExcludedFromCampaigns' => 'IsExcludedFromCampaigns',
-            'LastActivityAt' => 'LastActivityAt',
-            'ListName' => 'ListName',
-            'Opened' => 'Opened',
-            'Unsub' => 'Unsub',
-        ],
-    ];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     public ?bool $Active;
     public ?bool $Blocked;

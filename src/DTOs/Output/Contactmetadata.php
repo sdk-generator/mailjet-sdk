@@ -6,13 +6,6 @@ namespace MailjetSDK\DTOs\Output;
 
 final class Contactmetadata extends \SDKGenerator\Runtime\DTO
 {
-    protected const array PROPERTY_MAP = [
-        'NameSpace' => 'NameSpace_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'NameSpace_' => 'NameSpace',
-    ];
-
     /**
      * Indicates the type of data accepted for this contact property:
      *
@@ -43,7 +36,7 @@ final class Contactmetadata extends \SDKGenerator\Runtime\DTO
      * Default value: `static`
      *
      */
-    public string $NameSpace_;
+    public string $NameSpace;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -51,7 +44,7 @@ final class Contactmetadata extends \SDKGenerator\Runtime\DTO
             'Datatype' => is_string($value) ? $this->Datatype = $value : parent::assignMember($name, $value),
             'ID' => is_int($value) ? $this->ID = $value : parent::assignMember($name, $value),
             'Name' => is_string($value) ? $this->Name = $value : parent::assignMember($name, $value),
-            'NameSpace' => is_string($value) ? $this->NameSpace_ = $value : parent::assignMember($name, $value),
+            'NameSpace' => is_string($value) ? $this->NameSpace = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

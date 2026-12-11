@@ -6,38 +6,7 @@ namespace MailjetSDK\Params\Query\V3\REST\Campaignstatistics;
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'AXTesting' => 'AXTesting',
-            'Blocked' => 'Blocked',
-            'Bounced' => 'Bounced',
-            'Click' => 'Click',
-            'ContactsList' => 'ContactsList',
-            'Deferred' => 'Deferred',
-            'FromTS' => 'FromTS',
-            'FromType' => 'FromType',
-            'GroupAX' => 'GroupAX',
-            'Hardbounced' => 'Hardbounced',
-            'IsDeleted' => 'IsDeleted',
-            'IsStarred' => 'IsStarred',
-            'LastActivityAt' => 'LastActivityAt',
-            'MaxLastActivityAt' => 'MaxLastActivityAt',
-            'MinLastActivityAt' => 'MinLastActivityAt',
-            'NewsLetter' => 'NewsLetter',
-            'Open' => 'Open',
-            'Queued' => 'Queued',
-            'Segmentation' => 'Segmentation',
-            'Sender' => 'Sender',
-            'Sent' => 'Sent',
-            'ShowExtraData' => 'ShowExtraData',
-            'Softbounced' => 'Softbounced',
-            'Spam' => 'Spam',
-            'Subject' => 'Subject',
-            'ToTS' => 'ToTS',
-            'Unsubscribed' => 'Unsubscribed',
-            'WorkflowID' => 'WorkflowID',
-        ],
-    ];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     public ?int $AXTesting;
     public ?bool $Blocked;

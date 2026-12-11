@@ -9,11 +9,11 @@ final class SendAPIv31Send extends \SDKGenerator\Runtime\DTO
     /**
      * A JSON array containing information about the messages sent to recipients in Bcc.
      */
-    public \MailjetSDK\Collections\Output\SendAPIv31Send\BccCollection $Bcc;
+    public \MailjetSDK\Collections\Output\SendAPIv31Send\BccArray $Bcc;
     /**
      * A JSON array containing information about the messages sent to recipients in Cc.
      */
-    public \MailjetSDK\Collections\Output\SendAPIv31Send\CcCollection $Cc;
+    public \MailjetSDK\Collections\Output\SendAPIv31Send\CcArray $Cc;
     /**
      * A user-defined custom ID.
      */
@@ -21,7 +21,7 @@ final class SendAPIv31Send extends \SDKGenerator\Runtime\DTO
     /**
      * A JSON array containing information about any errors with the processing of this message. Will be displayed only if processing errors occur. Each error will generate a separate error object with the below properties.
      */
-    public \MailjetSDK\Collections\Output\SendAPIv31Send\ErrorsCollection $Errors;
+    public \MailjetSDK\Collections\Output\SendAPIv31Send\ErrorsArray $Errors;
     /**
      * Indicates the sending status of the message.
      *
@@ -35,7 +35,7 @@ final class SendAPIv31Send extends \SDKGenerator\Runtime\DTO
     /**
      * A JSON array containing information about the messages sent to recipients in To.
      */
-    public \MailjetSDK\Collections\Output\SendAPIv31Send\ToCollection $To;
+    public \MailjetSDK\Collections\Output\SendAPIv31Send\ToArray $To;
 
     protected function assignMember(string $name, mixed $value): void
     {

@@ -24,7 +24,7 @@ final class NewContactslistManageManyContacts extends \SDKGenerator\Runtime\DTO
     /**
      * A JSON array, containing information about the contacts. Each contact is represented by its `Email`, `Name`, exclusion state and `Properties`.
      */
-    public \MailjetSDK\Collections\NewContactslistManageManyContacts\ContactsCollection $Contacts;
+    public \MailjetSDK\Collections\NewContactslistManageManyContacts\ContactsArray $Contacts;
 
     protected function assignMember(string $name, mixed $value): void
     {

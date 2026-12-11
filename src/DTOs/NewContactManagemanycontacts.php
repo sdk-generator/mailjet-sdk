@@ -13,9 +13,9 @@ final class NewContactManagemanycontacts extends \SDKGenerator\Runtime\DTO
     /**
      * A JSON array, containing information about the contacts. Each contact is represented by its `Email`, `Name`, optional campaign exclusion state and `Properties`.
      */
-    public \MailjetSDK\Collections\NewContactManagemanycontacts\ContactsCollection $Contacts;
+    public \MailjetSDK\Collections\NewContactManagemanycontacts\ContactsArray $Contacts;
     /**
      * A JSON array, containing information about the contact lists and the actions performed for each list.
      */
-    public \MailjetSDK\Collections\NewContactManagemanycontacts\ContactsListsCollection $ContactsLists;
+    public \MailjetSDK\Collections\NewContactManagemanycontacts\ContactsListsArray $ContactsLists;
 }

@@ -14,7 +14,7 @@ final class Get extends \SDKGenerator\Runtime\DTO
     /**
      * A JSON array containing a list of objects returned by this endpoint.
      */
-    public \MailjetSDK\Collections\V3\REST\Csvimport\Post\CsvimportDataCollection $Data;
+    public \MailjetSDK\Collections\Output\CsvimportArray $Data;
     /**
      * Indicates the number of objects in the `Data` array.
      * Format: int64

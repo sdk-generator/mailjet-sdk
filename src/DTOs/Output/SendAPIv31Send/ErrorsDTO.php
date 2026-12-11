@@ -30,7 +30,7 @@ final class ErrorsDTO extends \SDKGenerator\Runtime\DTO
     /**
      * Indicates which part of the payload this error is related to.
      */
-    public \MailjetSDK\DTOs\Output\SendAPIv31Send\ErrorsItem\RelatedToDTO $ErrorRelatedTo;
+    public \stdClass $ErrorRelatedTo;
     /**
      * The error status code. See [Send API Errors](/docs/email-api/send-api-v31/send-api-errors) for more information.
      */

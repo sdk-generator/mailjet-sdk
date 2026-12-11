@@ -6,11 +6,7 @@ namespace MailjetSDK\Params\Query\V3\REST\Metasender;
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'DNS' => 'DNS',
-        ],
-    ];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     public ?int $DNS;
 

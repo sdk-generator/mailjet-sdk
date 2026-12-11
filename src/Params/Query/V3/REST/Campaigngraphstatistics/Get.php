@@ -9,16 +9,8 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
     public const array REQUIRED_FIELDS = [
         'IDS',
     ];
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'Click' => 'Click',
-            'IDS' => 'IDS',
-            'Open' => 'Open',
-            'Range' => 'Range',
-            'Spam' => 'Spam',
-            'Unsub' => 'Unsub',
-        ],
-    ];
+
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     public ?bool $Click;
     public string $IDS;

@@ -6,37 +6,6 @@ namespace MailjetSDK\DTOs;
 
 final class NewMessageSendAPIv3Send extends \SDKGenerator\Runtime\DTO
 {
-    protected const array PROPERTY_MAP = [
-        'Html-part' => 'HtmlPart',
-        'Mj-CustomID' => 'MjCustomID',
-        'Mj-EventPayload' => 'MjEventPayload',
-        'Mj-TemplateErrorDeliver' => 'MjTemplateErrorDeliver',
-        'Mj-TemplateErrorReporting' => 'MjTemplateErrorReporting',
-        'Mj-TemplateID' => 'MjTemplateID',
-        'Mj-TemplateLanguage' => 'MjTemplateLanguage',
-        'Mj-campaign' => 'MjCampaign',
-        'Mj-deduplicatecampaign' => 'MjDeduplicatecampaign',
-        'Mj-prio' => 'MjPrio',
-        'Mj-trackclick' => 'MjTrackclick',
-        'Mj-trackopen' => 'MjTrackopen',
-        'Text-part' => 'TextPart',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'HtmlPart' => 'Html-part',
-        'MjCustomID' => 'Mj-CustomID',
-        'MjEventPayload' => 'Mj-EventPayload',
-        'MjTemplateErrorDeliver' => 'Mj-TemplateErrorDeliver',
-        'MjTemplateErrorReporting' => 'Mj-TemplateErrorReporting',
-        'MjTemplateID' => 'Mj-TemplateID',
-        'MjTemplateLanguage' => 'Mj-TemplateLanguage',
-        'MjCampaign' => 'Mj-campaign',
-        'MjDeduplicatecampaign' => 'Mj-deduplicatecampaign',
-        'MjPrio' => 'Mj-prio',
-        'MjTrackclick' => 'Mj-trackclick',
-        'MjTrackopen' => 'Mj-trackopen',
-        'TextPart' => 'Text-part',
-    ];
-
     protected const array VALIDATION = [
         'MjCustomID' => [
             'maxLength' => 64,
@@ -46,7 +15,7 @@ final class NewMessageSendAPIv3Send extends \SDKGenerator\Runtime\DTO
     /**
      * A JSON object containing descriptions of the files attached to this message. Contains the Filename, Content type and Base64 encoded content of the file. The total size of the API call payload - including all attachments, inline attachments and message content - should not exceed 15 MB.
      */
-    public \MailjetSDK\Collections\NewMessageSendAPIv3Send\AttachmentsCollection $Attachments;
+    public \MailjetSDK\Collections\NewMessageSendAPIv3Send\AttachmentsArray $Attachments;
     /**
      * The email address (and name, optionally) of a recipient who is supposed to receive a blind carbon copy (bcc) of this message. Use this when you do not want your other recipients to see that you are sending a copy of the message to this email address. Used together with `To` and `Cc` (optional). Acceptable formats are  `john&#64;example.com` or `<john&#64;example.com>` or `"John Doe" <john&#64;example.com>`. Can include multiple contacts, which should  be separated by commas.
      */
@@ -74,18 +43,20 @@ final class NewMessageSendAPIv3Send extends \SDKGenerator\Runtime\DTO
      * A JSON object containing additional email headers. Specified as `{header_name}:{header_value}` pairs.
      *
      */
-    public \MailjetSDK\DTOs\NewMessageSendAPIv3Send\HeadersDTO $Headers;
+    public \stdClass $Headers;
     /**
      * Provides the HTML part of the message. Mandatory, if the `Text-part` parameter is not specified.
      */
+    #[\SDKGenerator\Runtime\Wire('Html-part')]
     public string $HtmlPart;
     /**
      * A JSON object containing descriptions of the files attached to this message, that are available for inline use. Inline attachments can be visible directly in the body of the message, depending on the email client support. Insert the file into the HTML code of the email by using `cid:Filename`. The total size of the API call payload - including all attachments, inline attachments and message content - should not exceed 15 MB.
      */
-    public \MailjetSDK\Collections\NewMessageSendAPIv3Send\InlineAttachmentsArray\AttachmentsCollection $Inline_attachments;
+    public \MailjetSDK\Collections\NewMessageSendAPIv3Send\InlineAttachmentsItem\AttachmentsArray $Inline_attachments;
     /**
      * A user-defined custom ID, up to 64 characters.
      */
+    #[\SDKGenerator\Runtime\Wire('Mj-CustomID')]
     public string $MjCustomID {
         set {
             $this->assigning('MjCustomID', $value);
@@ -95,6 +66,7 @@ final class NewMessageSendAPIv3Send extends \SDKGenerator\Runtime\DTO
     /**
      * Defines a payload attached to the message. The Parse API will return the values in the payload. Any standard format can be used - XML, JSON, CSV etc. Equivalent of using `X-MJ-EventPayload` header through SMTP.
      */
+    #[\SDKGenerator\Runtime\Wire('Mj-EventPayload')]
     public string $MjEventPayload;
     /**
      * Defines if the message will be delivered if an error is discovered in the templating language. Can only be used when `Mj-TemplateLanguage=true`. Equivalent to using the `X-MJ-TemplateErrorDeliver` header through SMTP.
@@ -107,14 +79,17 @@ final class NewMessageSendAPIv3Send extends \SDKGenerator\Runtime\DTO
      * Default value: `0`
      *
      */
+    #[\SDKGenerator\Runtime\Wire('Mj-TemplateErrorDeliver')]
     public string $MjTemplateErrorDeliver;
     /**
      * An email address, where a carbon copy with the error message is sent to in case of sending issues. Can only be used when `Mj-TemplateLanguage=true`. Equivalent to using the `X-MJ-TemplateErrorReporting` header through SMTP.
      */
+    #[\SDKGenerator\Runtime\Wire('Mj-TemplateErrorReporting')]
     public string $MjTemplateErrorReporting;
     /**
      * The Template ID or Name to use as this email content. If the HTML/Text parts are specified, `Mj-TemplateID` will overwrite them. Equivalent to using the `X-MJ-TemplateID` header through SMTP.
      */
+    #[\SDKGenerator\Runtime\Wire('Mj-TemplateID')]
     public int $MjTemplateID;
     /**
      * When true, activates the template language processing. Equivalent to using the `X-MJ-TemplateLanguage` header through SMTP.
@@ -122,10 +97,12 @@ final class NewMessageSendAPIv3Send extends \SDKGenerator\Runtime\DTO
      * Default value: `false`
      *
      */
+    #[\SDKGenerator\Runtime\Wire('Mj-TemplateLanguage')]
     public bool $MjTemplateLanguage;
     /**
      * Specifies a custom campaign name, to  which all messages with this property value will be assigned. If the campaign doesn't already exist it will be automatically created in the Mailjet system. API users are allowed to send multiple emails from the same campaign name to the same contacts. To block this feature, use the `Mj-deduplicatecampaign` property. Equivalent of using `X-Mailjet-Campaign` header through SMTP.
      */
+    #[\SDKGenerator\Runtime\Wire('Mj-campaign')]
     public string $MjCampaign;
     /**
      * Enables or disables the option to send messages from the same campaign to the same contact multiple times. Equivalent of using `X-Mailjet-DeduplicateCampaign` header through SMTP.
@@ -140,6 +117,7 @@ final class NewMessageSendAPIv3Send extends \SDKGenerator\Runtime\DTO
      * Default value: `0`
      *
      */
+    #[\SDKGenerator\Runtime\Wire('Mj-deduplicatecampaign')]
     public int $MjDeduplicatecampaign;
     /**
      * Indicates the processing priority inside your account (API Key) scheduling queue. Equivalent of using the `X-Mailjet-Prio` header through SMTP.
@@ -158,6 +136,7 @@ final class NewMessageSendAPIv3Send extends \SDKGenerator\Runtime\DTO
      * Default value: `2`
      *
      */
+    #[\SDKGenerator\Runtime\Wire('Mj-prio')]
     public int $MjPrio;
     /**
      * Enable or disable click tracking on this message. This property will overwrite the preferences selected in the [Mailjet account](https://app.mailjet.com/account/settings). Equivalent of using `X-Mailjet-TrackClick` header through SMTP.
@@ -174,6 +153,7 @@ final class NewMessageSendAPIv3Send extends \SDKGenerator\Runtime\DTO
      * Default value: `0`
      *
      */
+    #[\SDKGenerator\Runtime\Wire('Mj-trackclick')]
     public int $MjTrackclick;
     /**
      * Enable or disable open tracking on this message. This property will overwrite the preferences selected in the [Mailjet account](https://app.mailjet.com/account/settings). Equivalent of using `X-Mailjet-TrackOpen` header through SMTP.
@@ -190,11 +170,12 @@ final class NewMessageSendAPIv3Send extends \SDKGenerator\Runtime\DTO
      * Default value: `0`
      *
      */
+    #[\SDKGenerator\Runtime\Wire('Mj-trackopen')]
     public int $MjTrackopen;
     /**
      * A JSON array containing the list of recipients. Must include at least an `Email` property in each element. Required, unless `To` is specified. Cannot be used together with `Cc` and `Bcc`.
      */
-    public \MailjetSDK\Collections\NewMessageSendAPIv3Send\RecipientsCollection $Recipients;
+    public \MailjetSDK\Collections\NewMessageSendAPIv3Send\RecipientsArray $Recipients;
     /**
      * When true, default sender email address will be used to send the message, while the `FromEmail` will be displayed in the recipient's inbox. In such cases, it is not necessary for the `FromEmail` to be verified. However, the information will be displayed in the inbox as `From {from_email} via / sent on behalf of {sender_domain}`.
      *
@@ -211,6 +192,7 @@ final class NewMessageSendAPIv3Send extends \SDKGenerator\Runtime\DTO
     /**
      * Provides the Text part of the message. Mandatory, if the `Html-part` parameter is not specified.
      */
+    #[\SDKGenerator\Runtime\Wire('Text-part')]
     public string $TextPart;
     /**
      * The email address (and name, optionally) of the recipients. Interchangeable with `Recipients`. Acceptable formats are  `john&#64;example.com` or `<john&#64;example.com>` or `"John Doe" <john&#64;example.com>`. Can include multiple contacts, which should  be separated by commas. Can be used together with `Cc` and `Bcc`.
@@ -220,7 +202,7 @@ final class NewMessageSendAPIv3Send extends \SDKGenerator\Runtime\DTO
      * A JSON object containing variables used to modify the content of your email. Specified as `{var_name}:{var_value}` pairs. Enter the information in the template text / HTML part by using the `[[var:{var_name}]]` format. Equivalent of using `X-MJ-Vars` header through SMTP.
      *
      */
-    public \MailjetSDK\DTOs\NewMessageSendAPIv3Send\VarsDTO $Vars;
+    public \stdClass $Vars;
 
     protected function assignMember(string $name, mixed $value): void
     {

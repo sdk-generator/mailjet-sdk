@@ -6,25 +6,7 @@ namespace MailjetSDK\Params\Query\V3\REST\Newsletter;
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'AXTesting' => 'AXTesting',
-            'Campaign' => 'Campaign',
-            'ContactsList' => 'ContactsList',
-            'DeliveredAt' => 'DeliveredAt',
-            'EditMode' => 'EditMode',
-            'IsArchived' => 'IsArchived',
-            'IsCampaign' => 'IsCampaign',
-            'IsDeleted' => 'IsDeleted',
-            'IsHandled' => 'IsHandled',
-            'IsStarred' => 'IsStarred',
-            'Modified' => 'Modified',
-            'NewsLetterTemplate' => 'NewsLetterTemplate',
-            'Segmentation' => 'Segmentation',
-            'Status' => 'Status',
-            'Subject' => 'Subject',
-        ],
-    ];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     public ?int $AXTesting;
     public ?int $Campaign;

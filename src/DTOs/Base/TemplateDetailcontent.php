@@ -6,15 +6,6 @@ namespace MailjetSDK\DTOs\Base;
 
 class TemplateDetailcontent extends \SDKGenerator\Runtime\DTO
 {
-    protected const array PROPERTY_MAP = [
-        'Html-part' => 'HtmlPart',
-        'Text-part' => 'TextPart',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'HtmlPart' => 'Html-part',
-        'TextPart' => 'Text-part',
-    ];
-
     /**
      * List of default headers as `{header_name}:{header_value}` pairs.
      */
@@ -22,6 +13,7 @@ class TemplateDetailcontent extends \SDKGenerator\Runtime\DTO
     /**
      * The HTML-formatted content of the template with Mustache-like logic.
      */
+    #[\SDKGenerator\Runtime\Wire('Html-part')]
     public string $HtmlPart;
     /**
      * The content of the template in MJML.
@@ -30,6 +22,7 @@ class TemplateDetailcontent extends \SDKGenerator\Runtime\DTO
     /**
      * The plain text content of the template with Mustache-like logic.
      */
+    #[\SDKGenerator\Runtime\Wire('Text-part')]
     public string $TextPart;
 
     protected function assignMember(string $name, mixed $value): void

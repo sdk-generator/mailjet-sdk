@@ -23,7 +23,7 @@ final class ContactsListsDTO extends \SDKGenerator\Runtime\DTO
      *  * `unsub` - Unsubscribe the contacts from this list.
      *
      */
-    public \MailjetSDK\Enums\NewContactManagecontactslists\ContactsListsItem\ActionEnum $Action;
+    public \MailjetSDK\Enums\ActionEnum $Action;
     /**
      * Unique numeric ID of the contact list.
      * Format: int64
@@ -33,7 +33,7 @@ final class ContactsListsDTO extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'Action' => is_string($value) ? $this->Action = \MailjetSDK\Enums\NewContactManagecontactslists\ContactsListsItem\ActionEnum::from($value) : parent::assignMember($name, $value),
+            'Action' => is_string($value) ? $this->Action = \MailjetSDK\Enums\ActionEnum::from($value) : parent::assignMember($name, $value),
             'ListID' => is_int($value) ? $this->ListID = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

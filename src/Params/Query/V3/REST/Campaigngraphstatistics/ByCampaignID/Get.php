@@ -6,15 +6,7 @@ namespace MailjetSDK\Params\Query\V3\REST\Campaigngraphstatistics\ByCampaignID;
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'Click' => 'Click',
-            'Open' => 'Open',
-            'Range' => 'Range',
-            'Spam' => 'Spam',
-            'Unsub' => 'Unsub',
-        ],
-    ];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     public ?bool $Click;
     public ?bool $Open;

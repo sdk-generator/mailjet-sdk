@@ -6,16 +6,7 @@ namespace MailjetSDK\Params\Query\V3\REST\Dns;
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'IsCheckInProgress' => 'IsCheckInProgress',
-            'IsSenderIdentified' => 'IsSenderIdentified',
-            'IsYahooFBL' => 'IsYahooFBL',
-            'MaxLastCheckAt' => 'MaxLastCheckAt',
-            'MinLastCheckAt' => 'MinLastCheckAt',
-            'SPFStatus' => 'SPFStatus',
-        ],
-    ];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     public ?bool $IsCheckInProgress;
     public ?bool $IsSenderIdentified;

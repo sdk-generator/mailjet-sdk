@@ -6,17 +6,7 @@ namespace MailjetSDK\Params\Query\V3\REST\Bouncestatistics;
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'CampaignID' => 'CampaignID',
-            'ContactsList' => 'ContactsList',
-            'EventFromTs' => 'EventFromTs',
-            'EventToTs' => 'EventToTs',
-            'FromTS' => 'FromTS',
-            'Period' => 'Period',
-            'ToTS' => 'ToTS',
-        ],
-    ];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     public ?int $CampaignID;
     public ?int $ContactsList;

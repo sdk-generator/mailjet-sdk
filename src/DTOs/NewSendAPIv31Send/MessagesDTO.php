@@ -23,15 +23,15 @@ final class MessagesDTO extends \SDKGenerator\Runtime\DTO
     /**
      * A JSON array containing descriptions of the files attached to this message. The array contains the Filename, Content type and Base64 encoded content of the file. The total size of the API call payload - including all attachments, inline attachments and message content - should not exceed 15 MB.
      */
-    public \MailjetSDK\Collections\NewSendAPIv31Send\MessagesItem\AttachmentsCollection $Attachments;
+    public \MailjetSDK\Collections\NewSendAPIv31Send\MessagesItem\AttachmentsArray $Attachments;
     /**
      * A JSON array recipients who are supposed to receive a blind carbon copy (bcc) of this message. Use this when you do not want your other recipients to see that you are sending a copy of the message to this email address. Used together with `To` and `Cc` (optional). Each recipient object within the array may contain the name, but must always contain the recipient email.
      */
-    public \MailjetSDK\Collections\NewSendAPIv31Send\MessagesItem\BccCollection $Bcc;
+    public \MailjetSDK\Collections\NewSendAPIv31Send\MessagesItem\BccArray $Bcc;
     /**
      * A JSON array of recipients who are supposed to receive a carbon copy (cc) of this message. Used together with `To` and `Bcc` (optional). Each recipient object within the array may contain the name, but must always contain the recipient email.
      */
-    public \MailjetSDK\Collections\NewSendAPIv31Send\MessagesItem\CcCollection $Cc;
+    public \MailjetSDK\Collections\NewSendAPIv31Send\MessagesItem\CcArray $Cc;
     /**
      * Specifies a custom campaign name, to  which all messages with this property value will be assigned. If the campaign doesn't already exist it will be automatically created in the Mailjet system. API users are allowed to send multiple emails from the same campaign name to the same contacts. To block this feature, use the `DeduplicateCampaign` property. Equivalent of using `X-Mailjet-Campaign` header through SMTP.
      */
@@ -77,11 +77,11 @@ final class MessagesDTO extends \SDKGenerator\Runtime\DTO
      * A JSON object containing additional email headers. Specified as `{header_name}:{header_value}` pairs.
      *
      */
-    public \MailjetSDK\DTOs\NewSendAPIv31Send\MessagesItem\HeadersDTO $Headers;
+    public \stdClass $Headers;
     /**
      * A JSON array containing descriptions of the files attached to this message, that are available for inline use. Inline attachments can be visible directly in the body of the message, depending on the email client support. Insert the file into the HTML code of the email by using `cid:Filename`, or, if you have specified `ContentID`, by using `cid:ContentID`. The total size of the API call payload - including all attachments, inline attachments and message content - should not exceed 15 MB.
      */
-    public \MailjetSDK\Collections\NewSendAPIv31Send\MessagesItem\InlinedAttachmentsCollection $InlinedAttachments;
+    public \MailjetSDK\Collections\NewSendAPIv31Send\MessagesItem\InlinedAttachmentsArray $InlinedAttachments;
     /**
      * Indicates the processing priority inside your account (API Key) scheduling queue. Equivalent of using the `X-Mailjet-Prio` header through SMTP.
      *
@@ -151,7 +151,7 @@ final class MessagesDTO extends \SDKGenerator\Runtime\DTO
     /**
      * A JSON array of recipients. Each recipient object within the array may contain the name, but must always contain the recipient email.
      */
-    public \MailjetSDK\Collections\NewSendAPIv31Send\MessagesItem\ToCollection $To;
+    public \MailjetSDK\Collections\NewSendAPIv31Send\MessagesItem\ToArray $To;
     /**
      * Enable or disable click tracking on this message. This property will overwrite the preferences selected in the [Mailjet account](https://app.mailjet.com/account/settings). Equivalent of using `X-Mailjet-TrackClick` header through SMTP.
      *
@@ -166,7 +166,7 @@ final class MessagesDTO extends \SDKGenerator\Runtime\DTO
      * Default value: `account_default`
      *
      */
-    public \MailjetSDK\Enums\NewSendAPIv31Send\MessagesItem\TrackClicksEnum $TrackClicks;
+    public \MailjetSDK\Enums\TrackClicksEnum $TrackClicks;
     /**
      * Enable or disable open tracking on this message. This property will overwrite the preferences selected in the [Mailjet account](https://app.mailjet.com/account/settings). Equivalent of using `X-Mailjet-TrackOpen` header through SMTP.
      *
@@ -181,7 +181,7 @@ final class MessagesDTO extends \SDKGenerator\Runtime\DTO
      * Default value: `account_default`
      *
      */
-    public \MailjetSDK\Enums\NewSendAPIv31Send\MessagesItem\TrackOpensEnum $TrackOpens;
+    public \MailjetSDK\Enums\TrackClicksEnum $TrackOpens;
     /**
      * URL tags to append every URL link in the message. The user needs to provide the query between the `?` and `#` characters in the URL. The URLTags value needs to be URL-encoded.
      */
@@ -189,7 +189,7 @@ final class MessagesDTO extends \SDKGenerator\Runtime\DTO
     /**
      * A JSON object containing variables used to modify the content of your email. Specified as `{var_name}:{var_value}` pairs. Enter the information in the template text / HTML part by using the `[[var:{var_name}]]` format. Equivalent of using `X-MJ-Vars` header through SMTP.
      */
-    public \MailjetSDK\DTOs\NewSendAPIv31Send\MessagesItem\VariablesDTO $Variables;
+    public \stdClass $Variables;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -205,8 +205,8 @@ final class MessagesDTO extends \SDKGenerator\Runtime\DTO
             'TemplateID' => is_int($value) ? $this->TemplateID = $value : parent::assignMember($name, $value),
             'TemplateLanguage' => is_bool($value) ? $this->TemplateLanguage = $value : parent::assignMember($name, $value),
             'TextPart' => is_string($value) ? $this->TextPart = $value : parent::assignMember($name, $value),
-            'TrackClicks' => is_string($value) ? $this->TrackClicks = \MailjetSDK\Enums\NewSendAPIv31Send\MessagesItem\TrackClicksEnum::from($value) : parent::assignMember($name, $value),
-            'TrackOpens' => is_string($value) ? $this->TrackOpens = \MailjetSDK\Enums\NewSendAPIv31Send\MessagesItem\TrackOpensEnum::from($value) : parent::assignMember($name, $value),
+            'TrackClicks' => is_string($value) ? $this->TrackClicks = \MailjetSDK\Enums\TrackClicksEnum::from($value) : parent::assignMember($name, $value),
+            'TrackOpens' => is_string($value) ? $this->TrackOpens = \MailjetSDK\Enums\TrackClicksEnum::from($value) : parent::assignMember($name, $value),
             'URLTags' => is_string($value) ? $this->URLTags = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
