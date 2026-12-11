@@ -6,23 +6,15 @@ namespace MailjetSDK\DTOs\Base;
 
 class CampaigndraftDetailcontent extends \SDKGenerator\Runtime\DTO
 {
-    protected const array PROPERTY_MAP = [
-        'Html-part' => 'HtmlPart',
-        'Text-part' => 'TextPart',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'HtmlPart' => 'Html-part',
-        'TextPart' => 'Text-part',
-    ];
-
     /**
      * A JSON object, where you can list all main headers. The header values override
      * properties such as `Subject` if specified.
      */
-    public \MailjetSDK\DTOs\Base\CampaigndraftDetailcontent\HeadersDTO $Headers;
+    public \stdClass $Headers;
     /**
      * The HTML-formatted part of the message.
      */
+    #[\SDKGenerator\Runtime\Wire('Html-part')]
     public string $HtmlPart;
     /**
      * The content of the message in MJML.
@@ -34,6 +26,7 @@ class CampaigndraftDetailcontent extends \SDKGenerator\Runtime\DTO
     /**
      * The plain text part of the message.
      */
+    #[\SDKGenerator\Runtime\Wire('Text-part')]
     public string $TextPart;
 
     protected function assignMember(string $name, mixed $value): void

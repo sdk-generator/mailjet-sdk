@@ -6,22 +6,15 @@ namespace MailjetSDK\DTOs\Base;
 
 class NewsletterDetailcontent extends \SDKGenerator\Runtime\DTO
 {
-    protected const array PROPERTY_MAP = [
-        'Html-part' => 'HtmlPart',
-        'Text-part' => 'TextPart',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'HtmlPart' => 'Html-part',
-        'TextPart' => 'Text-part',
-    ];
-
     /**
      * The HTML-formatted part of the message.
      */
+    #[\SDKGenerator\Runtime\Wire('Html-part')]
     public string $HtmlPart;
     /**
      * The plain text part of the message.
      */
+    #[\SDKGenerator\Runtime\Wire('Text-part')]
     public string $TextPart;
 
     protected function assignMember(string $name, mixed $value): void

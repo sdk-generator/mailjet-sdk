@@ -21,7 +21,7 @@ final class Listrecipientstatistics extends \SDKGenerator\Runtime\DTO
     /**
      * A JSON array containing contact properties and their values. Data information will be shown if the `ShowExtraData` query parameter is set to true.
      */
-    public \MailjetSDK\Collections\Output\Listrecipientstatistics\DataCollection $Data;
+    public \MailjetSDK\Collections\ArrayListrecipientstatisticsDataArray $Data;
     /**
      * Number of deferred messages - ones that could not be delivered and the system is retrying to send. If after 3 days the sending is unsuccessful, those messages become soft-bounced.
      */
@@ -81,7 +81,7 @@ final class Listrecipientstatistics extends \SDKGenerator\Runtime\DTO
             'BlockedCount' => is_int($value) ? $this->BlockedCount = $value : parent::assignMember($name, $value),
             'BouncedCount' => is_int($value) ? $this->BouncedCount = $value : parent::assignMember($name, $value),
             'ClickedCount' => is_int($value) ? $this->ClickedCount = $value : parent::assignMember($name, $value),
-            'Data' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->Data = new \MailjetSDK\Collections\Output\Listrecipientstatistics\DataCollection(\SDKGenerator\Runtime\Hydrator::models($value, \MailjetSDK\DTOs\ArrayListrecipientstatisticsData::class)) : parent::assignMember($name, $value),
+            'Data' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->Data = new \MailjetSDK\Collections\ArrayListrecipientstatisticsDataArray(\SDKGenerator\Runtime\Hydrator::models($value, \MailjetSDK\DTOs\ArrayListrecipientstatisticsData::class)) : parent::assignMember($name, $value),
             'DeferredCount' => is_int($value) ? $this->DeferredCount = $value : parent::assignMember($name, $value),
             'DeliveredCount' => is_int($value) ? $this->DeliveredCount = $value : parent::assignMember($name, $value),
             'HardbouncedCount' => is_int($value) ? $this->HardbouncedCount = $value : parent::assignMember($name, $value),

@@ -9,7 +9,7 @@ final class Campaignstatistics extends \SDKGenerator\Runtime\DTO
     /**
      * Unique numeric ID of the AX Testing object this campaign is linked to.
      */
-    public \MailjetSDK\DTOs\Output\Campaignstatistics\AXTestingIDDTO $AXTestingID;
+    public \stdClass $AXTestingID;
     /**
      * Number of blocked messages.
      */

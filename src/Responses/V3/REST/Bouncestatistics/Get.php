@@ -14,7 +14,7 @@ final class Get extends \SDKGenerator\Runtime\DTO
     /**
      * A JSON array containing a list of objects returned by this endpoint.
      */
-    public \MailjetSDK\Collections\V3\REST\Bouncestatistics\Get\BouncestatisticsDataCollection $Data;
+    public \MailjetSDK\Collections\Output\BouncestatisticsArray $Data;
     /**
      * Indicates the number of objects in the `Data` array.
      * Format: int64
@@ -25,7 +25,7 @@ final class Get extends \SDKGenerator\Runtime\DTO
     {
         match ($name) {
             'Count' => is_int($value) ? $this->Count = $value : parent::assignMember($name, $value),
-            'Data' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->Data = new \MailjetSDK\Collections\V3\REST\Bouncestatistics\Get\BouncestatisticsDataCollection(\SDKGenerator\Runtime\Hydrator::models($value, \MailjetSDK\DTOs\Output\Bouncestatistics::class)) : parent::assignMember($name, $value),
+            'Data' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->Data = new \MailjetSDK\Collections\Output\BouncestatisticsArray(\SDKGenerator\Runtime\Hydrator::models($value, \MailjetSDK\DTOs\Output\Bouncestatistics::class)) : parent::assignMember($name, $value),
             'Total' => is_int($value) ? $this->Total = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

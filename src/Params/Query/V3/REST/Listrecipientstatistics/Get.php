@@ -6,29 +6,7 @@ namespace MailjetSDK\Params\Query\V3\REST\Listrecipientstatistics;
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'Blocked' => 'Blocked',
-            'Bounced' => 'Bounced',
-            'Click' => 'Click',
-            'Contact' => 'Contact',
-            'ContactsList' => 'ContactsList',
-            'IsExcludedFromCampaigns' => 'IsExcludedFromCampaigns',
-            'IsUnsubscribed' => 'IsUnsubscribed',
-            'LastActivityAt' => 'LastActivityAt',
-            'MaxLastActivityAt' => 'MaxLastActivityAt',
-            'MaxUnsubscribedAt' => 'MaxUnsubscribedAt',
-            'MinLastActivityAt' => 'MinLastActivityAt',
-            'MinUnsubscribedAt' => 'MinUnsubscribedAt',
-            'Open' => 'Open',
-            'Queued' => 'Queued',
-            'Sent' => 'Sent',
-            'ShowExtraData' => 'ShowExtraData',
-            'Spam' => 'Spam',
-            'TimeZone' => 'TimeZone',
-            'Unsubscribed' => 'Unsubscribed',
-        ],
-    ];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     public ?bool $Blocked;
     public ?bool $Bounced;

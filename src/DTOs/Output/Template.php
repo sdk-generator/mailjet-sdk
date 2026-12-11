@@ -27,7 +27,7 @@ final class Template extends \MailjetSDK\DTOs\Base\Template
     /**
      * A JSON array containing Data ID's for the previews.
      */
-    public \MailjetSDK\DTOs\Output\Template\PreviewsDTO $Previews;
+    public \stdClass $Previews;
 
     protected function assignMember(string $name, mixed $value): void
     {

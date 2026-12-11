@@ -14,7 +14,7 @@ final class Post extends \SDKGenerator\Runtime\DTO
     /**
      * A JSON array containing a list of objects returned by this endpoint.
      */
-    public \MailjetSDK\Collections\V3\REST\Campaigndraft\ByDraftID\Send\Post\SendDataCollection $Data;
+    public \MailjetSDK\Collections\Action\StatusCampaigndraftSendArray $Data;
     /**
      * Indicates the number of objects in the `Data` array.
      * Format: int64
@@ -25,7 +25,7 @@ final class Post extends \SDKGenerator\Runtime\DTO
     {
         match ($name) {
             'Count' => is_int($value) ? $this->Count = $value : parent::assignMember($name, $value),
-            'Data' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->Data = new \MailjetSDK\Collections\V3\REST\Campaigndraft\ByDraftID\Send\Post\SendDataCollection(\SDKGenerator\Runtime\Hydrator::models($value, \MailjetSDK\DTOs\Action\StatusCampaigndraftSend::class)) : parent::assignMember($name, $value),
+            'Data' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->Data = new \MailjetSDK\Collections\Action\StatusCampaigndraftSendArray(\SDKGenerator\Runtime\Hydrator::models($value, \MailjetSDK\DTOs\Action\StatusCampaigndraftSend::class)) : parent::assignMember($name, $value),
             'Total' => is_int($value) ? $this->Total = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

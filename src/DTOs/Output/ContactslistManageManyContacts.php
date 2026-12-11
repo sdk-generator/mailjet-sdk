@@ -9,7 +9,7 @@ final class ContactslistManageManyContacts extends \SDKGenerator\Runtime\DTO
     /**
      * A JSON array, containing information about the contact list and the actions performed for it.
      */
-    public \MailjetSDK\Collections\Output\ContactslistManageManyContacts\ContactsListsCollection $ContactsLists;
+    public \MailjetSDK\Collections\Output\ContactslistManageManyContacts\ContactsListsArray $ContactsLists;
     /**
      * Number of contacts processed by this request.
      */

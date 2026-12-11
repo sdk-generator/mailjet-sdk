@@ -14,14 +14,6 @@ final class Campaigngraphstatistics extends \MailjetSDK\Client
                 'basicAuth' => [],
             ],
         ],
-        'errors' => [
-            400 => null,
-            401 => null,
-            403 => null,
-            404 => null,
-            429 => null,
-            500 => null,
-        ],
         'errorResponses' => [
             400 => [
                 'type' => null,
@@ -78,14 +70,6 @@ final class Campaigngraphstatistics extends \MailjetSDK\Client
             [
                 'basicAuth' => [],
             ],
-        ],
-        'errors' => [
-            400 => null,
-            401 => null,
-            403 => null,
-            404 => null,
-            429 => null,
-            500 => null,
         ],
         'errorResponses' => [
             400 => [

@@ -14,7 +14,7 @@ final class Get extends \SDKGenerator\Runtime\DTO
     /**
      * A JSON array containing a list of objects returned by this endpoint.
      */
-    public \MailjetSDK\Collections\V3\REST\Statistics\LinkClick\Get\LinkClickDataCollection $Data;
+    public \MailjetSDK\Collections\Output\LinkClickArray $Data;
     /**
      * Format: int64
      */
@@ -24,7 +24,7 @@ final class Get extends \SDKGenerator\Runtime\DTO
     {
         match ($name) {
             'Count' => is_int($value) ? $this->Count = $value : parent::assignMember($name, $value),
-            'Data' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->Data = new \MailjetSDK\Collections\V3\REST\Statistics\LinkClick\Get\LinkClickDataCollection(\SDKGenerator\Runtime\Hydrator::models($value, \MailjetSDK\DTOs\Output\LinkClick::class)) : parent::assignMember($name, $value),
+            'Data' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->Data = new \MailjetSDK\Collections\Output\LinkClickArray(\SDKGenerator\Runtime\Hydrator::models($value, \MailjetSDK\DTOs\Output\LinkClick::class)) : parent::assignMember($name, $value),
             'Total' => is_int($value) ? $this->Total = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

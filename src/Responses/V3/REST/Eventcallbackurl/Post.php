@@ -14,7 +14,7 @@ final class Post extends \SDKGenerator\Runtime\DTO
     /**
      * A JSON array containing a list of objects returned by this endpoint.
      */
-    public \MailjetSDK\Collections\V3\REST\Eventcallbackurl\Get\EventcallbackurlDataCollection $Data;
+    public \MailjetSDK\Collections\Output\EventcallbackurlArray $Data;
     /**
      * Indicates the number of objects in the `Data` array.
      * Format: int64

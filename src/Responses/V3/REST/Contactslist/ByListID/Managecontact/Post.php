@@ -14,7 +14,7 @@ final class Post extends \SDKGenerator\Runtime\DTO
     /**
      * A JSON array containing a list of objects returned by this endpoint.
      */
-    public \MailjetSDK\Collections\V3\REST\Contactslist\ByListID\Managecontact\Post\ManagecontactDataCollection $Data;
+    public \MailjetSDK\Collections\Output\ContactslistManageContactArray $Data;
     /**
      * Indicates the number of objects in the `Data` array.
      * Format: int64

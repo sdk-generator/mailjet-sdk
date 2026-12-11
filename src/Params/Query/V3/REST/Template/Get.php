@@ -6,17 +6,7 @@ namespace MailjetSDK\Params\Query\V3\REST\Template;
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'Categories' => 'Categories',
-            'CategoriesSelectionMethod' => 'CategoriesSelectionMethod',
-            'EditMode' => 'EditMode',
-            'Name' => 'Name',
-            'OwnerType' => 'OwnerType',
-            'Purposes' => 'Purposes',
-            'PurposesSelectionMethod' => 'PurposesSelectionMethod',
-        ],
-    ];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     public ?string $Categories;
     public ?string $CategoriesSelectionMethod;

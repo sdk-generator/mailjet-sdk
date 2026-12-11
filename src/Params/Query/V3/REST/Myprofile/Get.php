@@ -6,11 +6,7 @@ namespace MailjetSDK\Params\Query\V3\REST\Myprofile;
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'User' => 'User',
-        ],
-    ];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     public ?int $User;
 

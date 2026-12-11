@@ -11,16 +11,8 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
         'CounterSource',
         'CounterTiming',
     ];
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'CounterResolution' => 'CounterResolution',
-            'CounterSource' => 'CounterSource',
-            'CounterTiming' => 'CounterTiming',
-            'FromTS' => 'FromTS',
-            'SourceID' => 'SourceID',
-            'ToTS' => 'ToTS',
-        ],
-    ];
+
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     public string $CounterResolution;
     public string $CounterSource;

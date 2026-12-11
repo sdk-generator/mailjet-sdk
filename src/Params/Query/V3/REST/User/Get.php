@@ -6,13 +6,7 @@ namespace MailjetSDK\Params\Query\V3\REST\User;
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'IsActivated' => 'IsActivated',
-            'NewEmail' => 'NewEmail',
-            'UserName' => 'UserName',
-        ],
-    ];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     public ?bool $IsActivated;
     public ?string $NewEmail;

@@ -6,29 +6,7 @@ namespace MailjetSDK\Params\Query\V3\REST\Messagestatistics;
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'CampaignID' => 'CampaignID',
-            'ContactEmail' => 'ContactEmail',
-            'ContactID' => 'ContactID',
-            'ContactListID' => 'ContactListID',
-            'ContactsList' => 'ContactsList',
-            'CustomCampaign' => 'CustomCampaign',
-            'From' => 'From',
-            'FromDomain' => 'FromDomain',
-            'FromID' => 'FromID',
-            'FromTS' => 'FromTS',
-            'FromType' => 'FromType',
-            'IsDeleted' => 'IsDeleted',
-            'IsNewsletterTool' => 'IsNewsletterTool',
-            'IsStarred' => 'IsStarred',
-            'MessageStatus' => 'MessageStatus',
-            'Period' => 'Period',
-            'ProcessTotalClicksCount' => 'ProcessTotalClicksCount',
-            'ProcessTotalOpensCount' => 'ProcessTotalOpensCount',
-            'ToTS' => 'ToTS',
-        ],
-    ];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     public ?int $CampaignID;
     public ?string $ContactEmail;

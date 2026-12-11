@@ -17,7 +17,7 @@ class Newsletter extends \SDKGenerator\Runtime\DTO
     /**
      * An ID reference to the respective AXTesting object.
      */
-    public \MailjetSDK\DTOs\Base\Newsletter\AXTestingDTO $AXTesting;
+    public \stdClass $AXTesting;
     /**
      * The callback URL used for this newsletter.
      */

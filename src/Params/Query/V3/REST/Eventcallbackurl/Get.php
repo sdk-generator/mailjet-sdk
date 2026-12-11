@@ -6,14 +6,7 @@ namespace MailjetSDK\Params\Query\V3\REST\Eventcallbackurl;
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'Backup' => 'Backup',
-            'EventType' => 'EventType',
-            'Status' => 'Status',
-            'Version' => 'Version',
-        ],
-    ];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     public ?bool $Backup;
     public ?int $EventType;

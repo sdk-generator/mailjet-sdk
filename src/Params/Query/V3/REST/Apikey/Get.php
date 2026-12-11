@@ -6,14 +6,7 @@ namespace MailjetSDK\Params\Query\V3\REST\Apikey;
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'APIKey' => 'APIKey',
-            'IsActive' => 'IsActive',
-            'IsMaster' => 'IsMaster',
-            'Name' => 'Name',
-        ],
-    ];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     public ?string $APIKey;
     public ?bool $IsActive;

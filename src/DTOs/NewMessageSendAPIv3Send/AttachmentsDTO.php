@@ -12,13 +12,6 @@ final class AttachmentsDTO extends \SDKGenerator\Runtime\DTO
         'Filename',
     ];
 
-    protected const array PROPERTY_MAP = [
-        'Content-type' => 'ContentType',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'ContentType' => 'Content-type',
-    ];
-
     /**
      * Base64 encoded content of the attached file.
      * Format: Base64 encoded content
@@ -27,6 +20,7 @@ final class AttachmentsDTO extends \SDKGenerator\Runtime\DTO
     /**
      * Defines the type of content being sent out using a MIME type. See the [official MIME type](https://www.iana.org/assignments/media-types/media-types.xhtml) list for additional information.
      */
+    #[\SDKGenerator\Runtime\Wire('Content-type')]
     public string $ContentType;
     /**
      * The full name of the file (including the file extension).

@@ -9,6 +9,6 @@ namespace MailjetSDK\DTOs\Output\ContactslistVerifyData;
  */
 final class SummaryDTO extends \SDKGenerator\Runtime\DTO
 {
-    public \MailjetSDK\DTOs\Output\ContactslistVerifyData\Summary\ResultDTO $result;
-    public \MailjetSDK\DTOs\Output\ContactslistVerifyData\Summary\RiskDTO $risk;
+    public \stdClass $result;
+    public \stdClass $risk;
 }

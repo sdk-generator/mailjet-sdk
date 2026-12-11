@@ -14,7 +14,7 @@ final class Get extends \SDKGenerator\Runtime\DTO
     /**
      * A JSON array containing a list of objects returned by this endpoint.
      */
-    public \MailjetSDK\Collections\V3\REST\Contactslist\ByListID\Importlist\ByJobID\Get\ByJobIDDataCollection $Data;
+    public \MailjetSDK\Collections\Output\ContactslistImportListArray $Data;
     /**
      * Indicates the number of objects in the `Data` array.
      * Format: int64
@@ -25,7 +25,7 @@ final class Get extends \SDKGenerator\Runtime\DTO
     {
         match ($name) {
             'Count' => is_int($value) ? $this->Count = $value : parent::assignMember($name, $value),
-            'Data' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->Data = new \MailjetSDK\Collections\V3\REST\Contactslist\ByListID\Importlist\ByJobID\Get\ByJobIDDataCollection(\SDKGenerator\Runtime\Hydrator::models($value, \MailjetSDK\DTOs\Output\ContactslistImportList::class)) : parent::assignMember($name, $value),
+            'Data' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->Data = new \MailjetSDK\Collections\Output\ContactslistImportListArray(\SDKGenerator\Runtime\Hydrator::models($value, \MailjetSDK\DTOs\Output\ContactslistImportList::class)) : parent::assignMember($name, $value),
             'Total' => is_int($value) ? $this->Total = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

@@ -6,12 +6,7 @@ namespace MailjetSDK\Params\Query\V3\REST\Contactfilter;
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'ShowDeleted' => 'ShowDeleted',
-            'Status' => 'Status',
-        ],
-    ];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     public ?bool $ShowDeleted;
     public ?string $Status;

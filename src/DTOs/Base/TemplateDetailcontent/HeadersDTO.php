@@ -9,13 +9,6 @@ namespace MailjetSDK\DTOs\Base\TemplateDetailcontent;
  */
 final class HeadersDTO extends \SDKGenerator\Runtime\DTO
 {
-    protected const array PROPERTY_MAP = [
-        'Reply-to' => 'ReplyTo',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'ReplyTo' => 'Reply-to',
-    ];
-
     /**
      * Value should include the sender name and/or email address in the following formats - `john&#64;example.com` or `<john&#64;example.com>` or `"John Doe" <john&#64;example.com>`.
      */
@@ -23,6 +16,7 @@ final class HeadersDTO extends \SDKGenerator\Runtime\DTO
     /**
      * The reply-to email address for this template.
      */
+    #[\SDKGenerator\Runtime\Wire('Reply-to')]
     public string $ReplyTo;
     /**
      * The subject line for this template.

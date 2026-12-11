@@ -6,17 +6,7 @@ namespace MailjetSDK\Params\Query\V3\REST\Sender;
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'DnsID' => 'DnsID',
-            'Domain' => 'Domain',
-            'Email' => 'Email',
-            'IsDomainSender' => 'IsDomainSender',
-            'LocalPart' => 'LocalPart',
-            'ShowDeleted' => 'ShowDeleted',
-            'Status' => 'Status',
-        ],
-    ];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     public ?int $DnsID;
     public ?string $Domain;
