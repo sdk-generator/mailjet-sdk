@@ -1,0 +1,12 @@
+<?php
+declare(strict_types=1);
+
+namespace MailjetSDK\Collections;
+
+use \MailjetSDK\DTO\OutputMessage;
+use \TypedArray\TypedCollection;
+
+final class GetV3MessageResponse200Data extends TypedCollection
+{
+    protected OutputMessage $type;
+}

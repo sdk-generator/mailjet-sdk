@@ -1,0 +1,13 @@
+<?php
+declare(strict_types=1);
+
+namespace MailjetSDK\DTO;
+
+use \SDKRuntime\Attributes\Required;
+use \SDKRuntime\Models\DTO;
+
+final class GetV3CampaigndraftIdPathParams extends DTO
+{
+    #[Required]
+    public int $draft_ID;
+}

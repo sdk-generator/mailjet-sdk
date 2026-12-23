@@ -1,0 +1,12 @@
+<?php
+declare(strict_types=1);
+
+namespace MailjetSDK\Collections;
+
+use \MailjetSDK\DTO\ArrayContactdataData;
+use \TypedArray\TypedCollection;
+
+final class BaseContactdataData extends TypedCollection
+{
+    protected ArrayContactdataData $type;
+}

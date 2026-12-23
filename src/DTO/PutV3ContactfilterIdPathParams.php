@@ -1,0 +1,15 @@
+<?php
+declare(strict_types=1);
+
+namespace MailjetSDK\DTO;
+
+use \SDKRuntime\Attributes\Required;
+use \SDKRuntime\Models\DTO;
+
+final class PutV3ContactfilterIdPathParams extends DTO
+{
+    #[Required]
+    public int $contactfilter_ID;
+
+    public string $contactfilter_name;
+}
