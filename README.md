@@ -11,6 +11,10 @@ The Mailjet Email API v3 REST resources (API keys, contacts, contact lists, camp
 
 > Unofficial. Not affiliated with, endorsed by or supported by Mailjet. See [NOTICE.md](NOTICE.md).
 
+## Runtime 4 preview
+
+Use [`TrackOpens`](docs/OPERATIONS.md#enum-example) for `NewSendAPIv31SendMessagesItem::$TrackOpens`. The sections below describe the published Runtime 3 package.
+
 ## Why this SDK
 
 - 151 operations with typed models and typed collections.

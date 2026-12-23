@@ -1,5 +1,17 @@
 # Mailjet SDK for PHP: operations
 
+## Enum example
+
+For [`NewSendAPIv31SendMessagesItem`](../src/DTO/NewSendAPIv31SendMessagesItem.php), check that `TrackOpens` is set before comparing it with [`TrackOpens`](../src/Enums/TrackOpens.php). The following Runtime 4 example uses the wire value `account_default`.
+
+```php
+use \MailjetSDK\Enums\TrackOpens;
+
+$matches = isset($record->TrackOpens) && $record->TrackOpens === TrackOpens::AccountDefault;
+```
+
+## Published Runtime 3 operations
+
 151 operations. Each is a static method of a facade class (`MailjetSDK\...`); configure the SDK once with `MailjetAPISDK::configure()`, then call them. The same operations are available on a connection object: `Client::connect($configuration)->resource(ResourceClass::class)`.
 
 | Operation | HTTP | Path | Call |

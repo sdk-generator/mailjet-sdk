@@ -8,7 +8,7 @@ use \MailjetSDK\Collections\{
     NewSendAPIv31SendMessagesItemAttachments, NewSendAPIv31SendMessagesItemBcc, NewSendAPIv31SendMessagesItemCc,
     NewSendAPIv31SendMessagesItemInlinedAttachments, NewSendAPIv31SendMessagesItemTo
 };
-use \MailjetSDK\Enums\TrackClicks;
+use \MailjetSDK\Enums\{TrackClicks, TrackOpens};
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -62,7 +62,7 @@ final class NewSendAPIv31SendMessagesItem extends DTO
 
     public TrackClicks $TrackClicks;
 
-    public TrackClicks $TrackOpens;
+    public TrackOpens $TrackOpens;
 
     public string $URLTags;
 
