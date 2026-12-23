@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace MailjetSDK\Collections;
 
-use \MailjetSDK\Enums\Purposes;
+use \MailjetSDK\Enums\BaseTemplatePurposes as BaseTemplatePurposes2;
 use \TypedArray\TypedCollection;
 
 final class BaseTemplatePurposes extends TypedCollection
 {
-    protected Purposes $type;
+    protected BaseTemplatePurposes2 $type;
 }

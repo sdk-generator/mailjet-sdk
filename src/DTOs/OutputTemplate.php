@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace MailjetSDK\DTOs;
 
 use \stdClass;
-use \MailjetSDK\Collections\BaseTemplatePurposes;
+use \MailjetSDK\Collections\OutputTemplatePurposes;
 use \SDKRuntime\Models\DTO;
 
 final class OutputTemplate extends DTO
@@ -31,7 +31,7 @@ final class OutputTemplate extends DTO
 
     public string $Presets;
 
-    public BaseTemplatePurposes $Purposes;
+    public OutputTemplatePurposes $Purposes;
 
     public string $CreatedAt;
 

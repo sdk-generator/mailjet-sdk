@@ -1,9 +1,9 @@
 <?php
 declare(strict_types=1);
 
-namespace MailjetSDK\Enums;
+namespace MailjetSDK\Enums\NewContactManagecontactslists\ContactsLists;
 
-enum Action: string
+enum ItemAction: string
 {
     case Addforce = 'addforce';
     case Addnoforce = 'addnoforce';

@@ -1,9 +1,9 @@
 <?php
 declare(strict_types=1);
 
-namespace MailjetSDK\Enums;
+namespace MailjetSDK\Enums\NewSendAPIv31Send\Messages;
 
-enum TrackOpens: string
+enum ItemTrackClicks: string
 {
     case AccountDefault = 'account_default';
     case Anon = 'anon';
