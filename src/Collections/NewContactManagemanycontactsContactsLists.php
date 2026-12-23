@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace MailjetSDK\Collections;
 
-use \MailjetSDK\DTO\NewContactManagemanycontactsContactsListsItem;
+use \MailjetSDK\DTOs\NewContactManagemanycontacts\ContactsLists\Item;
 use \TypedArray\TypedCollection;
 
 final class NewContactManagemanycontactsContactsLists extends TypedCollection
 {
-    protected NewContactManagemanycontactsContactsListsItem $type;
+    protected Item $type;
 }

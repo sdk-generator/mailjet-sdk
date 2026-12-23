@@ -5,10 +5,10 @@ namespace MailjetSDK\Api;
 
 use \UnexpectedValueException;
 use \MailjetSDK\MailjetSDK;
-use \MailjetSDK\DTO\{
-    GetV3NewsletterIdScheduleResponse200, NewNewsletterSchedule, PostV3NewsletterIdScheduleResponse201,
-    PutV3NewsletterIdScheduleResponse200, UpdateNewsletterSchedule
-};
+use \MailjetSDK\DTOs\{NewNewsletterSchedule, UpdateNewsletterSchedule};
+use \MailjetSDK\DTOs\V3\REST\Newsletter\ByNewsletterID\Schedule\Get\Response200;
+use \MailjetSDK\DTOs\V3\REST\Newsletter\ByNewsletterID\Schedule\Post\Response201;
+use \MailjetSDK\DTOs\V3\REST\Newsletter\ByNewsletterID\Schedule\Put\Response200 as Response2002;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
@@ -36,8 +36,8 @@ final class V3RESTNewsletterScheduleApi extends MailjetSDK
     public static function getByNewsletterID(
         int $newsletter_ID,
         ?Connector $connector = null,
-    ): GetV3NewsletterIdScheduleResponse200 {
-        /** @var GetV3NewsletterIdScheduleResponse200 $result */
+    ): Response200 {
+        /** @var Response200 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v3/REST/newsletter/{newsletter_ID}/schedule',
@@ -47,7 +47,7 @@ final class V3RESTNewsletterScheduleApi extends MailjetSDK
                     'basicAuth' => [],
                 ],
             ],
-            responses: [200 => GetV3NewsletterIdScheduleResponse200::class, 400 => null, 401 => null, 403 => null, 404 => null, 429 => null, 500 => null],
+            responses: [200 => Response200::class, 400 => null, 401 => null, 403 => null, 404 => null, 429 => null, 500 => null],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
@@ -57,8 +57,8 @@ final class V3RESTNewsletterScheduleApi extends MailjetSDK
         int $newsletter_ID,
         NewNewsletterSchedule $body,
         ?Connector $connector = null,
-    ): PostV3NewsletterIdScheduleResponse201 {
-        /** @var PostV3NewsletterIdScheduleResponse201 $result */
+    ): Response201 {
+        /** @var Response201 $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v3/REST/newsletter/{newsletter_ID}/schedule',
@@ -70,7 +70,7 @@ final class V3RESTNewsletterScheduleApi extends MailjetSDK
                     'basicAuth' => [],
                 ],
             ],
-            responses: [201 => PostV3NewsletterIdScheduleResponse201::class, 400 => null, 401 => null, 403 => null, 404 => null, 429 => null, 500 => null],
+            responses: [201 => Response201::class, 400 => null, 401 => null, 403 => null, 404 => null, 429 => null, 500 => null],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
@@ -80,8 +80,8 @@ final class V3RESTNewsletterScheduleApi extends MailjetSDK
         int $newsletter_ID,
         UpdateNewsletterSchedule $body,
         ?Connector $connector = null,
-    ): PutV3NewsletterIdScheduleResponse200 {
-        /** @var PutV3NewsletterIdScheduleResponse200 $result */
+    ): Response2002 {
+        /** @var Response2002 $result */
         $result = self::call(
             method: Methods::PUT,
             uri: '/v3/REST/newsletter/{newsletter_ID}/schedule',
@@ -93,7 +93,7 @@ final class V3RESTNewsletterScheduleApi extends MailjetSDK
                     'basicAuth' => [],
                 ],
             ],
-            responses: [200 => PutV3NewsletterIdScheduleResponse200::class, 400 => null, 401 => null, 403 => null, 404 => null, 429 => null, 500 => null],
+            responses: [200 => Response2002::class, 400 => null, 401 => null, 403 => null, 404 => null, 429 => null, 500 => null],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

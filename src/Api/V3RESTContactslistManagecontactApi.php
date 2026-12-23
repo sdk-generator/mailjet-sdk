@@ -5,7 +5,8 @@ namespace MailjetSDK\Api;
 
 use \UnexpectedValueException;
 use \MailjetSDK\MailjetSDK;
-use \MailjetSDK\DTO\{NewContactslistManageContact, PostV3ContactslistIdManagecontactResponse201};
+use \MailjetSDK\DTOs\NewContactslistManageContact;
+use \MailjetSDK\DTOs\V3\REST\Contactslist\ByListID\Managecontact\Post\Response201;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
@@ -16,8 +17,8 @@ final class V3RESTContactslistManagecontactApi extends MailjetSDK
         int $list_ID,
         NewContactslistManageContact $body,
         ?Connector $connector = null,
-    ): PostV3ContactslistIdManagecontactResponse201 {
-        /** @var PostV3ContactslistIdManagecontactResponse201 $result */
+    ): Response201 {
+        /** @var Response201 $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v3/REST/contactslist/{list_ID}/managecontact',
@@ -29,7 +30,7 @@ final class V3RESTContactslistManagecontactApi extends MailjetSDK
                     'basicAuth' => [],
                 ],
             ],
-            responses: [201 => PostV3ContactslistIdManagecontactResponse201::class, 400 => null, 401 => null, 403 => null, 404 => null, 429 => null, 500 => null],
+            responses: [201 => Response201::class, 400 => null, 401 => null, 403 => null, 404 => null, 429 => null, 500 => null],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

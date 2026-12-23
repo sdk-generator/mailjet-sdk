@@ -5,9 +5,10 @@ namespace MailjetSDK\Api;
 
 use \UnexpectedValueException;
 use \MailjetSDK\MailjetSDK;
-use \MailjetSDK\DTO\{
-    GetV3ContactdataIdResponse200, GetV3ContactdataResponse200, PutV3ContactdataIdResponse200, UpdateContactdata
-};
+use \MailjetSDK\DTOs\UpdateContactdata;
+use \MailjetSDK\DTOs\V3\REST\Contactdata\ByContactID\Get\Response200 as Response2002;
+use \MailjetSDK\DTOs\V3\REST\Contactdata\ByContactID\Put\Response200 as Response2003;
+use \MailjetSDK\DTOs\V3\REST\Contactdata\Get\Response200;
 use \MailjetSDK\Query\GetV3ContactdataQuery;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
@@ -18,8 +19,8 @@ final class V3RESTContactdataApi extends MailjetSDK
     public static function get(
         ?GetV3ContactdataQuery $query = null,
         ?Connector $connector = null,
-    ): GetV3ContactdataResponse200 {
-        /** @var GetV3ContactdataResponse200 $result */
+    ): Response200 {
+        /** @var Response200 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v3/REST/contactdata',
@@ -29,7 +30,7 @@ final class V3RESTContactdataApi extends MailjetSDK
                     'basicAuth' => [],
                 ],
             ],
-            responses: [200 => GetV3ContactdataResponse200::class, 400 => null, 401 => null, 403 => null, 404 => null, 429 => null, 500 => null],
+            responses: [200 => Response200::class, 400 => null, 401 => null, 403 => null, 404 => null, 429 => null, 500 => null],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
@@ -56,8 +57,8 @@ final class V3RESTContactdataApi extends MailjetSDK
     public static function getByContactID(
         int $contact_ID,
         ?Connector $connector = null,
-    ): GetV3ContactdataIdResponse200 {
-        /** @var GetV3ContactdataIdResponse200 $result */
+    ): Response2002 {
+        /** @var Response2002 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v3/REST/contactdata/{contact_ID}',
@@ -67,7 +68,7 @@ final class V3RESTContactdataApi extends MailjetSDK
                     'basicAuth' => [],
                 ],
             ],
-            responses: [200 => GetV3ContactdataIdResponse200::class, 400 => null, 401 => null, 403 => null, 404 => null, 429 => null, 500 => null],
+            responses: [200 => Response2002::class, 400 => null, 401 => null, 403 => null, 404 => null, 429 => null, 500 => null],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
@@ -77,8 +78,8 @@ final class V3RESTContactdataApi extends MailjetSDK
         int $contact_ID,
         UpdateContactdata $body,
         ?Connector $connector = null,
-    ): PutV3ContactdataIdResponse200 {
-        /** @var PutV3ContactdataIdResponse200 $result */
+    ): Response2003 {
+        /** @var Response2003 $result */
         $result = self::call(
             method: Methods::PUT,
             uri: '/v3/REST/contactdata/{contact_ID}',
@@ -90,7 +91,7 @@ final class V3RESTContactdataApi extends MailjetSDK
                     'basicAuth' => [],
                 ],
             ],
-            responses: [200 => PutV3ContactdataIdResponse200::class, 400 => null, 401 => null, 403 => null, 404 => null, 429 => null, 500 => null],
+            responses: [200 => Response2003::class, 400 => null, 401 => null, 403 => null, 404 => null, 429 => null, 500 => null],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

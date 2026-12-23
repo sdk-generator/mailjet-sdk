@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace MailjetSDK\Collections;
 
-use \MailjetSDK\DTO\OutputMetasender;
+use \MailjetSDK\DTOs\OutputMetasender;
 use \TypedArray\TypedCollection;
 
 final class GetV3MetasenderResponse200Data extends TypedCollection

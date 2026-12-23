@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace MailjetSDK\Collections;
 
-use \MailjetSDK\DTO\OutputContactslistsignup;
+use \MailjetSDK\DTOs\OutputContactslistsignup;
 use \TypedArray\TypedCollection;
 
 final class GetV3ContactslistsignupResponse200Data extends TypedCollection

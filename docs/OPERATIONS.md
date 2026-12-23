@@ -1,8 +1,16 @@
 # Mailjet SDK for PHP: operations
 
+## DTO imports
+
+In the Runtime 4 preview, named DTOs follow the schema hierarchy. Inline DTOs follow the route and HTTP verb. See [`Item`](../src/DTOs/NewSendAPIv31Send/Messages/Item.php) in this SDK.
+
+```php
+use \MailjetSDK\DTOs\NewSendAPIv31Send\Messages\Item;
+```
+
 ## Enum example
 
-For [`NewSendAPIv31SendMessagesItem`](../src/DTO/NewSendAPIv31SendMessagesItem.php), check that `TrackOpens` is set before comparing it with [`TrackOpens`](../src/Enums/TrackOpens.php). The following Runtime 4 example uses the wire value `account_default`.
+For [`Item`](../src/DTOs/NewSendAPIv31Send/Messages/Item.php), check that `TrackOpens` is set before comparing it with [`TrackOpens`](../src/Enums/TrackOpens.php). The following Runtime 4 example uses the wire value `account_default`.
 
 ```php
 use \MailjetSDK\Enums\TrackOpens;

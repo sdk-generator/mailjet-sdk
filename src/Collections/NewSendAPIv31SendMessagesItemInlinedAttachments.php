@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace MailjetSDK\Collections;
 
-use \MailjetSDK\DTO\NewSendAPIv31SendMessagesItemInlinedAttachmentsItem;
+use \MailjetSDK\DTOs\NewSendAPIv31Send\Messages\Item\InlinedAttachments\Item;
 use \TypedArray\TypedCollection;
 
 final class NewSendAPIv31SendMessagesItemInlinedAttachments extends TypedCollection
 {
-    protected NewSendAPIv31SendMessagesItemInlinedAttachmentsItem $type;
+    protected Item $type;
 }

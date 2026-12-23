@@ -5,10 +5,11 @@ namespace MailjetSDK\Api;
 
 use \UnexpectedValueException;
 use \MailjetSDK\MailjetSDK;
-use \MailjetSDK\DTO\{
-    GetV3MetasenderIdResponse200, GetV3MetasenderResponse200, NewMetasender, PostV3MetasenderResponse201,
-    PutV3MetasenderIdResponse200, UpdateMetasender
-};
+use \MailjetSDK\DTOs\{NewMetasender, UpdateMetasender};
+use \MailjetSDK\DTOs\V3\REST\Metasender\ByMetasenderID\Get\Response200 as Response2002;
+use \MailjetSDK\DTOs\V3\REST\Metasender\ByMetasenderID\Put\Response200 as Response2003;
+use \MailjetSDK\DTOs\V3\REST\Metasender\Get\Response200;
+use \MailjetSDK\DTOs\V3\REST\Metasender\Post\Response201;
 use \MailjetSDK\Query\GetV3MetasenderQuery;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
@@ -19,8 +20,8 @@ final class V3RESTMetasenderApi extends MailjetSDK
     public static function get(
         ?GetV3MetasenderQuery $query = null,
         ?Connector $connector = null,
-    ): GetV3MetasenderResponse200 {
-        /** @var GetV3MetasenderResponse200 $result */
+    ): Response200 {
+        /** @var Response200 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v3/REST/metasender',
@@ -30,7 +31,7 @@ final class V3RESTMetasenderApi extends MailjetSDK
                     'basicAuth' => [],
                 ],
             ],
-            responses: [200 => GetV3MetasenderResponse200::class, 400 => null, 401 => null, 403 => null, 404 => null, 429 => null, 500 => null],
+            responses: [200 => Response200::class, 400 => null, 401 => null, 403 => null, 404 => null, 429 => null, 500 => null],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
@@ -39,8 +40,8 @@ final class V3RESTMetasenderApi extends MailjetSDK
     public static function post(
         NewMetasender $body,
         ?Connector $connector = null,
-    ): PostV3MetasenderResponse201 {
-        /** @var PostV3MetasenderResponse201 $result */
+    ): Response201 {
+        /** @var Response201 $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v3/REST/metasender',
@@ -51,7 +52,7 @@ final class V3RESTMetasenderApi extends MailjetSDK
                     'basicAuth' => [],
                 ],
             ],
-            responses: [201 => PostV3MetasenderResponse201::class, 400 => null, 401 => null, 403 => null, 404 => null, 429 => null, 500 => null],
+            responses: [201 => Response201::class, 400 => null, 401 => null, 403 => null, 404 => null, 429 => null, 500 => null],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
@@ -60,8 +61,8 @@ final class V3RESTMetasenderApi extends MailjetSDK
     public static function getByMetasenderID(
         int $metasender_ID,
         ?Connector $connector = null,
-    ): GetV3MetasenderIdResponse200 {
-        /** @var GetV3MetasenderIdResponse200 $result */
+    ): Response2002 {
+        /** @var Response2002 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v3/REST/metasender/{metasender_ID}',
@@ -71,7 +72,7 @@ final class V3RESTMetasenderApi extends MailjetSDK
                     'basicAuth' => [],
                 ],
             ],
-            responses: [200 => GetV3MetasenderIdResponse200::class, 400 => null, 401 => null, 403 => null, 404 => null, 429 => null, 500 => null],
+            responses: [200 => Response2002::class, 400 => null, 401 => null, 403 => null, 404 => null, 429 => null, 500 => null],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
@@ -81,8 +82,8 @@ final class V3RESTMetasenderApi extends MailjetSDK
         int $metasender_ID,
         UpdateMetasender $body,
         ?Connector $connector = null,
-    ): PutV3MetasenderIdResponse200 {
-        /** @var PutV3MetasenderIdResponse200 $result */
+    ): Response2003 {
+        /** @var Response2003 $result */
         $result = self::call(
             method: Methods::PUT,
             uri: '/v3/REST/metasender/{metasender_ID}',
@@ -94,7 +95,7 @@ final class V3RESTMetasenderApi extends MailjetSDK
                     'basicAuth' => [],
                 ],
             ],
-            responses: [200 => PutV3MetasenderIdResponse200::class, 400 => null, 401 => null, 403 => null, 404 => null, 429 => null, 500 => null],
+            responses: [200 => Response2003::class, 400 => null, 401 => null, 403 => null, 404 => null, 429 => null, 500 => null],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

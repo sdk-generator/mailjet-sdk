@@ -5,10 +5,10 @@ namespace MailjetSDK\Api;
 
 use \UnexpectedValueException;
 use \MailjetSDK\MailjetSDK;
-use \MailjetSDK\DTO\{
-    GetV3TemplateIdDetailcontentResponse200, NewTemplateDetailcontent, PostV3TemplateIdDetailcontentResponse201,
-    PutV3TemplateIdDetailcontentResponse201
-};
+use \MailjetSDK\DTOs\NewTemplateDetailcontent;
+use \MailjetSDK\DTOs\V3\REST\Template\ByTemplateID\Detailcontent\Get\Response200;
+use \MailjetSDK\DTOs\V3\REST\Template\ByTemplateID\Detailcontent\Post\Response201;
+use \MailjetSDK\DTOs\V3\REST\Template\ByTemplateID\Detailcontent\Put\Response201 as Response2012;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
@@ -18,8 +18,8 @@ final class V3RESTTemplateDetailcontentApi extends MailjetSDK
     public static function getByTemplateID(
         int $template_ID,
         ?Connector $connector = null,
-    ): GetV3TemplateIdDetailcontentResponse200 {
-        /** @var GetV3TemplateIdDetailcontentResponse200 $result */
+    ): Response200 {
+        /** @var Response200 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v3/REST/template/{template_ID}/detailcontent',
@@ -29,7 +29,7 @@ final class V3RESTTemplateDetailcontentApi extends MailjetSDK
                     'basicAuth' => [],
                 ],
             ],
-            responses: [200 => GetV3TemplateIdDetailcontentResponse200::class, 400 => null, 401 => null, 403 => null, 404 => null, 429 => null, 500 => null],
+            responses: [200 => Response200::class, 400 => null, 401 => null, 403 => null, 404 => null, 429 => null, 500 => null],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
@@ -39,8 +39,8 @@ final class V3RESTTemplateDetailcontentApi extends MailjetSDK
         int $template_ID,
         NewTemplateDetailcontent $body,
         ?Connector $connector = null,
-    ): PostV3TemplateIdDetailcontentResponse201 {
-        /** @var PostV3TemplateIdDetailcontentResponse201 $result */
+    ): Response201 {
+        /** @var Response201 $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v3/REST/template/{template_ID}/detailcontent',
@@ -52,7 +52,7 @@ final class V3RESTTemplateDetailcontentApi extends MailjetSDK
                     'basicAuth' => [],
                 ],
             ],
-            responses: [201 => PostV3TemplateIdDetailcontentResponse201::class, 400 => null, 401 => null, 403 => null, 404 => null, 429 => null, 500 => null],
+            responses: [201 => Response201::class, 400 => null, 401 => null, 403 => null, 404 => null, 429 => null, 500 => null],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
@@ -62,8 +62,8 @@ final class V3RESTTemplateDetailcontentApi extends MailjetSDK
         int $template_ID,
         NewTemplateDetailcontent $body,
         ?Connector $connector = null,
-    ): PutV3TemplateIdDetailcontentResponse201 {
-        /** @var PutV3TemplateIdDetailcontentResponse201 $result */
+    ): Response2012 {
+        /** @var Response2012 $result */
         $result = self::call(
             method: Methods::PUT,
             uri: '/v3/REST/template/{template_ID}/detailcontent',
@@ -75,7 +75,7 @@ final class V3RESTTemplateDetailcontentApi extends MailjetSDK
                     'basicAuth' => [],
                 ],
             ],
-            responses: [201 => PutV3TemplateIdDetailcontentResponse201::class, 400 => null, 401 => null, 403 => null, 404 => null, 429 => null, 500 => null],
+            responses: [201 => Response2012::class, 400 => null, 401 => null, 403 => null, 404 => null, 429 => null, 500 => null],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

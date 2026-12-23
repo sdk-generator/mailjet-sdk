@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace MailjetSDK\Collections;
 
-use \MailjetSDK\DTO\NewSendAPIv31SendMessagesItemBccItem;
+use \MailjetSDK\DTOs\NewSendAPIv31Send\Messages\Item\Bcc\Item;
 use \TypedArray\TypedCollection;
 
 final class NewSendAPIv31SendMessagesItemBcc extends TypedCollection
 {
-    protected NewSendAPIv31SendMessagesItemBccItem $type;
+    protected Item $type;
 }

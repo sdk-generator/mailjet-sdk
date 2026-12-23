@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace MailjetSDK\Collections;
 
-use \MailjetSDK\DTO\OutputSendAPIv31SendCcItem;
+use \MailjetSDK\DTOs\OutputSendAPIv31Send\Cc\Item;
 use \TypedArray\TypedCollection;
 
 final class OutputSendAPIv31SendCc extends TypedCollection
 {
-    protected OutputSendAPIv31SendCcItem $type;
+    protected Item $type;
 }

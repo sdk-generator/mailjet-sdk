@@ -5,10 +5,11 @@ namespace MailjetSDK\Api;
 
 use \UnexpectedValueException;
 use \MailjetSDK\MailjetSDK;
-use \MailjetSDK\DTO\{
-    GetV3EventcallbackurlIdResponse200, GetV3EventcallbackurlResponse200, NewEventcallbackurl,
-    PostV3EventcallbackurlResponse201, PutV3EventcallbackurlIdResponse200, UpdateEventcallbackurl
-};
+use \MailjetSDK\DTOs\{NewEventcallbackurl, UpdateEventcallbackurl};
+use \MailjetSDK\DTOs\V3\REST\Eventcallbackurl\ByUrlID\Get\Response200 as Response2002;
+use \MailjetSDK\DTOs\V3\REST\Eventcallbackurl\ByUrlID\Put\Response200 as Response2003;
+use \MailjetSDK\DTOs\V3\REST\Eventcallbackurl\Get\Response200;
+use \MailjetSDK\DTOs\V3\REST\Eventcallbackurl\Post\Response201;
 use \MailjetSDK\Query\GetV3EventcallbackurlQuery;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
@@ -19,8 +20,8 @@ final class V3RESTEventcallbackurlApi extends MailjetSDK
     public static function get(
         ?GetV3EventcallbackurlQuery $query = null,
         ?Connector $connector = null,
-    ): GetV3EventcallbackurlResponse200 {
-        /** @var GetV3EventcallbackurlResponse200 $result */
+    ): Response200 {
+        /** @var Response200 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v3/REST/eventcallbackurl',
@@ -30,7 +31,7 @@ final class V3RESTEventcallbackurlApi extends MailjetSDK
                     'basicAuth' => [],
                 ],
             ],
-            responses: [200 => GetV3EventcallbackurlResponse200::class, 400 => null, 401 => null, 403 => null, 404 => null, 429 => null, 500 => null],
+            responses: [200 => Response200::class, 400 => null, 401 => null, 403 => null, 404 => null, 429 => null, 500 => null],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
@@ -39,8 +40,8 @@ final class V3RESTEventcallbackurlApi extends MailjetSDK
     public static function post(
         NewEventcallbackurl $body,
         ?Connector $connector = null,
-    ): PostV3EventcallbackurlResponse201 {
-        /** @var PostV3EventcallbackurlResponse201 $result */
+    ): Response201 {
+        /** @var Response201 $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v3/REST/eventcallbackurl',
@@ -51,7 +52,7 @@ final class V3RESTEventcallbackurlApi extends MailjetSDK
                     'basicAuth' => [],
                 ],
             ],
-            responses: [201 => PostV3EventcallbackurlResponse201::class, 400 => null, 401 => null, 403 => null, 404 => null, 429 => null, 500 => null],
+            responses: [201 => Response201::class, 400 => null, 401 => null, 403 => null, 404 => null, 429 => null, 500 => null],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
@@ -78,8 +79,8 @@ final class V3RESTEventcallbackurlApi extends MailjetSDK
     public static function getByUrlID(
         int $url_ID,
         ?Connector $connector = null,
-    ): GetV3EventcallbackurlIdResponse200 {
-        /** @var GetV3EventcallbackurlIdResponse200 $result */
+    ): Response2002 {
+        /** @var Response2002 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v3/REST/eventcallbackurl/{url_ID}',
@@ -89,7 +90,7 @@ final class V3RESTEventcallbackurlApi extends MailjetSDK
                     'basicAuth' => [],
                 ],
             ],
-            responses: [200 => GetV3EventcallbackurlIdResponse200::class, 400 => null, 401 => null, 403 => null, 404 => null, 429 => null, 500 => null],
+            responses: [200 => Response2002::class, 400 => null, 401 => null, 403 => null, 404 => null, 429 => null, 500 => null],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
@@ -99,8 +100,8 @@ final class V3RESTEventcallbackurlApi extends MailjetSDK
         int $url_ID,
         UpdateEventcallbackurl $body,
         ?Connector $connector = null,
-    ): PutV3EventcallbackurlIdResponse200 {
-        /** @var PutV3EventcallbackurlIdResponse200 $result */
+    ): Response2003 {
+        /** @var Response2003 $result */
         $result = self::call(
             method: Methods::PUT,
             uri: '/v3/REST/eventcallbackurl/{url_ID}',
@@ -112,7 +113,7 @@ final class V3RESTEventcallbackurlApi extends MailjetSDK
                     'basicAuth' => [],
                 ],
             ],
-            responses: [200 => PutV3EventcallbackurlIdResponse200::class, 400 => null, 401 => null, 403 => null, 404 => null, 429 => null, 500 => null],
+            responses: [200 => Response2003::class, 400 => null, 401 => null, 403 => null, 404 => null, 429 => null, 500 => null],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

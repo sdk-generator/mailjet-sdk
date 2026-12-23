@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace MailjetSDK\Collections;
 
-use \MailjetSDK\DTO\OutputContactstatistics;
+use \MailjetSDK\DTOs\OutputContactstatistics;
 use \TypedArray\TypedCollection;
 
 final class GetV3ContactstatisticsIdResponse200Data extends TypedCollection

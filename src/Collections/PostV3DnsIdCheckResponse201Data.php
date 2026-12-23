@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace MailjetSDK\Collections;
 
-use \MailjetSDK\DTO\OutputDnsCheck;
+use \MailjetSDK\DTOs\OutputDnsCheck;
 use \TypedArray\TypedCollection;
 
 final class PostV3DnsIdCheckResponse201Data extends TypedCollection

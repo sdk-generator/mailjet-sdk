@@ -5,10 +5,10 @@ namespace MailjetSDK\Api;
 
 use \UnexpectedValueException;
 use \MailjetSDK\MailjetSDK;
-use \MailjetSDK\DTO\{
-    GetV3CampaigndraftIdScheduleResponse200, NewCampaigndraftSchedule, PostV3CampaigndraftIdScheduleResponse201,
-    PutV3CampaigndraftIdScheduleResponse200, UpdateCampaigndraftSchedule
-};
+use \MailjetSDK\DTOs\{NewCampaigndraftSchedule, UpdateCampaigndraftSchedule};
+use \MailjetSDK\DTOs\V3\REST\Campaigndraft\ByDraftID\Schedule\Get\Response200;
+use \MailjetSDK\DTOs\V3\REST\Campaigndraft\ByDraftID\Schedule\Post\Response201;
+use \MailjetSDK\DTOs\V3\REST\Campaigndraft\ByDraftID\Schedule\Put\Response200 as Response2002;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
@@ -36,8 +36,8 @@ final class V3RESTCampaigndraftScheduleApi extends MailjetSDK
     public static function getByDraftID(
         int $draft_ID,
         ?Connector $connector = null,
-    ): GetV3CampaigndraftIdScheduleResponse200 {
-        /** @var GetV3CampaigndraftIdScheduleResponse200 $result */
+    ): Response200 {
+        /** @var Response200 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v3/REST/campaigndraft/{draft_ID}/schedule',
@@ -47,7 +47,7 @@ final class V3RESTCampaigndraftScheduleApi extends MailjetSDK
                     'basicAuth' => [],
                 ],
             ],
-            responses: [200 => GetV3CampaigndraftIdScheduleResponse200::class, 400 => null, 401 => null, 403 => null, 404 => null, 429 => null, 500 => null],
+            responses: [200 => Response200::class, 400 => null, 401 => null, 403 => null, 404 => null, 429 => null, 500 => null],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
@@ -57,8 +57,8 @@ final class V3RESTCampaigndraftScheduleApi extends MailjetSDK
         int $draft_ID,
         NewCampaigndraftSchedule $body,
         ?Connector $connector = null,
-    ): PostV3CampaigndraftIdScheduleResponse201 {
-        /** @var PostV3CampaigndraftIdScheduleResponse201 $result */
+    ): Response201 {
+        /** @var Response201 $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v3/REST/campaigndraft/{draft_ID}/schedule',
@@ -70,7 +70,7 @@ final class V3RESTCampaigndraftScheduleApi extends MailjetSDK
                     'basicAuth' => [],
                 ],
             ],
-            responses: [201 => PostV3CampaigndraftIdScheduleResponse201::class, 400 => null, 401 => null, 403 => null, 404 => null, 429 => null, 500 => null],
+            responses: [201 => Response201::class, 400 => null, 401 => null, 403 => null, 404 => null, 429 => null, 500 => null],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
@@ -80,8 +80,8 @@ final class V3RESTCampaigndraftScheduleApi extends MailjetSDK
         int $draft_ID,
         UpdateCampaigndraftSchedule $body,
         ?Connector $connector = null,
-    ): PutV3CampaigndraftIdScheduleResponse200 {
-        /** @var PutV3CampaigndraftIdScheduleResponse200 $result */
+    ): Response2002 {
+        /** @var Response2002 $result */
         $result = self::call(
             method: Methods::PUT,
             uri: '/v3/REST/campaigndraft/{draft_ID}/schedule',
@@ -93,7 +93,7 @@ final class V3RESTCampaigndraftScheduleApi extends MailjetSDK
                     'basicAuth' => [],
                 ],
             ],
-            responses: [200 => PutV3CampaigndraftIdScheduleResponse200::class, 400 => null, 401 => null, 403 => null, 404 => null, 429 => null, 500 => null],
+            responses: [200 => Response2002::class, 400 => null, 401 => null, 403 => null, 404 => null, 429 => null, 500 => null],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

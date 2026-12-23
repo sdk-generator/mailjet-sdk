@@ -5,9 +5,10 @@ namespace MailjetSDK\Api;
 
 use \UnexpectedValueException;
 use \MailjetSDK\MailjetSDK;
-use \MailjetSDK\DTO\{
-    GetV3CsvimportIdResponse200, NewCsvimport, PostV3CsvimportResponse201, PutV3CsvimportIdResponse200, UpdateCsvimport
-};
+use \MailjetSDK\DTOs\{NewCsvimport, UpdateCsvimport};
+use \MailjetSDK\DTOs\V3\REST\Csvimport\ByImportjobID\Get\Response200;
+use \MailjetSDK\DTOs\V3\REST\Csvimport\ByImportjobID\Put\Response200 as Response2002;
+use \MailjetSDK\DTOs\V3\REST\Csvimport\Post\Response201;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
@@ -17,8 +18,8 @@ final class V3RESTCsvimportApi extends MailjetSDK
     public static function post(
         NewCsvimport $body,
         ?Connector $connector = null,
-    ): PostV3CsvimportResponse201 {
-        /** @var PostV3CsvimportResponse201 $result */
+    ): Response201 {
+        /** @var Response201 $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v3/REST/csvimport',
@@ -29,7 +30,7 @@ final class V3RESTCsvimportApi extends MailjetSDK
                     'basicAuth' => [],
                 ],
             ],
-            responses: [201 => PostV3CsvimportResponse201::class, 400 => null, 401 => null, 403 => null, 404 => null, 429 => null, 500 => null],
+            responses: [201 => Response201::class, 400 => null, 401 => null, 403 => null, 404 => null, 429 => null, 500 => null],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
@@ -38,8 +39,8 @@ final class V3RESTCsvimportApi extends MailjetSDK
     public static function getByImportjobID(
         int $importjob_ID,
         ?Connector $connector = null,
-    ): GetV3CsvimportIdResponse200 {
-        /** @var GetV3CsvimportIdResponse200 $result */
+    ): Response200 {
+        /** @var Response200 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v3/REST/csvimport/{importjob_ID}',
@@ -49,7 +50,7 @@ final class V3RESTCsvimportApi extends MailjetSDK
                     'basicAuth' => [],
                 ],
             ],
-            responses: [200 => GetV3CsvimportIdResponse200::class, 400 => null, 401 => null, 403 => null, 404 => null, 429 => null, 500 => null],
+            responses: [200 => Response200::class, 400 => null, 401 => null, 403 => null, 404 => null, 429 => null, 500 => null],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
@@ -59,8 +60,8 @@ final class V3RESTCsvimportApi extends MailjetSDK
         int $importjob_ID,
         UpdateCsvimport $body,
         ?Connector $connector = null,
-    ): PutV3CsvimportIdResponse200 {
-        /** @var PutV3CsvimportIdResponse200 $result */
+    ): Response2002 {
+        /** @var Response2002 $result */
         $result = self::call(
             method: Methods::PUT,
             uri: '/v3/REST/csvimport/{importjob_ID}',
@@ -72,7 +73,7 @@ final class V3RESTCsvimportApi extends MailjetSDK
                     'basicAuth' => [],
                 ],
             ],
-            responses: [200 => PutV3CsvimportIdResponse200::class, 400 => null, 401 => null, 403 => null, 404 => null, 429 => null, 500 => null],
+            responses: [200 => Response2002::class, 400 => null, 401 => null, 403 => null, 404 => null, 429 => null, 500 => null],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

@@ -5,9 +5,9 @@ namespace MailjetSDK\Api;
 
 use \UnexpectedValueException;
 use \MailjetSDK\MailjetSDK;
-use \MailjetSDK\DTO\{
-    GetV3ContactslistIdVerifyIdResponse200, NewContactslistVerify, PostV3ContactslistIdVerifyResponse201
-};
+use \MailjetSDK\DTOs\NewContactslistVerify;
+use \MailjetSDK\DTOs\V3\REST\Contactslist\ByListID\Verify\ByJobID\Get\Response200;
+use \MailjetSDK\DTOs\V3\REST\Contactslist\ByListID\Verify\Post\Response201;
 use \MailjetSDK\Path\JobIDListIDPathd6b81bf3;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
@@ -19,8 +19,8 @@ final class V3RESTContactslistVerifyApi extends MailjetSDK
         int $list_ID,
         NewContactslistVerify $body,
         ?Connector $connector = null,
-    ): PostV3ContactslistIdVerifyResponse201 {
-        /** @var PostV3ContactslistIdVerifyResponse201 $result */
+    ): Response201 {
+        /** @var Response201 $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v3/REST/contactslist/{list_ID}/verify',
@@ -32,7 +32,7 @@ final class V3RESTContactslistVerifyApi extends MailjetSDK
                     'basicAuth' => [],
                 ],
             ],
-            responses: [201 => PostV3ContactslistIdVerifyResponse201::class, 400 => null, 401 => null, 403 => null, 404 => null, 429 => null, 500 => null],
+            responses: [201 => Response201::class, 400 => null, 401 => null, 403 => null, 404 => null, 429 => null, 500 => null],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
@@ -41,8 +41,8 @@ final class V3RESTContactslistVerifyApi extends MailjetSDK
     public static function getByListIDAndJobID(
         JobIDListIDPathd6b81bf3 $path,
         ?Connector $connector = null,
-    ): GetV3ContactslistIdVerifyIdResponse200 {
-        /** @var GetV3ContactslistIdVerifyIdResponse200 $result */
+    ): Response200 {
+        /** @var Response200 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v3/REST/contactslist/{list_ID}/verify/{job_ID}',
@@ -52,7 +52,7 @@ final class V3RESTContactslistVerifyApi extends MailjetSDK
                     'basicAuth' => [],
                 ],
             ],
-            responses: [200 => GetV3ContactslistIdVerifyIdResponse200::class, 400 => null, 401 => null, 403 => null, 404 => null, 429 => null, 500 => null],
+            responses: [200 => Response200::class, 400 => null, 401 => null, 403 => null, 404 => null, 429 => null, 500 => null],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

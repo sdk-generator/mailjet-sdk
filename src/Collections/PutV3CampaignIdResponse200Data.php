@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace MailjetSDK\Collections;
 
-use \MailjetSDK\DTO\OutputCampaign;
+use \MailjetSDK\DTOs\OutputCampaign;
 use \TypedArray\TypedCollection;
 
 final class PutV3CampaignIdResponse200Data extends TypedCollection

@@ -1,0 +1,15 @@
+<?php
+declare(strict_types=1);
+
+namespace MailjetSDK\DTOs;
+
+use \SDKRuntime\Attributes\Required;
+use \SDKRuntime\Models\DTO;
+
+final class PutV3CampaignIdPathParams extends DTO
+{
+    public string $CustomCampaign;
+
+    #[Required]
+    public int $campaign_ID;
+}

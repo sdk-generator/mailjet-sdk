@@ -5,10 +5,11 @@ namespace MailjetSDK\Api;
 
 use \UnexpectedValueException;
 use \MailjetSDK\MailjetSDK;
-use \MailjetSDK\DTO\{
-    GetV3ParserouteIdResponse200, GetV3ParserouteResponse200, NewParseroute, PostV3ParserouteResponse201,
-    PutV3ParserouteIdResponse200, UpdateParseroute
-};
+use \MailjetSDK\DTOs\{NewParseroute, UpdateParseroute};
+use \MailjetSDK\DTOs\V3\REST\Parseroute\ByParserouteID\Get\Response200 as Response2002;
+use \MailjetSDK\DTOs\V3\REST\Parseroute\ByParserouteID\Put\Response200 as Response2003;
+use \MailjetSDK\DTOs\V3\REST\Parseroute\Get\Response200;
+use \MailjetSDK\DTOs\V3\REST\Parseroute\Post\Response201;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
@@ -17,8 +18,8 @@ final class V3RESTParserouteApi extends MailjetSDK
 {
     public static function get(
         ?Connector $connector = null,
-    ): GetV3ParserouteResponse200 {
-        /** @var GetV3ParserouteResponse200 $result */
+    ): Response200 {
+        /** @var Response200 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v3/REST/parseroute',
@@ -27,7 +28,7 @@ final class V3RESTParserouteApi extends MailjetSDK
                     'basicAuth' => [],
                 ],
             ],
-            responses: [200 => GetV3ParserouteResponse200::class, 400 => null, 401 => null, 403 => null, 404 => null, 429 => null, 500 => null],
+            responses: [200 => Response200::class, 400 => null, 401 => null, 403 => null, 404 => null, 429 => null, 500 => null],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
@@ -36,8 +37,8 @@ final class V3RESTParserouteApi extends MailjetSDK
     public static function post(
         NewParseroute $body,
         ?Connector $connector = null,
-    ): PostV3ParserouteResponse201 {
-        /** @var PostV3ParserouteResponse201 $result */
+    ): Response201 {
+        /** @var Response201 $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v3/REST/parseroute',
@@ -48,7 +49,7 @@ final class V3RESTParserouteApi extends MailjetSDK
                     'basicAuth' => [],
                 ],
             ],
-            responses: [201 => PostV3ParserouteResponse201::class, 400 => null, 401 => null, 403 => null, 404 => null, 429 => null, 500 => null],
+            responses: [201 => Response201::class, 400 => null, 401 => null, 403 => null, 404 => null, 429 => null, 500 => null],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
@@ -75,8 +76,8 @@ final class V3RESTParserouteApi extends MailjetSDK
     public static function getByParserouteID(
         int $parseroute_ID,
         ?Connector $connector = null,
-    ): GetV3ParserouteIdResponse200 {
-        /** @var GetV3ParserouteIdResponse200 $result */
+    ): Response2002 {
+        /** @var Response2002 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v3/REST/parseroute/{parseroute_ID}',
@@ -86,7 +87,7 @@ final class V3RESTParserouteApi extends MailjetSDK
                     'basicAuth' => [],
                 ],
             ],
-            responses: [200 => GetV3ParserouteIdResponse200::class, 400 => null, 401 => null, 403 => null, 404 => null, 429 => null, 500 => null],
+            responses: [200 => Response2002::class, 400 => null, 401 => null, 403 => null, 404 => null, 429 => null, 500 => null],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
@@ -96,8 +97,8 @@ final class V3RESTParserouteApi extends MailjetSDK
         int $parseroute_ID,
         UpdateParseroute $body,
         ?Connector $connector = null,
-    ): PutV3ParserouteIdResponse200 {
-        /** @var PutV3ParserouteIdResponse200 $result */
+    ): Response2003 {
+        /** @var Response2003 $result */
         $result = self::call(
             method: Methods::PUT,
             uri: '/v3/REST/parseroute/{parseroute_ID}',
@@ -109,7 +110,7 @@ final class V3RESTParserouteApi extends MailjetSDK
                     'basicAuth' => [],
                 ],
             ],
-            responses: [200 => PutV3ParserouteIdResponse200::class, 400 => null, 401 => null, 403 => null, 404 => null, 429 => null, 500 => null],
+            responses: [200 => Response2003::class, 400 => null, 401 => null, 403 => null, 404 => null, 429 => null, 500 => null],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

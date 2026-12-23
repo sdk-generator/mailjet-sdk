@@ -5,7 +5,8 @@ namespace MailjetSDK\Api;
 
 use \UnexpectedValueException;
 use \MailjetSDK\MailjetSDK;
-use \MailjetSDK\DTO\{GetV3ContactslistsignupIdResponse200, GetV3ContactslistsignupResponse200};
+use \MailjetSDK\DTOs\V3\REST\Contactslistsignup\BySignuprequestID\Get\Response200 as Response2002;
+use \MailjetSDK\DTOs\V3\REST\Contactslistsignup\Get\Response200;
 use \MailjetSDK\Query\GetV3ContactslistsignupQuery;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
@@ -16,8 +17,8 @@ final class V3RESTContactslistsignupApi extends MailjetSDK
     public static function get(
         ?GetV3ContactslistsignupQuery $query = null,
         ?Connector $connector = null,
-    ): GetV3ContactslistsignupResponse200 {
-        /** @var GetV3ContactslistsignupResponse200 $result */
+    ): Response200 {
+        /** @var Response200 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v3/REST/contactslistsignup',
@@ -27,7 +28,7 @@ final class V3RESTContactslistsignupApi extends MailjetSDK
                     'basicAuth' => [],
                 ],
             ],
-            responses: [200 => GetV3ContactslistsignupResponse200::class, 400 => null, 401 => null, 403 => null, 404 => null, 429 => null, 500 => null],
+            responses: [200 => Response200::class, 400 => null, 401 => null, 403 => null, 404 => null, 429 => null, 500 => null],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
@@ -36,8 +37,8 @@ final class V3RESTContactslistsignupApi extends MailjetSDK
     public static function getBySignuprequestID(
         int $signuprequest_ID,
         ?Connector $connector = null,
-    ): GetV3ContactslistsignupIdResponse200 {
-        /** @var GetV3ContactslistsignupIdResponse200 $result */
+    ): Response2002 {
+        /** @var Response2002 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v3/REST/contactslistsignup/{signuprequest_ID}',
@@ -47,7 +48,7 @@ final class V3RESTContactslistsignupApi extends MailjetSDK
                     'basicAuth' => [],
                 ],
             ],
-            responses: [200 => GetV3ContactslistsignupIdResponse200::class, 400 => null, 401 => null, 403 => null, 404 => null, 429 => null, 500 => null],
+            responses: [200 => Response2002::class, 400 => null, 401 => null, 403 => null, 404 => null, 429 => null, 500 => null],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

@@ -5,7 +5,8 @@ namespace MailjetSDK\Api;
 
 use \UnexpectedValueException;
 use \MailjetSDK\MailjetSDK;
-use \MailjetSDK\DTO\{GetV3MessageinformationIdResponse200, GetV3MessageinformationResponse200};
+use \MailjetSDK\DTOs\V3\REST\Messageinformation\ByMessageID\Get\Response200 as Response2002;
+use \MailjetSDK\DTOs\V3\REST\Messageinformation\Get\Response200;
 use \MailjetSDK\Query\GetV3MessageinformationQuery;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
@@ -16,8 +17,8 @@ final class V3RESTMessageinformationApi extends MailjetSDK
     public static function get(
         ?GetV3MessageinformationQuery $query = null,
         ?Connector $connector = null,
-    ): GetV3MessageinformationResponse200 {
-        /** @var GetV3MessageinformationResponse200 $result */
+    ): Response200 {
+        /** @var Response200 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v3/REST/messageinformation',
@@ -27,7 +28,7 @@ final class V3RESTMessageinformationApi extends MailjetSDK
                     'basicAuth' => [],
                 ],
             ],
-            responses: [200 => GetV3MessageinformationResponse200::class, 400 => null, 401 => null, 403 => null, 404 => null, 429 => null, 500 => null],
+            responses: [200 => Response200::class, 400 => null, 401 => null, 403 => null, 404 => null, 429 => null, 500 => null],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
@@ -36,8 +37,8 @@ final class V3RESTMessageinformationApi extends MailjetSDK
     public static function getByMessageID(
         int $message_ID,
         ?Connector $connector = null,
-    ): GetV3MessageinformationIdResponse200 {
-        /** @var GetV3MessageinformationIdResponse200 $result */
+    ): Response2002 {
+        /** @var Response2002 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v3/REST/messageinformation/{message_ID}',
@@ -47,7 +48,7 @@ final class V3RESTMessageinformationApi extends MailjetSDK
                     'basicAuth' => [],
                 ],
             ],
-            responses: [200 => GetV3MessageinformationIdResponse200::class, 400 => null, 401 => null, 403 => null, 404 => null, 429 => null, 500 => null],
+            responses: [200 => Response2002::class, 400 => null, 401 => null, 403 => null, 404 => null, 429 => null, 500 => null],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace MailjetSDK\Collections;
 
-use \MailjetSDK\DTO\OutputListrecipient;
+use \MailjetSDK\DTOs\OutputListrecipient;
 use \TypedArray\TypedCollection;
 
 final class PostV3ListrecipientResponse201Data extends TypedCollection

@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace MailjetSDK\Collections;
 
-use \MailjetSDK\DTO\OutputSendAPIv3Send;
+use \MailjetSDK\DTOs\OutputSendAPIv3Send;
 use \TypedArray\TypedCollection;
 
 final class PostSendV3Response201Sent extends TypedCollection

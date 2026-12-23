@@ -13,7 +13,9 @@ The Mailjet Email API v3 REST resources (API keys, contacts, contact lists, camp
 
 ## Runtime 4 preview
 
-Use [`TrackOpens`](docs/OPERATIONS.md#enum-example) for `NewSendAPIv31SendMessagesItem::$TrackOpens`. The sections below describe the published Runtime 3 package.
+Import [`Item`](docs/OPERATIONS.md#dto-imports) from `MailjetSDK\DTOs\NewSendAPIv31Send\Messages`.
+
+Use [`TrackOpens`](docs/OPERATIONS.md#enum-example) for `NewSendAPIv31Send\Messages\Item::$TrackOpens`. The sections below describe the published Runtime 3 package.
 
 ## Why this SDK
 

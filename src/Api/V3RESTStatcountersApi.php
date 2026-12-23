@@ -5,7 +5,7 @@ namespace MailjetSDK\Api;
 
 use \UnexpectedValueException;
 use \MailjetSDK\MailjetSDK;
-use \MailjetSDK\DTO\GetV3StatcountersResponse200;
+use \MailjetSDK\DTOs\V3\REST\Statcounters\Get\Response200;
 use \MailjetSDK\Query\GetV3StatcountersQuery;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
@@ -15,8 +15,8 @@ final class V3RESTStatcountersApi extends MailjetSDK
     public static function get(
         GetV3StatcountersQuery $query,
         ?Connector $connector = null,
-    ): GetV3StatcountersResponse200 {
-        /** @var GetV3StatcountersResponse200 $result */
+    ): Response200 {
+        /** @var Response200 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v3/REST/statcounters',
@@ -26,7 +26,7 @@ final class V3RESTStatcountersApi extends MailjetSDK
                     'basicAuth' => [],
                 ],
             ],
-            responses: [200 => GetV3StatcountersResponse200::class, 400 => null, 401 => null, 403 => null, 404 => null, 429 => null, 500 => null],
+            responses: [200 => Response200::class, 400 => null, 401 => null, 403 => null, 404 => null, 429 => null, 500 => null],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

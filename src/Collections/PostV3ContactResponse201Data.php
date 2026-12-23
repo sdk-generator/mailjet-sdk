@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace MailjetSDK\Collections;
 
-use \MailjetSDK\DTO\OutputContact;
+use \MailjetSDK\DTOs\OutputContact;
 use \TypedArray\TypedCollection;
 
 final class PostV3ContactResponse201Data extends TypedCollection

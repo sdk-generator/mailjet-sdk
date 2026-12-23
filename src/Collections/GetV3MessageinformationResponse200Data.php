@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace MailjetSDK\Collections;
 
-use \MailjetSDK\DTO\OutputMessageinformation;
+use \MailjetSDK\DTOs\OutputMessageinformation;
 use \TypedArray\TypedCollection;
 
 final class GetV3MessageinformationResponse200Data extends TypedCollection
