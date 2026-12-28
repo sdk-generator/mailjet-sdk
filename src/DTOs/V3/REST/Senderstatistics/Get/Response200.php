@@ -3,14 +3,14 @@ declare(strict_types=1);
 
 namespace MailjetSDK\DTOs\V3\REST\Senderstatistics\Get;
 
-use \MailjetSDK\Collections\GetV3SenderstatisticsResponse200Data;
+use \MailjetSDK\Collections\OutputSenderstatisticsArray;
 use \SDKRuntime\Models\DTO;
 
 final class Response200 extends DTO
 {
     public int $Count;
 
-    public GetV3SenderstatisticsResponse200Data $Data;
+    public OutputSenderstatisticsArray $Data;
 
     public int $Total;
 }

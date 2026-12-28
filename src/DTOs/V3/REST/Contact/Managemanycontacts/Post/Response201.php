@@ -3,14 +3,14 @@ declare(strict_types=1);
 
 namespace MailjetSDK\DTOs\V3\REST\Contact\Managemanycontacts\Post;
 
-use \MailjetSDK\Collections\PostV3ContactManagemanycontactsResponse201Data;
+use \MailjetSDK\Collections\ActionIDContactManagemanycontactsArray;
 use \SDKRuntime\Models\DTO;
 
 final class Response201 extends DTO
 {
     public int $Count;
 
-    public PostV3ContactManagemanycontactsResponse201Data $Data;
+    public ActionIDContactManagemanycontactsArray $Data;
 
     public int $Total;
 }

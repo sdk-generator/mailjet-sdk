@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace MailjetSDK\DTOs\NewContactManagemanycontacts\ContactsLists;
 
-use \MailjetSDK\Enums\NewContactManagemanycontacts\ContactsLists\ItemAction;
+use \MailjetSDK\Enums\NewContactManagecontactslists\ContactsLists\ItemAction;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 

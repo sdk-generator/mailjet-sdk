@@ -4,10 +4,7 @@ declare(strict_types=1);
 namespace MailjetSDK\DTOs\NewSendAPIv31Send\Messages;
 
 use \stdClass;
-use \MailjetSDK\Collections\{
-    NewSendAPIv31SendMessagesItemAttachments, NewSendAPIv31SendMessagesItemBcc, NewSendAPIv31SendMessagesItemCc,
-    NewSendAPIv31SendMessagesItemInlinedAttachments, NewSendAPIv31SendMessagesItemTo
-};
+use \MailjetSDK\Collections\NewSendAPIv31Send\Messages\Item\{Attachments, Bcc, Cc, InlinedAttachments, To};
 use \MailjetSDK\DTOs\NewSendAPIv31Send\Messages\Item\{From, ReplyTo, Sender, TemplateErrorReporting};
 use \MailjetSDK\Enums\NewSendAPIv31Send\Messages\{ItemTrackClicks, ItemTrackOpens};
 use \SDKRuntime\Attributes\{Length, Required};
@@ -15,11 +12,11 @@ use \SDKRuntime\Models\DTO;
 
 final class Item extends DTO
 {
-    public NewSendAPIv31SendMessagesItemAttachments $Attachments;
+    public Attachments $Attachments;
 
-    public NewSendAPIv31SendMessagesItemBcc $Bcc;
+    public Bcc $Bcc;
 
-    public NewSendAPIv31SendMessagesItemCc $Cc;
+    public Cc $Cc;
 
     public string $CustomCampaign;
 
@@ -37,7 +34,7 @@ final class Item extends DTO
 
     public stdClass $Headers;
 
-    public NewSendAPIv31SendMessagesItemInlinedAttachments $InlinedAttachments;
+    public InlinedAttachments $InlinedAttachments;
 
     public int $Priority;
 
@@ -59,7 +56,7 @@ final class Item extends DTO
     public string $TextPart;
 
     #[Required]
-    public NewSendAPIv31SendMessagesItemTo $To;
+    public To $To;
 
     public ItemTrackClicks $TrackClicks;
 

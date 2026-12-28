@@ -3,14 +3,14 @@ declare(strict_types=1);
 
 namespace MailjetSDK\DTOs\V3\REST\Apikey\Post;
 
-use \MailjetSDK\Collections\PostV3ApikeyResponse201Data;
+use \MailjetSDK\Collections\OutputApikeyArray;
 use \SDKRuntime\Models\DTO;
 
 final class Response201 extends DTO
 {
     public int $Count;
 
-    public PostV3ApikeyResponse201Data $Data;
+    public OutputApikeyArray $Data;
 
     public int $Total;
 }

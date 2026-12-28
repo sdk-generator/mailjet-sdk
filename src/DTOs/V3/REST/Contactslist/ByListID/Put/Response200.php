@@ -3,14 +3,14 @@ declare(strict_types=1);
 
 namespace MailjetSDK\DTOs\V3\REST\Contactslist\ByListID\Put;
 
-use \MailjetSDK\Collections\PutV3ContactslistIdResponse200Data;
+use \MailjetSDK\Collections\OutputContactslistArray;
 use \SDKRuntime\Models\DTO;
 
 final class Response200 extends DTO
 {
     public int $Count;
 
-    public PutV3ContactslistIdResponse200Data $Data;
+    public OutputContactslistArray $Data;
 
     public int $Total;
 }

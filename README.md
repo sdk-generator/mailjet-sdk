@@ -90,7 +90,7 @@ try {
 
 ## Good to know
 
-- The send API (v3.1) is a separate contract and is not part of this document.
+- The checked-in contract includes `POST /v3.1/send`. The Runtime 4 preview exposes it as [`V31SendApi::post()`](src/Api/V31SendApi.php).
 - The public SDK follows the API contract. Pin a compatible version and review the changelog before upgrading.
 - The SDK has been checked against its contract (generation, static analysis, serialization of requests); it has not been run against the live service unless the section above says so. Use test credentials first.
 

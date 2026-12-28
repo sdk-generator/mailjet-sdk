@@ -3,14 +3,14 @@ declare(strict_types=1);
 
 namespace MailjetSDK\DTOs\V3\REST\Newsletter\ByNewsletterID\Test\Post;
 
-use \MailjetSDK\Collections\PostV3NewsletterIdTestResponse201Data;
+use \MailjetSDK\Collections\ActionStatusNewsletterTestArray;
 use \SDKRuntime\Models\DTO;
 
 final class Response201 extends DTO
 {
     public int $Count;
 
-    public PostV3NewsletterIdTestResponse201Data $Data;
+    public ActionStatusNewsletterTestArray $Data;
 
     public int $Total;
 }

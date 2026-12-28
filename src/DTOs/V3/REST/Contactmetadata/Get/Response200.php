@@ -3,14 +3,14 @@ declare(strict_types=1);
 
 namespace MailjetSDK\DTOs\V3\REST\Contactmetadata\Get;
 
-use \MailjetSDK\Collections\GetV3ContactmetadataResponse200Data;
+use \MailjetSDK\Collections\OutputContactmetadataArray;
 use \SDKRuntime\Models\DTO;
 
 final class Response200 extends DTO
 {
     public int $Count;
 
-    public GetV3ContactmetadataResponse200Data $Data;
+    public OutputContactmetadataArray $Data;
 
     public int $Total;
 }

@@ -3,12 +3,12 @@ declare(strict_types=1);
 
 namespace MailjetSDK\DTOs;
 
-use \MailjetSDK\Collections\OutputContactslistManageManyContactsContactsLists;
+use \MailjetSDK\Collections\OutputContactslistManageManyContacts\ContactsLists;
 use \SDKRuntime\Models\DTO;
 
 final class OutputContactslistManageManyContacts extends DTO
 {
-    public OutputContactslistManageManyContactsContactsLists $ContactsLists;
+    public ContactsLists $ContactsLists;
 
     public int $Count;
 

@@ -3,14 +3,14 @@ declare(strict_types=1);
 
 namespace MailjetSDK\DTOs;
 
-use \MailjetSDK\Collections\{NewContactManagemanycontactsContacts, NewContactManagemanycontactsContactsLists};
+use \MailjetSDK\Collections\NewContactManagemanycontacts\{Contacts, ContactsLists};
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
 final class NewContactManagemanycontacts extends DTO
 {
     #[Required]
-    public NewContactManagemanycontactsContacts $Contacts;
+    public Contacts $Contacts;
 
-    public NewContactManagemanycontactsContactsLists $ContactsLists;
+    public ContactsLists $ContactsLists;
 }

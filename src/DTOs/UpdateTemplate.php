@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace MailjetSDK\DTOs;
 
-use \MailjetSDK\Collections\UpdateTemplatePurposes;
+use \MailjetSDK\Collections\BaseTemplate\Purposes;
 use \SDKRuntime\Models\DTO;
 
 final class UpdateTemplate extends DTO
@@ -30,5 +30,5 @@ final class UpdateTemplate extends DTO
 
     public string $Presets;
 
-    public UpdateTemplatePurposes $Purposes;
+    public Purposes $Purposes;
 }

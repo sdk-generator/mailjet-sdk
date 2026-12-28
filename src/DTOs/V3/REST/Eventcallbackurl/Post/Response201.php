@@ -3,14 +3,14 @@ declare(strict_types=1);
 
 namespace MailjetSDK\DTOs\V3\REST\Eventcallbackurl\Post;
 
-use \MailjetSDK\Collections\PostV3EventcallbackurlResponse201Data;
+use \MailjetSDK\Collections\OutputEventcallbackurlArray;
 use \SDKRuntime\Models\DTO;
 
 final class Response201 extends DTO
 {
     public int $Count;
 
-    public PostV3EventcallbackurlResponse201Data $Data;
+    public OutputEventcallbackurlArray $Data;
 
     public int $Total;
 }

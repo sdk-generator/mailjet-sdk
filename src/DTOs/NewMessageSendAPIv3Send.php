@@ -4,15 +4,13 @@ declare(strict_types=1);
 namespace MailjetSDK\DTOs;
 
 use \stdClass;
-use \MailjetSDK\Collections\{
-    NewMessageSendAPIv3SendAttachments, NewMessageSendAPIv3SendInlineAttachments, NewMessageSendAPIv3SendRecipients
-};
+use \MailjetSDK\Collections\NewMessageSendAPIv3Send\{Attachments, InlineAttachments, Recipients};
 use \SDKRuntime\Attributes\{Length, Wire};
 use \SDKRuntime\Models\DTO;
 
 final class NewMessageSendAPIv3Send extends DTO
 {
-    public NewMessageSendAPIv3SendAttachments $Attachments;
+    public Attachments $Attachments;
 
     public string $Bcc;
 
@@ -27,7 +25,7 @@ final class NewMessageSendAPIv3Send extends DTO
     #[Wire('Html-part')]
     public string $HtmlPart;
 
-    public NewMessageSendAPIv3SendInlineAttachments $Inline_attachments;
+    public InlineAttachments $Inline_attachments;
 
     #[Wire('Mj-CustomID'), Length(max: 64)]
     public string $MjCustomID;
@@ -62,7 +60,7 @@ final class NewMessageSendAPIv3Send extends DTO
     #[Wire('Mj-trackopen')]
     public int $MjTrackopen;
 
-    public NewMessageSendAPIv3SendRecipients $Recipients;
+    public Recipients $Recipients;
 
     public bool $Sender;
 

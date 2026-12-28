@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace MailjetSDK\DTOs;
 
-use \MailjetSDK\Collections\OutputListrecipientstatisticsData;
+use \MailjetSDK\Collections\ArrayListrecipientstatisticsDataArray;
 use \SDKRuntime\Models\DTO;
 
 final class OutputListrecipientstatistics extends DTO
@@ -14,7 +14,7 @@ final class OutputListrecipientstatistics extends DTO
 
     public int $ClickedCount;
 
-    public OutputListrecipientstatisticsData $Data;
+    public ArrayListrecipientstatisticsDataArray $Data;
 
     public int $DeferredCount;
 

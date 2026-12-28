@@ -10,7 +10,7 @@ use \MailjetSDK\DTOs\NewSendAPIv31Send\Messages\Item;
 
 ## Enum example
 
-For [`Item`](../src/DTOs/NewSendAPIv31Send/Messages/Item.php), check that `ItemTrackOpens` is set before comparing it with [`ItemTrackOpens`](../src/Enums/NewSendAPIv31Send/Messages/ItemTrackOpens.php). The following Runtime 4 example uses the wire value `account_default`.
+For [`Item`](../src/DTOs/NewSendAPIv31Send/Messages/Item.php), check that `TrackOpens` is set before comparing it with [`ItemTrackOpens`](../src/Enums/NewSendAPIv31Send/Messages/ItemTrackOpens.php). The following Runtime 4 example uses the wire value `account_default`.
 
 ```php
 use \MailjetSDK\Enums\NewSendAPIv31Send\Messages\ItemTrackOpens;

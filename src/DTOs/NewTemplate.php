@@ -3,7 +3,8 @@ declare(strict_types=1);
 
 namespace MailjetSDK\DTOs;
 
-use \MailjetSDK\Collections\NewTemplatePurposes;
+use \MailjetSDK\Collections\BaseTemplate\Purposes;
+use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
 final class NewTemplate extends DTO
@@ -24,11 +25,12 @@ final class NewTemplate extends DTO
 
     public string $Locale;
 
+    #[Required]
     public string $Name;
 
     public string $OwnerType;
 
     public string $Presets;
 
-    public NewTemplatePurposes $Purposes;
+    public Purposes $Purposes;
 }
