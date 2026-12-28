@@ -1,10 +1,18 @@
 <?php
-
 declare(strict_types=1);
 
 namespace MailjetSDK\DTOs;
 
-final class NewContactfilter extends \MailjetSDK\DTOs\Base\Contactfilter
+use \SDKRuntime\Attributes\Required;
+use \SDKRuntime\Models\DTO;
+
+final class NewContactfilter extends DTO
 {
-    public const array REQUIRED_FIELDS = [];
+    public string $Description;
+
+    #[Required]
+    public string $Expression;
+
+    #[Required]
+    public string $Name;
 }

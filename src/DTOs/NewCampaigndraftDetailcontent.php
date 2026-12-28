@@ -1,10 +1,21 @@
 <?php
-
 declare(strict_types=1);
 
 namespace MailjetSDK\DTOs;
 
-final class NewCampaigndraftDetailcontent extends \MailjetSDK\DTOs\Base\CampaigndraftDetailcontent
+use \stdClass;
+use \SDKRuntime\Attributes\Wire;
+use \SDKRuntime\Models\DTO;
+
+final class NewCampaigndraftDetailcontent extends DTO
 {
-    public const array REQUIRED_FIELDS = [];
+    public stdClass $Headers;
+
+    #[Wire('Html-part')]
+    public string $HtmlPart;
+
+    public string $MJMLContent;
+
+    #[Wire('Text-part')]
+    public string $TextPart;
 }

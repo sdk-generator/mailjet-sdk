@@ -1,10 +1,15 @@
 <?php
-
 declare(strict_types=1);
 
 namespace MailjetSDK\DTOs;
 
-final class NewContactslist extends \MailjetSDK\DTOs\Base\Contactslist
+use \SDKRuntime\Attributes\Required;
+use \SDKRuntime\Models\DTO;
+
+final class NewContactslist extends DTO
 {
-    public const array REQUIRED_FIELDS = [];
+    public bool $IsDeleted;
+
+    #[Required]
+    public string $Name;
 }

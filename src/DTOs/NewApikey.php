@@ -1,25 +1,17 @@
 <?php
-
 declare(strict_types=1);
 
 namespace MailjetSDK\DTOs;
 
-final class NewApikey extends \MailjetSDK\DTOs\Base\Apikey
+use \SDKRuntime\Attributes\Required;
+use \SDKRuntime\Models\DTO;
+
+final class NewApikey extends DTO
 {
-    public const array REQUIRED_FIELDS = [
-        'Name',
-    ];
+    public string $ACL;
 
-    /**
-     * User readable name for this API Key.
-     */
+    public bool $IsActive;
+
+    #[Required]
     public string $Name;
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'Name' => is_string($value) ? $this->Name = $value : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
 }

@@ -4,21 +4,17 @@ declare(strict_types=1);
 
 require __DIR__ . '/../vendor/autoload.php';
 
-use MailjetSDK\Configuration;
-use MailjetSDK\MailjetAPISDK;
-use MailjetSDK\V3\REST\Apikey;
-use SDKGenerator\Runtime\Security\BasicAuthCredentials;
-use SDKGenerator\Runtime\Security\SecurityCredentials;
+use \MailjetSDK\Api\V3\REST\ApikeyApi;
+use \SDKClient\Authentication\{Basic, Security};
+use \SDKRuntime\Connector;
 
-$configuration = new Configuration();
-$configuration->securityCredentials = new SecurityCredentials([
-    'basicAuth' => new BasicAuthCredentials(
-        username: getenv('MAILJET_API_KEY') ?: '',
-        password: getenv('MAILJET_SECRET_KEY') ?: '',
-    ),
-]);
-MailjetAPISDK::configure($configuration);
+$key = getenv('MAILJET_API_KEY') ?: throw new RuntimeException('Set MAILJET_API_KEY.');
+$secret = getenv('MAILJET_SECRET_KEY') ?: throw new RuntimeException('Set MAILJET_SECRET_KEY.');
+$connector = new Connector(
+    ApikeyApi::SERVERS[0]['url'],
+    http_errors: true,
+    security: new Security(['basicAuth' => new Basic($key, $secret)]),
+);
 
-$keys = Apikey::get();
-
-echo json_encode($keys), "\n";
+$page = ApikeyApi::get(connector: $connector);
+echo $page->Count, " records on this page\n";

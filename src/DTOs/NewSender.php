@@ -1,25 +1,19 @@
 <?php
-
 declare(strict_types=1);
 
 namespace MailjetSDK\DTOs;
 
-final class NewSender extends \MailjetSDK\DTOs\Base\Sender
+use \SDKRuntime\Attributes\Required;
+use \SDKRuntime\Models\DTO;
+
+final class NewSender extends DTO
 {
-    public const array REQUIRED_FIELDS = [
-        'Email',
-    ];
+    public string $EmailType;
 
-    /**
-     * The email address or domain for this sender.
-     */
+    public bool $IsDefaultSender;
+
+    public string $Name;
+
+    #[Required]
     public string $Email;
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'Email' => is_string($value) ? $this->Email = $value : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
 }

@@ -1,11 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace MailjetSDK\Collections;
 
-/** @extends \TypedArray\TypedArray<\MailjetSDK\DTOs\ArrayListrecipientstatisticsData> */
-final class ArrayListrecipientstatisticsDataArray extends \TypedArray\TypedArray
+use \MailjetSDK\DTOs\ArrayListrecipientstatisticsData;
+use \TypedArray\TypedCollection;
+
+final class ArrayListrecipientstatisticsDataArray extends TypedCollection
 {
-    protected string $expected_type = \MailjetSDK\DTOs\ArrayListrecipientstatisticsData::class;
+    protected ArrayListrecipientstatisticsData $type;
 }

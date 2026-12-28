@@ -1,10 +1,21 @@
 <?php
-
 declare(strict_types=1);
 
 namespace MailjetSDK\DTOs;
 
-final class NewTemplateDetailcontent extends \MailjetSDK\DTOs\Base\TemplateDetailcontent
+use \MailjetSDK\DTOs\BaseTemplateDetailcontent\Headers;
+use \SDKRuntime\Attributes\Wire;
+use \SDKRuntime\Models\DTO;
+
+final class NewTemplateDetailcontent extends DTO
 {
-    public const array REQUIRED_FIELDS = [];
+    public Headers $Headers;
+
+    #[Wire('Html-part')]
+    public string $HtmlPart;
+
+    public string $MJMLContent;
+
+    #[Wire('Text-part')]
+    public string $TextPart;
 }
